@@ -34,7 +34,7 @@
   --purp:#7C3AED;
   --purp-soft:rgba(124,58,237,.12);
   --sh:0 2px 6px rgba(11,22,53,.05),0 12px 28px rgba(11,22,53,.06);
-  --r:16px;
+  --r:18px;
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
 }
@@ -89,53 +89,66 @@ button,input,select{font:inherit;color:inherit}
 .app.ready{display:flex}
 
 .topbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;padding-top:var(--safe-t);border-bottom:1px solid rgba(255,255,255,.08)}
-.tb-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px}
-.tb-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.tb-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px}
+.tb-left{display:flex;align-items:center;gap:11px;min-width:0}
+.back-btn{display:none;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:11px;border:1px solid rgba(200,157,60,.45);background:rgba(200,157,60,.16);color:#FDE68A;font-size:13px;font-weight:800;cursor:pointer;flex:none;transition:.16s}
+.back-btn:hover{background:rgba(200,157,60,.26)}
+.back-btn.show{display:inline-flex}
 .tb-logo{width:38px;height:38px;border-radius:10px;background:#fff;padding:4px;flex:none}
 .tb-logo img{width:100%;height:100%;object-fit:contain}
 .tb-title{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-sub{font-size:11.5px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:6px}
 .gold-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-.tb-actions{display:flex;align-items:center;gap:8px}
+.tb-actions{display:flex;align-items:center;gap:8px;flex:none}
 .tb-user-pill{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
 .icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:15px}
-.logout-btn{height:38px;padding:0 13px;border-radius:11px;border:1px solid rgba(200,157,60,.45);background:rgba(200,157,60,.14);color:#FDE68A;font-size:12.5px;font-weight:700;cursor:pointer}
+.logout-btn{height:38px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
+.logout-btn:hover{background:rgba(220,38,38,.25);border-color:rgba(220,38,38,.5)}
 
-.shell-body{flex:1;max-width:1320px;width:100%;margin:auto;display:flex;gap:20px;padding:16px 16px calc(84px + var(--safe-b))}
+/* HUB HOME (CARD LAUNCHER) */
+.hub-wrap{max-width:1100px;width:100%;margin:auto;padding:24px 16px calc(36px + var(--safe-b))}
+.hub-welcome{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:22px;padding:24px 22px;margin-bottom:22px;position:relative;overflow:hidden;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
+.hub-welcome::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(200,157,60,.25),transparent 70%);right:-40px;bottom:-70px;pointer-events:none}
+.hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:10px}
+.hub-welcome h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.hub-welcome p{font-size:13.5px;color:rgba(255,255,255,.78)}
 
-/* DESKTOP SIDEBAR */
-.sidebar{display:none;width:248px;flex:none;flex-direction:column;gap:6px;position:sticky;top:76px;align-self:flex-start}
-.nav-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:13px;border:1px solid transparent;background:transparent;color:var(--mute);font-size:14px;font-weight:700;cursor:pointer;text-align:left;transition:.18s}
-.nav-item:hover{background:var(--card);color:var(--ink)}
-.nav-item.active{background:var(--navy);color:#fff;border-color:rgba(200,157,60,.35);box-shadow:0 6px 18px rgba(11,22,53,.16)}
-.nav-item.active .nav-ico{color:var(--gold)}
-.nav-ico{font-size:17px;width:22px;text-align:center}
+.hub-sec-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:12px}
+.hub-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.hub-card{display:flex;align-items:center;gap:16px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px 18px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .18s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.hub-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 32px rgba(11,22,53,.11)}
+.hub-card:active{transform:scale(.985)}
+.hc-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:grid;place-items:center;font-size:26px;flex:none;box-shadow:0 6px 16px rgba(11,22,53,.18)}
+.hc-body{flex:1;min-width:0}
+.hc-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:4px}
+[data-theme=dark] .hc-badge{color:var(--gold)}
+.hc-title{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.hc-desc{font-size:13px;color:var(--mute);line-height:1.4}
+.hc-arrow{width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--ink);flex:none;transition:.18s}
+.hub-card:hover .hc-arrow{background:var(--navy);color:#fff;border-color:var(--navy)}
 
-/* MOBILE BOTTOM NAV */
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(6px + var(--safe-b));box-shadow:0 -4px 20px rgba(11,22,53,.06)}
-.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border:0;background:transparent;color:var(--mute);font-size:11px;font-weight:700;cursor:pointer;border-radius:10px}
-.bnav-btn.active{color:var(--navy);background:var(--gold-soft)}
-[data-theme=dark] .bnav-btn.active{color:var(--gold)}
-.bnav-btn span:first-child{font-size:18px;line-height:1}
+/* FULLSCREEN MODULE STAGE */
+.module-stage{display:none;flex:1;flex-direction:column;width:100%}
+.module-stage.active{display:flex;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}}
 
-/* MAIN VIEW AREA */
-.main-area{flex:1;min-width:0}
+.stage-container{max-width:1240px;width:100%;margin:auto;padding:18px 16px calc(36px + var(--safe-b));flex:1}
 .view-pane{display:none}
-.view-pane.active{display:block;animation:fadeIn .25s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}}
+.view-pane.active{display:block}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:16px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.sec-head h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
 .sec-head p{font-size:13px;color:var(--mute)}
 
-/* LMS EMBED VIEW */
-.lms-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:12px}
-.lms-bar-left{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700}
+/* FULLSCREEN LMS VIEW */
+#pane-lms.active{display:flex;flex-direction:column;height:calc(100vh - 61px - var(--safe-t))}
+.lms-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
+.lms-bar-left{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
 .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--ok-soft);padding:4px 10px;border-radius:99px}
-.lms-ext-btn{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.lms-frame-wrap{position:relative;width:100%;height:calc(100vh - 190px);min-height:540px;background:#070B16;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh)}
-.lms-frame-wrap iframe{width:100%;height:100%;border:0}
+.lms-ext-btn{height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.lms-frame-wrap{flex:1;width:100%;background:#070B16;position:relative}
+.lms-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* ATTENDANCE CONTROLS & SUMMARY */
 .att-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -195,17 +208,20 @@ button,input,select{font:inherit;color:inherit}
 .pin-form{display:grid;gap:10px;max-width:380px;margin-top:10px}
 .btn-gold{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
 
-.toast{position:fixed;right:16px;bottom:calc(76px + var(--safe-b));z-index:2000;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
+.toast{position:fixed;right:16px;bottom:calc(24px + var(--safe-b));z-index:2000;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
 
+@media(min-width:768px){
+  .hub-grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(min-width:900px){
   .auth-screen{flex-direction:row}
   .auth-hero{flex:1.05;display:flex;align-items:center;padding:56px}
   .auth-hero h1{font-size:38px}
   .auth-card{margin:auto 56px;flex:.95}
   .tb-user-pill{display:inline-flex}
-  .sidebar{display:flex}
-  .bottom-nav{display:none}
-  .shell-body{padding:22px 20px 36px}
+  .hub-grid{grid-template-columns:repeat(3,1fr)}
+  .hub-card{flex-direction:column;align-items:flex-start;padding:24px 22px}
+  .hc-arrow{position:absolute;top:22px;right:20px}
   .kpi-grid{grid-template-columns:repeat(5,1fr)}
   .dd-metrics{grid-template-columns:repeat(4,1fr)}
   .cal-cell{min-height:82px;padding:9px 10px}
@@ -228,7 +244,7 @@ button,input,select{font:inherit;color:inherit}
         <span>TARA TALENT SOLUTIONS</span>
       </div>
       <h1>Executive <em>Team Workspace</em></h1>
-      <p>Centralized access to your Daily Learning LMS, monthly attendance calendar, shift tracking, and team performance.</p>
+      <p>One secure login for your Daily Learning LMS, monthly attendance calendar, shift metrics, and profile.</p>
     </div>
   </section>
 
@@ -260,10 +276,11 @@ button,input,select{font:inherit;color:inherit}
 <div class="app" id="appShell">
   <header class="topbar">
     <div class="tb-inner">
-      <div class="tb-brand">
-        <div class="tb-logo"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
+      <div class="tb-left">
+        <button type="button" class="back-btn" id="backToHubBtn" aria-label="Back to workspace">← Back</button>
+        <div class="tb-logo" id="tbLogoBox"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
         <div>
-          <div class="tb-title">TARA Executive Workspace</div>
+          <div class="tb-title" id="tbMainTitle">TARA Executive Workspace</div>
           <div class="tb-sub"><span class="gold-dot"></span><span id="tbUserRole">Active Team Member</span></div>
         </div>
       </div>
@@ -276,29 +293,41 @@ button,input,select{font:inherit;color:inherit}
     </div>
   </header>
 
-  <div class="shell-body">
-    <aside class="sidebar" id="desktopSidebar"></aside>
+  <!-- VIEW 1: CARD LAUNCHER HUB (HOME) -->
+  <div class="hub-wrap" id="hubHome">
+    <div class="hub-welcome">
+      <div class="hub-tag">● Verified Executive Access</div>
+      <h1 id="hubWelcomeName">Welcome back</h1>
+      <p id="hubWelcomeSub">Select any module below to open it in full screen.</p>
+    </div>
 
-    <main class="main-area">
-      <!-- TAB 1: DAILY LMS -->
-      <section class="view-pane" id="pane-lms">
-        <div class="lms-bar">
-          <div class="lms-bar-left">
-            <span class="live-pill">● Daily Learning Hub</span>
-            <span id="lmsUserLabel">Connected via Single Sign-On</span>
-          </div>
-          <a id="lmsExternalLink" href="https://taralearninghubflp.github.io/learning-portal/" target="_blank" rel="noopener" class="lms-ext-btn">Open Full Window ↗</a>
-        </div>
-        <div class="lms-frame-wrap">
-          <iframe id="lmsIframe" title="TARA Daily Learning LMS" allow="autoplay; fullscreen; camera; microphone"></iframe>
-        </div>
-      </section>
+    <div class="hub-sec-title">Your Workspace Modules</div>
+    <div class="hub-grid" id="hubCardsGrid"></div>
+  </div>
 
-      <!-- TAB 2: ATTENDANCE CALENDAR -->
+  <!-- VIEW 2: FULL-SCREEN ACTIVE MODULE STAGE -->
+  <div class="module-stage" id="moduleStage">
+    <!-- FULLSCREEN LMS -->
+    <section class="view-pane" id="pane-lms">
+      <div class="lms-bar">
+        <div class="lms-bar-left">
+          <span class="live-pill">● Daily Learning Hub</span>
+          <span id="lmsUserLabel">Connected via Single Sign-On</span>
+        </div>
+        <a id="lmsExternalLink" href="https://taralearninghubflp.github.io/learning-portal/" target="_blank" rel="noopener" class="lms-ext-btn">Open External ↗</a>
+      </div>
+      <div class="lms-frame-wrap">
+        <iframe id="lmsIframe" title="TARA Daily Learning LMS" allow="autoplay; fullscreen; camera; microphone"></iframe>
+      </div>
+    </section>
+
+    <!-- STANDARD FULL-WIDTH CONTAINER FOR OTHER MODULES -->
+    <div class="stage-container" id="stageContainer">
+      <!-- ATTENDANCE CALENDAR -->
       <section class="view-pane" id="pane-attendance">
         <div class="sec-head">
           <div>
-            <h2>Attendance & Login Overview</h2>
+            <h2>Attendance & Login Calendar</h2>
             <p id="attSubtitle">Shift Target: Full-Time (07:00 hrs/day)</p>
           </div>
           <div class="att-controls">
@@ -352,7 +381,7 @@ button,input,select{font:inherit;color:inherit}
         </div>
       </section>
 
-      <!-- TAB 3: PROFILE & PIN -->
+      <!-- PROFILE & PIN -->
       <section class="view-pane" id="pane-profile">
         <div class="sec-head">
           <div>
@@ -392,10 +421,8 @@ button,input,select{font:inherit;color:inherit}
           <p id="customDesc" style="font-size:14px;color:var(--mute)">Module configured via Portal_Modules sheet.</p>
         </div>
       </section>
-    </main>
+    </div>
   </div>
-
-  <nav class="bottom-nav" id="mobileBottomNav"></nav>
 </div>
 
 <div class="toast" id="toastBox"></div>
@@ -403,10 +430,25 @@ button,input,select{font:inherit;color:inherit}
 <script>
 const TEAM_API_URL = "https://script.google.com/macros/s/AKfycby2lZ1e4oyMu14i1t68SCoR-ncLAQcYBE0ih2qfqt-uc_El6lZ-LsfgQzco3gcXxUi8/exec";
 
+const MODULE_META = {
+  lms: {
+    badge: "Live Session & Training",
+    desc: "Join your daily team learning meeting and training modules with one click."
+  },
+  attendance: {
+    badge: "Shift & Login Tracker",
+    desc: "View your monthly attendance calendar, daily net login hours, and system remarks."
+  },
+  profile: {
+    badge: "Identity & Security",
+    desc: "Check your FBO ID, shift target (4h/7h), reporting mentor, and update your PIN."
+  }
+};
+
 let currentUser = null;
 let sessionToken = null;
 let activeModules = [];
-let currentTabKey = "";
+let activeModuleKey = null;
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth() + 1;
 let cachedDays = [];
@@ -479,7 +521,13 @@ async function submitTeamLogin() {
 
     currentUser = data.user;
     sessionToken = data.sessionToken;
-    activeModules = Array.isArray(data.modules) ? data.modules : [];
+    activeModules = (Array.isArray(data.modules) && data.modules.length > 0)
+      ? data.modules
+      : [
+          { key: "lms", title: "Daily Learning", icon: "🎥", type: "EMBED", configVal: "https://taralearninghubflp.github.io/learning-portal/" },
+          { key: "attendance", title: "My Attendance", icon: "📅", type: "CALENDAR", configVal: "Attendance_Data" },
+          { key: "profile", title: "My Profile", icon: "👤", type: "PROFILE", configVal: "Team_Access" }
+        ];
 
     initWorkspace(data.teamRoster || []);
   } catch (err) {
@@ -497,6 +545,8 @@ function initWorkspace(teamRoster) {
 
   document.getElementById("tbUserRole").textContent = `${currentUser.role} · ${currentUser.workingType}`;
   document.getElementById("tbUserBadge").textContent = `${currentUser.name} (${currentUser.fboId})`;
+  document.getElementById("hubWelcomeName").textContent = `Welcome, ${currentUser.name}`;
+  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any card to open in full screen.`;
 
   // Populate Profile
   document.getElementById("profName").textContent = currentUser.name;
@@ -518,31 +568,7 @@ function initWorkspace(teamRoster) {
     adminSel.onchange = () => loadAttendanceCalendar();
   }
 
-  // Build Navigation from Allowed Modules
-  const sideEl = document.getElementById("desktopSidebar");
-  const botEl = document.getElementById("mobileBottomNav");
-  sideEl.innerHTML = "";
-  botEl.innerHTML = "";
-
-  activeModules.forEach(mod => {
-    const b1 = document.createElement("button");
-    b1.type = "button";
-    b1.className = "nav-item";
-    b1.dataset.key = mod.key;
-    b1.innerHTML = `<span class="nav-ico">${mod.icon}</span><span>${mod.title}</span>`;
-    b1.onclick = () => switchTab(mod.key);
-    sideEl.appendChild(b1);
-
-    const b2 = document.createElement("button");
-    b2.type = "button";
-    b2.className = "bnav-btn";
-    b2.dataset.key = mod.key;
-    b2.innerHTML = `<span>${mod.icon}</span><span>${mod.title.replace(/^My\s+/i, "")}</span>`;
-    b2.onclick = () => switchTab(mod.key);
-    botEl.appendChild(b2);
-  });
-
-  // Configure Daily LMS SSO URL if LMS module is enabled
+  // Pre-configure Daily LMS SSO URL
   const lmsMod = activeModules.find(m => m.key === "lms");
   if (lmsMod) {
     const base = lmsMod.configVal || "https://taralearninghubflp.github.io/learning-portal/";
@@ -553,31 +579,90 @@ function initWorkspace(teamRoster) {
     document.getElementById("lmsUserLabel").textContent = `Logged in as ${currentUser.name} (${currentUser.fboId})`;
   }
 
-  if (activeModules.length > 0) {
-    switchTab(activeModules[0].key);
-  }
-
+  renderHubCards();
+  showHubHome(false);
   startHeartbeat();
 }
 
-function switchTab(key) {
-  currentTabKey = key;
-  document.querySelectorAll(".nav-item, .bnav-btn").forEach(el => {
-    el.classList.toggle("active", el.dataset.key === key);
+function renderHubCards() {
+  const grid = document.getElementById("hubCardsGrid");
+  grid.innerHTML = "";
+
+  activeModules.forEach(mod => {
+    const meta = MODULE_META[mod.key] || { badge: "Workspace Module", desc: `Open ${mod.title} in full screen.` };
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "hub-card";
+    card.innerHTML = `
+      <div class="hc-icon">${mod.icon}</div>
+      <div class="hc-body">
+        <span class="hc-badge">${meta.badge}</span>
+        <div class="hc-title">${mod.title}</div>
+        <div class="hc-desc">${meta.desc}</div>
+      </div>
+      <div class="hc-arrow">→</div>
+    `;
+    card.onclick = () => openModule(mod.key, true);
+    grid.appendChild(card);
   });
+}
+
+function openModule(key, pushHistory) {
+  activeModuleKey = key;
+  const mod = activeModules.find(m => m.key === key);
+
+  document.getElementById("hubHome").style.display = "none";
+  document.getElementById("moduleStage").classList.add("active");
+  document.getElementById("backToHubBtn").classList.add("show");
+  document.getElementById("tbLogoBox").style.display = "none";
+  document.getElementById("tbMainTitle").textContent = mod ? mod.title : "Workspace Module";
+
   document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
+
+  const isLms = key === "lms";
+  document.getElementById("stageContainer").style.display = isLms ? "none" : "block";
 
   const knownPane = document.getElementById("pane-" + key);
   if (knownPane) {
     knownPane.classList.add("active");
     if (key === "attendance") loadAttendanceCalendar();
   } else {
-    const mod = activeModules.find(m => m.key === key);
     document.getElementById("customTitle").textContent = mod ? mod.title : "Module";
-    document.getElementById("customDesc").textContent = mod ? `Source: ${mod.configVal}` : "";
+    document.getElementById("customDesc").textContent = mod ? `Configured Source: ${mod.configVal}` : "";
     document.getElementById("pane-custom").classList.add("active");
   }
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if (pushHistory) {
+    try { history.pushState({ module: key }, "", "#"+key); } catch (e) {}
+  }
 }
+
+function showHubHome(pushHistory) {
+  activeModuleKey = null;
+  document.getElementById("moduleStage").classList.remove("active");
+  document.getElementById("hubHome").style.display = "block";
+  document.getElementById("backToHubBtn").classList.remove("show");
+  document.getElementById("tbLogoBox").style.display = "block";
+  document.getElementById("tbMainTitle").textContent = "TARA Executive Workspace";
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (pushHistory) {
+    try { history.pushState({ module: null }, "", location.pathname); } catch (e) {}
+  }
+}
+
+document.getElementById("backToHubBtn").onclick = () => showHubHome(true);
+
+window.addEventListener("popstate", e => {
+  if (!currentUser) return;
+  const st = e.state;
+  if (st && st.module) {
+    openModule(st.module, false);
+  } else {
+    showHubHome(false);
+  }
+});
 
 /* ATTENDANCE CALENDAR ENGINE */
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -645,8 +730,7 @@ function renderCalendarCells(days) {
   grid.innerHTML = "";
   if (!days.length) return;
 
-  // Empty leading cells before day 1 weekday
-  const firstWeekday = days[0].weekday; // 0 (Sun) - 6 (Sat)
+  const firstWeekday = days[0].weekday;
   for (let e = 0; e < firstWeekday; e++) {
     const blank = document.createElement("div");
     blank.className = "cal-cell empty";

@@ -113,16 +113,16 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .llb-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(200,157,60,.2);border:1px solid rgba(200,157,60,.5);color:#FDE68A}
 .llb-mini-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
 
-/* HUB HOME */
+/* HUB HOME (ALL TABS VISIBLE; RESTRICTED TABS IN CLEAN LIGHT/MUTED STATE) */
 .hub-wrap{max-width:1240px;width:100%;margin:auto;padding:20px 16px calc(36px + var(--safe-b))}
 .hub-welcome{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
 .hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:7px}
 .hub-welcome h1{font-size:21px;font-weight:800;margin-bottom:2px}
 .hub-welcome p{font-size:13px;color:rgba(255,255,255,.78)}
-.hub-sec-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:12px}
+.hub-sec-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:12px}
 .hub-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .hub-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .16s,border-color .2s;position:relative;min-height:76px}
-.hub-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.hub-card:not(.restricted):hover{transform:translateY(-2px);border-color:var(--gold)}
 .hc-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
 .hc-body{flex:1;min-width:0}
 .hc-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:3px}
@@ -130,6 +130,13 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .hc-title{font-size:15.5px;font-weight:800;margin-bottom:1px}
 .hc-desc{font-size:12px;color:var(--mute);line-height:1.35}
 .hc-arrow{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+
+/* LIGHT / MUTED STYLING FOR TABS WITHOUT ACCESS */
+.hub-card.restricted{background:color-mix(in srgb,var(--card) 58%,var(--bg));border:1.5px dashed var(--line);box-shadow:none;opacity:.58;cursor:not-allowed}
+.hub-card.restricted .hc-icon{background:var(--bg);color:var(--mute);border:1px solid var(--line);filter:grayscale(1)}
+.hub-card.restricted .hc-badge{background:rgba(100,116,139,.12);color:var(--mute)}
+.hub-card.restricted .hc-title{color:var(--mute);font-weight:700}
+.hub-card.restricted .hc-arrow{background:transparent;border-style:dashed;color:var(--mute);font-size:12px}
 
 /* INDIVIDUAL MODULE STAGE */
 .module-stage{display:none;flex:1;flex-direction:column;width:100%}
@@ -313,7 +320,7 @@ tr:last-child td{border-bottom:0}
 </head>
 <body>
 
-<!-- AUTO-RESTORE SPLASH (SHOWN BRIEFLY ON REFRESH WHILE VERIFYING SAVED SESSION) -->
+<!-- AUTO-RESTORE SPLASH -->
 <div class="boot-splash" id="bootSplash">
   <div class="boot-spinner"></div>
   <div style="font-size:15px;font-weight:800">Restoring TARA Workspace…</div>
@@ -410,9 +417,12 @@ tr:last-child td{border-bottom:0}
     <div class="hub-welcome">
       <div class="hub-tag">● TARA Executive Workspace</div>
       <h1 id="hubWelcomeName">Welcome back</h1>
-      <p id="hubWelcomeSub">Tap any module below to open it.</p>
+      <p id="hubWelcomeSub">Tap any unlocked module below to open it.</p>
     </div>
-    <div class="hub-sec-title">Workspace Modules</div>
+    <div class="hub-sec-title">
+      <span>Workspace Modules</span>
+      <span id="hubAccessSummary" style="font-size:11px;font-weight:700"></span>
+    </div>
     <div class="hub-grid" id="hubCardsGrid"></div>
   </div>
 
@@ -916,6 +926,11 @@ function esc(s) {
 function isAdminUser() {
   return !!currentUser && (currentUser.isAdmin === true || String(currentUser.isAdmin).toLowerCase() === "true");
 }
+function isModuleAllowed(key) {
+  if (isAdminUser()) return true;
+  const mod = activeModules.find(m => m.key === key);
+  return !!(mod && mod.allowed !== false);
+}
 function openModal(id) { document.getElementById(id).classList.add("open"); }
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 document.querySelectorAll(".modal-backdrop").forEach(m => {
@@ -1036,15 +1051,15 @@ function applySessionPayload(data) {
   activeModules = (Array.isArray(data.modules) && data.modules.length > 0)
     ? data.modules
     : [
-        { key: "lms", title: "Daily Learning", icon: "🎥", configVal: "https://taralearninghubflp.github.io/learning-portal/" },
-        { key: "academy", title: "Training Academy", icon: "🎓" },
-        { key: "attendance", title: "Attendance & Leave", icon: "📅" },
-        { key: "tasks", title: "My Tasks & Pipeline", icon: "🎯" },
-        { key: "forms", title: "Form Trackers & Search", icon: "📋" },
-        { key: "performance", title: "Performance & Funnel", icon: "📊" },
-        { key: "leaderboard", title: "Leaderboards & Fame", icon: "🏆" },
-        { key: "support", title: "Help & Support Desk", icon: "🎫" },
-        { key: "profile", title: "My Profile", icon: "👤" }
+        { key: "lms", title: "Daily Learning", icon: "🎥", configVal: "https://taralearninghubflp.github.io/learning-portal/", allowed: true },
+        { key: "academy", title: "Training Academy", icon: "🎓", allowed: true },
+        { key: "attendance", title: "Attendance & Leave", icon: "📅", allowed: true },
+        { key: "tasks", title: "My Tasks & Pipeline", icon: "🎯", allowed: true },
+        { key: "forms", title: "Form Trackers & Search", icon: "📋", allowed: true },
+        { key: "performance", title: "Performance & Funnel", icon: "📊", allowed: true },
+        { key: "leaderboard", title: "Leaderboards & Fame", icon: "🏆", allowed: true },
+        { key: "support", title: "Help & Support Desk", icon: "🎫", allowed: true },
+        { key: "profile", title: "My Profile", icon: "👤", allowed: true }
       ];
   initWorkspace(data.teamRoster || [], data.liveLogin);
 }
@@ -1105,7 +1120,7 @@ async function tryAutoRestoreSession() {
     if (data && data.success) {
       applySessionPayload(data);
       const hashKey = (location.hash || "").replace("#", "").trim();
-      if (hashKey && activeModules.some(m => m.key === hashKey) && hashKey !== "lms") {
+      if (hashKey && isModuleAllowed(hashKey) && hashKey !== "lms") {
         openModule(hashKey, false);
       }
     } else {
@@ -1117,7 +1132,6 @@ async function tryAutoRestoreSession() {
       }
     }
   } catch (e) {
-    // Keep saved session on temporary offline reload; show login fallback if unreachable
   } finally {
     splash.classList.remove("show");
   }
@@ -1129,7 +1143,7 @@ function initWorkspace(teamRoster, liveLogin) {
 
   document.getElementById("tbUserRole").textContent = `${currentUser.role} · ${currentUser.workingType}`;
   document.getElementById("hubWelcomeName").textContent = `Welcome, ${currentUser.name}`;
-  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any module card to open.`;
+  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any enabled module to open.`;
 
   renderLiveLoginBar(liveLogin);
 
@@ -1178,22 +1192,33 @@ function getLmsExternalUrl(mod) {
 function renderHubCards() {
   const grid = document.getElementById("hubCardsGrid");
   grid.innerHTML = "";
+  const unlockedCount = activeModules.filter(m => m.allowed !== false).length;
+  document.getElementById("hubAccessSummary").textContent = `${unlockedCount} of ${activeModules.length} Enabled`;
+
   activeModules.forEach(mod => {
+    const isAllowed = mod.allowed !== false;
     const isExternalLms = mod.key === "lms";
     const meta = MODULE_META[mod.key] || { badge: "Module", desc: `Open ${mod.title}.` };
+
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "hub-card";
+    card.className = "hub-card" + (isAllowed ? "" : " restricted");
+    card.setAttribute("aria-disabled", String(!isAllowed));
     card.innerHTML = `
       <div class="hc-icon">${esc(mod.icon)}</div>
       <div class="hc-body">
-        <span class="hc-badge">${esc(meta.badge)}</span>
+        <span class="hc-badge">${isAllowed ? esc(meta.badge) : "🔒 Restricted"}</span>
         <div class="hc-title">${esc(mod.title)}</div>
-        <div class="hc-desc">${esc(meta.desc)}</div>
+        <div class="hc-desc">${isAllowed ? esc(meta.desc) : "Access not enabled for your profile."}</div>
       </div>
-      <div class="hc-arrow">${isExternalLms ? "↗" : "→"}</div>
+      <div class="hc-arrow">${isAllowed ? (isExternalLms ? "↗" : "→") : "🔒"}</div>
     `;
+
     card.onclick = () => {
+      if (!isAllowed) {
+        showToast(`🔒 ${mod.title} is restricted. Contact Admin for access.`);
+        return;
+      }
       if (isExternalLms) {
         window.open(getLmsExternalUrl(mod), "_blank", "noopener,noreferrer");
       } else {
@@ -1206,6 +1231,10 @@ function renderHubCards() {
 
 function openModule(key, pushHistory) {
   const mod = activeModules.find(m => m.key === key);
+  if (!mod || mod.allowed === false) {
+    showToast("🔒 Access restricted for this module.");
+    return;
+  }
   if (key === "lms") {
     window.open(getLmsExternalUrl(mod), "_blank", "noopener,noreferrer");
     return;
@@ -1218,7 +1247,7 @@ function openModule(key, pushHistory) {
   document.getElementById("moduleStage").classList.add("active");
   document.getElementById("backToHubBtn").classList.add("show");
   document.getElementById("tbLogoBox").style.display = "none";
-  document.getElementById("tbMainTitle").textContent = mod ? mod.title : "Module";
+  document.getElementById("tbMainTitle").textContent = mod.title;
 
   document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
   document.getElementById("stageContainer").style.display = "block";
@@ -1253,7 +1282,7 @@ document.getElementById("backToHubBtn").onclick = () => showHubHome(true);
 window.addEventListener("popstate", e => {
   if (!currentUser) return;
   if (acIsFs()) { exitAcadFullscreen(); try { history.pushState({ module: "academy" }, "", "#academy"); } catch (x) {} return; }
-  if (e.state && e.state.module && e.state.module !== "lms") openModule(e.state.module, false);
+  if (e.state && e.state.module && isModuleAllowed(e.state.module) && e.state.module !== "lms") openModule(e.state.module, false);
   else showHubHome(false);
 });
 

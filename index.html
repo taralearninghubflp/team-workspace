@@ -8,6 +8,7 @@
 <title>TARA Executive Workspace · Enterprise Portal</title>
 <link rel="icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
+<link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,18 +19,21 @@
   --ink:#0F1B33;--mute:#5D6D8A;--line:#E2E8F2;--pri:#1D4ED8;--pri-soft:#EEF2FF;
   --ok:#16A34A;--ok-soft:rgba(22,163,74,.12);--warn:#D97706;--warn-soft:rgba(217,119,6,.13);
   --bad:#DC2626;--bad-soft:rgba(220,38,38,.12);--info:#0284C7;--info-soft:rgba(2,132,199,.12);
-  --purp:#7C3AED;--purp-soft:rgba(124,58,237,.12);
+  --purp:#7C3AED;--purp-soft:rgba(124,58,237,.12);--teal:#0F766E;--teal-soft:#E7F6F3;
   --sh:0 2px 6px rgba(11,22,53,.05),0 12px 28px rgba(11,22,53,.06);--r:18px;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
 }
 [data-theme=dark]{
   --bg:#070D1D;--card:#0F1933;--ink:#EAF0FC;--mute:#8FA1C4;--line:#1D2B4D;
-  --pri:#60A5FA;--pri-soft:rgba(96,165,250,.14);--sh:0 10px 30px rgba(0,0,0,.4);
+  --pri:#60A5FA;--pri-soft:rgba(96,165,250,.14);--teal:#2DD4BF;--teal-soft:rgba(45,212,191,.13);
+  --sh:0 10px 30px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* LOGIN */
 .auth-screen{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:var(--bg);display:flex;flex-direction:column}
@@ -39,9 +43,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px 6px 8px;border-radius:99px;margin-bottom:16px}
 .brand-pill img{width:28px;height:28px;border-radius:8px;background:#fff;padding:2px}
 .brand-pill span{font-size:12px;font-weight:700;color:#F8FAFC}
-.auth-hero h1{font-size:27px;font-weight:800;line-height:1.2;margin-bottom:8px}
+.auth-hero h1{font-size:27px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
 .auth-hero h1 em{font-style:normal;color:var(--gold)}
 .auth-hero p{font-size:14px;color:rgba(255,255,255,.78)}
+.auth-tag{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--gold)}
 
 .auth-card{width:calc(100% - 28px);max-width:430px;margin:-48px auto 32px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--sh);position:relative;z-index:2}
 .auth-card h2{font-size:20px;font-weight:800;margin-bottom:4px}
@@ -51,130 +56,212 @@ button,input,select,textarea{font:inherit;color:inherit}
 .field{margin-bottom:14px}
 .field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
 .field-wrap{position:relative}
-.inp{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px}
+.inp{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px}
 textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .inp:focus{outline:none;border-color:var(--gold)}
 .pin-toggle{position:absolute;right:8px;top:6px;height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--pri);font-size:12.5px;font-weight:700;cursor:pointer}
-.btn-login{width:100%;height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px}
+.remember{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 14px;min-height:40px;cursor:pointer}
+.remember input{width:18px;height:18px;accent-color:var(--navy)}
+.btn-login{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .btn-login:disabled{opacity:.65;cursor:wait}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;margin-right:8px;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
 .err-box{display:none;margin-top:12px;padding:10px 13px;border-radius:11px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
 
-/* STICKY TOPBAR + PERSISTENT LIVE LOGIN BAR */
+/* TOPBAR + COLLAPSIBLE LIVE LOGIN DRAWER */
 .app{display:none;min-height:100vh;flex-direction:column}
 .app.ready{display:flex}
-.sticky-header-wrap{position:sticky;top:0;z-index:50;box-shadow:0 6px 20px rgba(11,22,53,.12)}
+.sticky-header-wrap{position:sticky;top:0;z-index:60;box-shadow:0 4px 16px rgba(11,22,53,.1)}
 .topbar{background:var(--navy);color:#fff;padding-top:var(--safe-t);border-bottom:1px solid rgba(255,255,255,.08)}
-.tb-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.tb-inner{max-width:1360px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px}
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0}
-.back-btn{display:none;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(200,157,60,.5);background:rgba(200,157,60,.18);color:#FDE68A;font-size:12.5px;font-weight:800;cursor:pointer;flex:none}
+.back-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(200,157,60,.6);background:rgba(200,157,60,.16);color:#fff;cursor:pointer;flex:none}
 .back-btn.show{display:inline-flex}
 .tb-logo{width:36px;height:36px;border-radius:10px;background:#fff;padding:3px;flex:none}
 .tb-logo img{width:100%;height:100%;object-fit:contain}
 .tb-title{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-sub{font-size:11px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:5px}
 .gold-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-.tb-actions{display:flex;align-items:center;gap:7px;flex:none}
-.tb-user-pill{display:none;align-items:center;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600}
-.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:14px}
-.logout-btn{height:36px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.tb-actions{display:flex;align-items:center;gap:6px;flex:none}
 
-.live-login-bar{background:linear-gradient(90deg,#0E1E46,#152A5C);color:#fff;border-bottom:2px solid rgba(200,157,60,.45)}
-.llb-inner{max-width:1320px;margin:auto;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
-.llb-left,.llb-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.live-dot-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:rgba(22,163,74,.22);border:1px solid rgba(74,222,128,.45);color:#86EFAC;padding:3px 9px;border-radius:99px}
-.live-dot-pill i{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pulseDot 1.6s infinite}
+/* COMPACT LIVE LOGIN PILL (AUTO-HIDDEN DRAWER, OPENS ON TAP) */
+.live-pill-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:99px;border:1px solid rgba(74,222,128,.45);background:rgba(22,163,74,.2);color:#86EFAC;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.live-pill-btn i{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pulseDot 1.6s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
-.llb-metrics{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px}
-.llb-m{color:rgba(255,255,255,.78)}.llb-m b{color:#fff;font-weight:800}
-.llb-track{height:7px;width:76px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
-.llb-fill{height:100%;width:0%;background:linear-gradient(90deg,#F59E0B,#4ADE80);border-radius:99px;transition:width .4s ease}
-.llb-pct{font-size:11.5px;font-weight:800;color:#FDE68A}
+.live-pill-btn span.chev{font-size:10px;opacity:.85;transition:transform .2s}
+.live-pill-btn.open span.chev{transform:rotate(180deg)}
+
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:14px}
+.logout-btn{height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+
+/* COLLAPSIBLE LIVE LOGIN DRAWER */
+.live-drawer{display:none;background:#0E1E46;color:#fff;border-bottom:2px solid rgba(200,157,60,.45)}
+.live-drawer.open{display:block;animation:slideDown .2s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}}
+.ld-inner{max-width:1360px;margin:auto;padding:12px 14px;display:grid;gap:10px}
+.ld-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ld-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ld-box{background:rgba(255,255,255,.07);border-radius:11px;padding:8px 10px}
+.ld-box small{display:block;font-size:10.5px;color:rgba(255,255,255,.68);font-weight:600}
+.ld-box b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.ld-bar{display:flex;align-items:center;gap:10px}
+.ld-track{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.ld-fill{height:100%;width:0%;background:linear-gradient(90deg,#F59E0B,#4ADE80);border-radius:99px;transition:width .4s ease}
 .llb-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(200,157,60,.2);border:1px solid rgba(200,157,60,.5);color:#FDE68A}
-.llb-mini-btn{height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
+.llb-mini-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
 
-/* HUB HOME */
+/* HUB HOME (CLEAN MAIN PORTAL) */
 .hub-wrap{max-width:1240px;width:100%;margin:auto;padding:20px 16px calc(36px + var(--safe-b))}
-.hub-welcome{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:22px;padding:22px 20px;margin-bottom:20px;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
-.hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:8px}
-.hub-welcome h1{font-size:22px;font-weight:800;margin-bottom:3px}
+.hub-welcome{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
+.hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:7px}
+.hub-welcome h1{font-size:21px;font-weight:800;margin-bottom:2px}
 .hub-welcome p{font-size:13px;color:rgba(255,255,255,.78)}
-.hub-sec-title{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:12px}
-.hub-grid{display:grid;grid-template-columns:1fr;gap:13px}
-.hub-card{display:flex;align-items:center;gap:15px;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:18px 16px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .18s,border-color .2s;position:relative}
-.hub-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.hc-icon{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.hub-sec-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:12px}
+.hub-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.hub-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .16s,border-color .2s;position:relative;min-height:76px}
+.hub-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.hc-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
 .hc-body{flex:1;min-width:0}
-.hc-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:4px}
+.hc-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:3px}
 [data-theme=dark] .hc-badge{color:var(--gold)}
-.hc-title{font-size:16px;font-weight:800;margin-bottom:2px}
-.hc-desc{font-size:12.5px;color:var(--mute);line-height:1.38}
-.hc-arrow{width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
-.hub-card:hover .hc-arrow{background:var(--navy);color:#fff}
+.hc-title{font-size:15.5px;font-weight:800;margin-bottom:1px}
+.hc-desc{font-size:12px;color:var(--mute);line-height:1.35}
+.hc-arrow{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
 
-/* STAGE & COMPONENTS */
+/* INDIVIDUAL MODULE STAGE */
 .module-stage{display:none;flex:1;flex-direction:column;width:100%}
 .module-stage.active{display:flex}
-.stage-container{max-width:1260px;width:100%;margin:auto;padding:18px 16px calc(38px + var(--safe-b));flex:1}
+.stage-container{max-width:1280px;width:100%;margin:auto;padding:16px 14px calc(38px + var(--safe-b));flex:1}
 .view-pane{display:none}.view-pane.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:16px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.sec-head h2{font-size:19.5px;font-weight:800}
-.sec-head p{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sec-head h2{font-size:19px;font-weight:800}
+.sec-head p{font-size:12.5px;color:var(--mute)}
 
-.sub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.stab{height:37px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer}
+.sub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stab{min-height:40px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer}
 .stab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px}
 .p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-bad{background:var(--bad-soft);color:var(--bad)}.p-info{background:var(--info-soft);color:var(--info)}.p-gold{background:var(--gold-soft);color:#9A6B12}
 [data-theme=dark] .p-gold{color:var(--gold)}
 
-.btn-pri{height:42px;padding:0 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-pri{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn-pri:disabled{opacity:.6;cursor:wait}
-.btn-gold{height:42px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#C89D3C,#A87F24);color:#0B1635;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn-sm{height:32px;padding:0 12px;border-radius:9px;border:0;font-size:12px;font-weight:700;cursor:pointer}
+.btn-gold{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#C89D3C,#A87F24);color:#0B1635;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-sm{min-height:36px;padding:0 14px;border-radius:9px;border:0;font-size:12px;font-weight:700;cursor:pointer}
 .btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}
-.btn-ghost{height:38px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer}
+.btn-ghost{min-height:40px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer}
 
 /* MODALS */
 .modal-backdrop{display:none;position:fixed;inset:0;z-index:2500;background:rgba(6,12,28,.74);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
-.modal-card{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-card{width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .modal-top h3{font-size:17px;font-weight:800}
-.modal-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+.modal-close{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
 
 /* LMS FULLSCREEN */
-#pane-lms.active{display:flex;flex-direction:column;height:calc(100vh - 108px - var(--safe-t))}
-.lms-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:9px 16px}
+#pane-lms.active{display:flex;flex-direction:column;height:calc(100dvh - 55px - var(--safe-t))}
+.lms-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:9px 14px}
 .lms-frame-wrap{flex:1;width:100%;background:#070B16;position:relative}
 .lms-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-/* GRIDS & FUNNEL */
-.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+/* =========================================================
+   TRAINING ACADEMY (INSPIRED BY training(17).html LMS COURSE UI)
+   ========================================================= */
+.acad-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,var(--teal-soft),var(--card) 65%);border:1px solid var(--line);border-left:5px solid var(--teal);margin-bottom:12px}
+.acad-banner h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.acad-banner p{font-size:12.5px;color:var(--mute)}
+.acad-pill{font-size:12px;font-weight:800;padding:6px 13px;border-radius:99px;background:var(--teal);color:#fff;white-space:nowrap}
+
+.acad-prog-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:12px}
+.acad-prog-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:7px}
+.acad-prog-track{height:8px;border-radius:99px;background:var(--teal-soft);overflow:hidden}
+.acad-prog-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#22D3EE);transition:width .5s ease}
+
+.acad-layout{display:grid;gap:14px}
+.video-card{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 16px 40px -14px rgba(0,0,0,.4)}
+.video-card.pdf-mode{aspect-ratio:auto;height:68dvh;min-height:420px;background:#1E293B}
+.video-card.audio-mode{aspect-ratio:auto;padding:28px 18px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center}
+.video-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#acadMediaMount{position:absolute;inset:0}
+.video-card.audio-mode #acadMediaMount{position:relative}
+.video-card:fullscreen,.video-card:-webkit-full-screen{border-radius:0;aspect-ratio:auto;height:100vh}
+.video-card.pseudo{position:fixed;inset:0;z-index:1500;border-radius:0;aspect-ratio:auto;height:100dvh;margin:0}
+
+.video-hud{position:absolute;top:10px;left:10px;z-index:5;font-size:11px;font-weight:800;color:#fff;background:var(--teal);padding:5px 11px;border-radius:99px;pointer-events:none;letter-spacing:.03em}
+.fs-btn{position:absolute;right:10px;top:10px;z-index:30;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:18px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.yshield{position:absolute;inset:0;z-index:2}
+.tap-play{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;border:0;border-radius:99px;padding:13px 24px;background:#fff;color:#0F1B33;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.tap-play.show{display:block}
+.unmute-hint{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;border:0;border-radius:99px;padding:9px 16px;background:#fff;color:#0F1B33;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+
+.acad-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.acad-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.acad-stat small{display:block;font-size:11px;color:var(--mute);font-weight:700}
+.acad-stat b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+
+.btn-acad-main{position:sticky;bottom:calc(10px + var(--safe-b));z-index:20;width:100%;margin-top:12px;height:54px;border:0;border-radius:14px;background:var(--line);color:var(--mute);font-weight:800;font-size:15px;padding:0 16px;box-shadow:0 8px 22px rgba(15,27,51,.14)}
+.btn-acad-main.ready{background:var(--teal);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(15,118,110,.35)}
+
+.quiz-box{display:none;margin-top:16px;background:var(--card);border:1.5px solid var(--teal);border-radius:16px;padding:16px}
+.quiz-box.show{display:block}
+.q-card{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px}
+.opt-lbl{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);margin-bottom:6px;cursor:pointer;font-size:13.5px;font-weight:600}
+.opt-lbl:hover{border-color:var(--teal)}
+
+.acad-side{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acad-side-head{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;background:var(--teal-soft);border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
+.acad-side-head small{color:var(--teal);font-weight:800}
+.acad-list{padding:10px;display:flex;flex-direction:column;gap:8px;counter-reset:acn}
+.t-item{counter-increment:acn;display:flex;align-items:center;gap:11px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;width:100%;min-height:60px}
+.t-item.cur{border-color:var(--teal);background:var(--teal-soft)}
+.t-item.done{border-color:rgba(22,163,74,.45)}
+.t-item.locked{opacity:.48;cursor:not-allowed}
+.t-num{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:0;font-weight:800;flex:none;background:var(--card);border:1px solid var(--line)}
+.t-num::before{content:counter(acn,decimal-leading-zero);font-size:12px}
+.t-item.done .t-num{background:var(--ok);color:#fff;border-color:var(--ok)}
+.t-item.done .t-num::before{content:"✓";font-size:15px}
+.t-item.cur .t-num{background:var(--teal);color:#fff;border-color:var(--teal)}
+.t-info{flex:1;min-width:0}
+.t-title{font-size:13.5px;font-weight:800;line-height:1.3}
+.t-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);margin-top:2px}
+.t-tag{font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;background:rgba(15,118,110,.14);color:var(--teal)}
+
+/* PRESENCE MODAL (FROM training(17).html) */
+.pc-modal{display:none;position:fixed;inset:0;z-index:4000;background:rgba(6,12,28,.92);color:#fff;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:20px}
+.pc-modal.open{display:flex}
+.pc-ring{position:relative;width:120px;height:120px;display:grid;place-items:center}
+.pc-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pc-ring circle{fill:none;stroke-width:7}.pc-rb{stroke:rgba(255,255,255,.15)}
+.pc-rf{stroke:#2DD4BF;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear}
+.pc-wave{font-size:48px;transform-origin:70% 80%;animation:pcwv 1.4s ease-in-out infinite}
+@keyframes pcwv{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-12deg)}50%{transform:rotate(8deg)}}
+.pc-go{height:50px;padding:0 32px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+
+/* OTHER MODULES GRIDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 .kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .kpi-lbl{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase}
-.kpi-val{font-size:21px;font-weight:800;margin-top:2px}
+.kpi-val{font-size:20px;font-weight:800;margin-top:2px}
 .kpi-sub{font-size:11px;color:var(--mute);margin-top:2px}
 
 .funnel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.f-step{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 12px}
+.f-step{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px}
 .f-step.highlight{border-color:rgba(200,157,60,.55);background:linear-gradient(135deg,var(--card),var(--gold-soft))}
-.f-num{font-size:24px;font-weight:800}
-.f-lbl{font-size:11.5px;font-weight:800;color:var(--mute);text-transform:uppercase}
-.f-conv{font-size:11px;font-weight:700;color:var(--ok);margin-top:3px}
+.f-num{font-size:23px;font-weight:800}.f-lbl{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase}.f-conv{font-size:11px;font-weight:700;color:var(--ok);margin-top:2px}
 
-/* CALENDAR */
-.att-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.sel-box{height:40px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:700;cursor:pointer}
-.month-nav{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:3px}
-.month-nav button{width:32px;height:32px;border:0;border-radius:9px;background:transparent;font-weight:800;cursor:pointer}
-.month-nav span{min-width:124px;text-align:center;font-size:13px;font-weight:800}
-.gov-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);margin-bottom:16px}
-.cal-legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:12px}
-.leg-item{display:inline-flex;align-items:center;gap:6px}.leg-dot{width:10px;height:10px;border-radius:3px}
-.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center;font-size:11px;font-weight:800;color:var(--mute)}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cal-cell{min-height:64px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:6px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left}
+.att-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sel-box{min-height:42px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:700;cursor:pointer}
+.month-nav{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:2px}
+.month-nav button{width:36px;height:36px;border:0;border-radius:9px;background:transparent;font-weight:800;cursor:pointer}
+.month-nav span{min-width:120px;text-align:center;font-size:13px;font-weight:800}
+.gov-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);margin-bottom:14px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.leg-item{display:inline-flex;align-items:center;gap:5px}.leg-dot{width:9px;height:9px;border-radius:3px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px;text-align:center;font-size:11px;font-weight:800;color:var(--mute)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-cell{min-height:60px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);padding:5px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left}
 .cal-cell.empty{background:transparent;border-color:transparent;pointer-events:none}
 .cal-cell.selected{border-color:var(--navy);box-shadow:0 0 0 3px var(--gold-soft)}
 .cal-day{font-size:12px;font-weight:800}.cal-pill{align-self:flex-start;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px}.cal-hrs{font-size:10px;color:var(--mute);font-weight:600}
@@ -183,145 +270,51 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .st-PENDING,.st-UPCOMING{background:transparent;color:var(--mute);border:1px dashed var(--line)}
 
 .day-detail{border:1.5px solid rgba(200,157,60,.45);background:linear-gradient(135deg,var(--card),var(--gold-soft))}
-.dd-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.dd-m{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-.dd-m small{display:block;font-size:11px;color:var(--mute);font-weight:700}.dd-m b{font-size:14.5px;font-weight:800}
+.dd-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.dd-m{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.dd-m small{display:block;font-size:11px;color:var(--mute);font-weight:700}.dd-m b{font-size:14px;font-weight:800}
 
-/* PIPELINE, TABLES, LISTS */
-.split-2{display:grid;gap:16px}
-.list-item{padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg);margin-bottom:10px}
+.split-2{display:grid;gap:14px}
+.list-item{padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg);margin-bottom:9px}
 .li-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
-.prio-box{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(200,157,60,.4)}
-.pipe-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:10px}
-.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
-.st-box{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 4px;text-align:center;font-size:11px;font-weight:700}
-.st-box span{display:block;font-size:13px;margin-top:2px}
+.prio-box{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(200,157,60,.4)}
+.pipe-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:9px}
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px}
+.st-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 3px;text-align:center;font-size:10.5px;font-weight:700}
+.st-box span{display:block;font-size:12.5px;margin-top:2px}
 
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
 th{background:var(--navy);color:#fff;padding:10px 12px;font-weight:700;white-space:nowrap}
 td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:last-child td{border-bottom:0}
+.tbl-wrap td:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line)}
+.tbl-wrap th:first-child{position:sticky;left:0;z-index:2}
 
-.podium{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
-.pod-card{border-radius:16px;padding:16px;border:1.5px solid var(--line);background:var(--card);text-align:center}
+.podium{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+.pod-card{border-radius:15px;padding:15px;border:1.5px solid var(--line);background:var(--card);text-align:center}
 .pod-1{border-color:var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--card))}
 
-/* ACADEMY */
-.acad-grid{display:grid;gap:18px}
-.media-box{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#070B16;border:1px solid var(--line);margin-bottom:14px}
-.video-aspect{aspect-ratio:16/9}.pdf-aspect{height:480px;background:#1E293B}.audio-aspect{padding:26px 18px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center}
-.media-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.yshield{position:absolute;inset:0;z-index:2}
-.media-box.pseudo-fs{position:fixed!important;inset:0!important;z-index:3500!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important}
-.exit-fs-float{display:none;position:fixed;top:14px;right:14px;z-index:3510;height:38px;padding:0 15px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(11,22,53,.88);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer}
-.media-box.pseudo-fs .exit-fs-float,.media-box:fullscreen .exit-fs-float{display:inline-flex;align-items:center;gap:6px}
-.btn-quiz-open{width:100%;height:48px;border:0;border-radius:13px;background:var(--line);color:var(--mute);font-weight:800;font-size:14.5px}
-.btn-quiz-open.ready{background:var(--ok);color:#fff;cursor:pointer}
-.quiz-box{display:none;margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}.quiz-box.show{display:block}
-.q-card{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px}
-.opt-lbl{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);margin-bottom:6px;cursor:pointer;font-size:13px;font-weight:600}
-.m-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:left;margin-bottom:8px;cursor:pointer}
-.m-item.cur{border-color:var(--navy);background:var(--pri-soft)}.m-item.done{border-color:rgba(22,163,74,.45)}.m-item.locked{opacity:.52;cursor:not-allowed}
-.m-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);flex:none}
-.m-item.done .m-num{background:var(--ok);color:#fff;border-color:var(--ok)}.m-item.cur .m-num{background:var(--navy);color:#fff;border-color:var(--navy)}
-.pc-modal{display:none;position:fixed;inset:0;z-index:4000;background:rgba(6,12,28,.92);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.pc-modal.open{display:flex}
-
-.prof-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.prof-row:last-child{border-bottom:0}.prof-row span{color:var(--mute);font-weight:600}
-.toast{position:fixed;right:16px;bottom:calc(22px + var(--safe-b));z-index:4500;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
+.prof-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}.prof-row:last-child{border-bottom:0}.prof-row span{color:var(--mute);font-weight:600}
+.sk{border-radius:12px;background:linear-gradient(90deg,var(--line) 25%,var(--bg) 50%,var(--line) 75%);background-size:200% 100%;animation:shim 1.3s infinite linear}
+@keyframes shim{to{background-position:-200% 0}}
+.toast{position:fixed;right:14px;bottom:calc(20px + var(--safe-b));z-index:4500;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
 
 @media(min-width:768px){.hub-grid{grid-template-columns:repeat(2,1fr)}.podium{grid-template-columns:repeat(3,1fr)}.funnel-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:960px){
   .auth-screen{flex-direction:row}.auth-hero{flex:1.05;display:flex;align-items:center;padding:56px}.auth-hero h1{font-size:38px}.auth-card{margin:auto 56px;flex:.95}
-  .tb-user-pill{display:inline-flex}.hub-grid{grid-template-columns:repeat(3,1fr)}.hub-card{flex-direction:column;align-items:flex-start;padding:22px 20px}.hc-arrow{position:absolute;top:20px;right:18px}
-  .kpi-grid{grid-template-columns:repeat(6,1fr)}.dd-metrics{grid-template-columns:repeat(4,1fr)}.cal-cell{min-height:78px;padding:9px 10px}
-  .split-2{grid-template-columns:1fr 1fr}.acad-grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+  .hub-grid{grid-template-columns:repeat(3,1fr)}.hub-card{flex-direction:column;align-items:flex-start;padding:20px}.hc-arrow{position:absolute;top:18px;right:16px}
+  .kpi-grid{grid-template-columns:repeat(6,1fr)}.dd-metrics{grid-template-columns:repeat(4,1fr)}.cal-cell{min-height:76px;padding:8px 10px}
+  .split-2{grid-template-columns:1fr 1fr}.acad-layout{grid-template-columns:340px minmax(0,1fr);align-items:start}
+  .acad-side{order:-1;position:sticky;top:70px;max-height:calc(100dvh - 90px);overflow-y:auto}
 }
-@media(max-width:480px){.cal-hrs{display:none}.cal-cell{min-height:54px;padding:5px 4px;align-items:center}.stepper{grid-template-columns:repeat(3,1fr)}}
-
-/* ===== v2 UPGRADE LAYER ===== */
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.btn-pri,.btn-gold,.btn-ghost,.stab,.icon-btn,.logout-btn,.back-btn,.modal-close,.llb-mini-btn,.sel-box,.month-nav button{min-height:44px}
-.icon-btn{min-width:44px}.btn-sm{min-height:36px;padding:0 14px}
-.inp,.btn-login{min-height:48px}
-/* skeleton + empty */
-.sk{border-radius:12px;background:linear-gradient(90deg,var(--line) 25%,var(--bg) 50%,var(--line) 75%);background-size:200% 100%;animation:shim 1.3s infinite linear}
-@keyframes shim{to{background-position:-200% 0}}
-.empty{text-align:center;padding:26px 14px;color:var(--mute);font-size:13.5px;font-weight:600}
-.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-/* login */
-.auth-hero h1{letter-spacing:-.02em}
-.auth-tag{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--gold)}
-.remember{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 14px;min-height:44px;cursor:pointer}
-.remember input{width:20px;height:20px;accent-color:var(--navy)}
-.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:8px;animation:rot .7s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-.btn-login{display:flex;align-items:center;justify-content:center}
-/* live strip */
-.live-login-bar{background:#0E1E46}
-.llb-inner{display:grid;gap:7px;padding:8px 14px 9px}
-.llb-row{display:flex;align-items:center;gap:8px}
-.llb-spacer{flex:1}
-.llb-grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
-.llb-m{background:rgba(255,255,255,.07);border-radius:10px;padding:5px 9px;min-width:0}
-.llb-m small{display:block;font-size:10.5px;color:rgba(255,255,255,.65);font-weight:600}
-.llb-m b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.llb-m em{font-style:normal;color:rgba(255,255,255,.6);font-weight:600}
-.llb-bar{display:flex;align-items:center;gap:9px}
-.llb-track{flex:1;width:auto;height:6px}
-.llb-mini-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px}
-#refreshLiveBtn{min-width:40px}
-@media(min-width:768px){.llb-inner{display:flex;align-items:center;gap:18px}.llb-row{order:2}.llb-grid{order:1;grid-template-columns:repeat(3,auto)}.llb-bar{order:3;flex:1;min-width:160px}.llb-spacer{display:none}}
-/* quick switcher */
-.qs{display:none;gap:8px;overflow-x:auto;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none}
-.qs.show{display:flex}.qs::-webkit-scrollbar{display:none}
-.qs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
-.qs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-/* tables: sticky first column */
-.tbl-wrap{-webkit-overflow-scrolling:touch}
-.tbl-wrap td:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line)}
-.tbl-wrap th:first-child{position:sticky;left:0;z-index:2}
-/* mobile sheets + LMS height */
-#pane-lms.active{height:calc(100dvh - var(--hdr,108px))}
-.media-box.pseudo-fs{height:100dvh!important}
-@media(max-width:600px){
+@media(max-width:599px){
+  .cal-hrs{display:none}.cal-cell{min-height:52px;padding:4px;align-items:center}.stepper{grid-template-columns:repeat(3,1fr)}
+  #pane-academy .video-card:not(.pseudo):not(:fullscreen){margin:0 -14px;border-radius:0}
   .modal-backdrop{align-items:flex-end;padding:0}
-  .modal-card{max-width:none!important;border-radius:22px 22px 0 0;max-height:88dvh;padding-bottom:calc(22px + var(--safe-b))}
-  .toast{left:16px;right:16px;text-align:center;bottom:calc(76px + var(--safe-b))}
-  .pdf-aspect{height:62dvh}.sec-head h2{font-size:18px}
+  .modal-card{max-width:none!important;border-radius:22px 22px 0 0;padding-bottom:calc(22px + var(--safe-b))}
+  .toast{left:14px;right:14px;text-align:center}
 }
-
-/* academy module list v3 */
-.acad-prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}
-.acad-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));border-radius:99px;transition:width .4s}
-.m-item{gap:12px;padding:12px;border-radius:14px;background:var(--card);min-height:60px;transition:border-color .2s,box-shadow .2s}
-.m-item:not(.locked):hover{border-color:var(--gold)}
-.m-item.cur{background:var(--card);border-color:var(--navy);box-shadow:0 0 0 3px var(--gold-soft)}
-.m-item.done{background:var(--card);border-color:rgba(22,163,74,.4)}
-.m-item.locked{opacity:1;cursor:not-allowed;background:var(--bg);border-style:dashed;color:var(--mute)}
-.m-item.locked .m-num{background:transparent;border-style:dashed;color:var(--mute)}
-.m-txt{flex:1;min-width:0}
-.m-ttl{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-meta{font-size:11.5px;color:var(--mute);margin-top:1px}
-.m-item.locked .m-ttl{font-weight:700}
-.ms{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}
-.ms-done{background:var(--ok-soft);color:var(--ok)}.ms-cur{background:var(--navy);color:#fff}
-.ms-open{background:var(--gold-soft);color:#9A6B12}[data-theme=dark] .ms-open{color:var(--gold)}
-.ms-lock{background:rgba(100,116,139,.14);color:var(--mute)}
-
-/* v4: back button, fullscreen landscape, responsive */
-html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
-.back-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;border:1.5px solid rgba(200,157,60,.6);background:rgba(200,157,60,.16);color:#fff}
-.back-btn:active{transform:scale(.93)}
-.exit-fs-float{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));min-height:44px;font-size:13px}
-.media-box:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;border-radius:0;border:0}
-.media-box:-webkit-full-screen{aspect-ratio:auto;width:100vw;height:100vh;border-radius:0;border:0}
-@media(orientation:portrait){.media-box.pseudo-fs{inset:auto!important;top:0!important;left:100vw!important;left:100dvw!important;width:100vh!important;width:100dvh!important;height:100vw!important;height:100dvw!important;transform-origin:0 0;transform:rotate(90deg)}}
-.hub-grid,.kpi-grid,.funnel-grid{min-width:0}
-@media(min-width:600px) and (max-width:959px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:380px){.tb-title{font-size:13.5px}.llb-m b{font-size:12.5px}.stepper{grid-template-columns:repeat(2,1fr)}}
-@media(max-height:480px) and (orientation:landscape){.auth-hero{padding:16px 22px 56px}.modal-card{max-height:94dvh}}
 </style>
 </head>
 <body>
@@ -335,7 +328,8 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
         <span>TARA TALENT SOLUTIONS</span>
       </div>
       <h1>TARA Executive <em>Workspace</em></h1>
-      <p>Your login hours, training, leaves, leads and rankings in one place.</p><span class="auth-tag">Work Like a Job. Earn Like a Business.</span>
+      <p>Your daily sessions, training academy, attendance, active leads, sessions funnel, and team rankings in one clean portal.</p>
+      <span class="auth-tag">Work Like a Job. Earn Like a Business.</span>
     </div>
   </section>
 
@@ -366,55 +360,66 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
     <header class="topbar">
       <div class="tb-inner">
         <div class="tb-left">
-          <button type="button" class="back-btn" id="backToHubBtn" aria-label="Back to modules"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="back-btn" id="backToHubBtn" aria-label="Back to portal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
           <div class="tb-logo" id="tbLogoBox"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
-          <div>
+          <div style="min-width:0">
             <div class="tb-title" id="tbMainTitle">TARA Executive Workspace</div>
-            <div class="tb-sub"><span class="gold-dot"></span><span id="tbUserRole">Active Team Member</span></div>
+            <div class="tb-sub"><span class="gold-dot"></span><span id="tbUserRole">Active Member</span></div>
           </div>
         </div>
         <div class="tb-actions">
-          <div class="tb-user-pill" id="tbUserBadge">--</div>
+          <!-- COMPACT LIVE LOGIN PILL (HIDDEN DRAWER OPENS ON TAP) -->
+          <button type="button" class="live-pill-btn" id="liveTogglePill" title="Tap to view live login hours">
+            <i></i><span id="livePillText">Live</span><span class="chev">▾</span>
+          </button>
           <button type="button" class="icon-btn" id="themeBtn" title="Toggle Theme">🌓</button>
           <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
         </div>
       </div>
     </header>
 
-    <!-- ALWAYS-VISIBLE LIVE LOGIN STRIP -->
-    <div class="live-login-bar" id="liveLoginBar">
-      <div class="llb-inner">
-        <div class="llb-row">
-          <span class="live-dot-pill"><i></i> LIVE LOGIN</span>
-          <span class="llb-badge" id="llBadge">Checking…</span>
-          <span class="llb-spacer"></span>
-          <button type="button" class="llb-mini-btn" id="teamLiveBtn" style="display:none">👥 Team <span id="teamLiveCount">0</span></button>
-          <button type="button" class="llb-mini-btn" id="refreshLiveBtn" title="Refresh live login" aria-label="Refresh live login">↻</button>
+    <!-- COLLAPSIBLE LIVE LOGIN DRAWER (OPENS ONLY WHEN PILL IS TAPPED) -->
+    <div class="live-drawer" id="liveDrawer">
+      <div class="ld-inner">
+        <div class="ld-top">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:12px;font-weight:800;color:#86EFAC">● TODAY'S LIVE LOGIN</span>
+            <span class="llb-badge" id="llBadge">Checking…</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="llb-mini-btn" id="teamLiveBtn" style="display:none">👥 Team (<span id="teamLiveCount">0</span>)</button>
+            <button type="button" class="llb-mini-btn" id="refreshLiveBtn">↻ Refresh</button>
+          </div>
         </div>
-        <div class="llb-grid">
-          <div class="llb-m"><small>Login time</small><b id="llIn">--:--</b></div>
-          <div class="llb-m"><small>Net hours / target</small><b><span id="llNet">00:00:00</span><em> / <span id="llTarget">07:00:00</span></em></b></div>
-          <div class="llb-m"><small>Break</small><b id="llBreak">00:00:00</b></div>
+        <div class="ld-grid">
+          <div class="ld-box"><small>Login Time</small><b id="llIn">--:--</b></div>
+          <div class="ld-box"><small>Net / Target</small><b><span id="llNet">00:00:00</span> / <span id="llTarget">07:00:00</span></b></div>
+          <div class="ld-box"><small>Break Time</small><b id="llBreak">00:00:00</b></div>
         </div>
-        <div class="llb-bar"><div class="llb-track"><div class="llb-fill" id="llFill"></div></div><span class="llb-pct" id="llPct">0%</span></div>
+        <div class="ld-bar">
+          <div class="ld-track"><div class="ld-fill" id="llFill"></div></div>
+          <span style="font-size:12px;font-weight:800;color:#FDE68A" id="llPct">0%</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- HUB HOME -->
+  <!-- MAIN PORTAL HUB (CARDS) -->
   <div class="hub-wrap" id="hubHome">
     <div class="hub-welcome">
-      <div class="hub-tag">● Verified Executive Access</div>
+      <div class="hub-tag">● TARA Executive Workspace</div>
       <h1 id="hubWelcomeName">Welcome back</h1>
-      <p id="hubWelcomeSub">Select any module below to open in full screen.</p>
+      <p id="hubWelcomeSub">Tap any module below to open it in full view.</p>
     </div>
     <div class="hub-sec-title">Workspace Modules</div>
     <div class="hub-grid" id="hubCardsGrid"></div>
   </div>
 
-  <!-- MODULE STAGE -->
+  <!-- INDIVIDUAL MODULE STAGE -->
   <div class="module-stage" id="moduleStage">
-    <!-- 1. LMS -->
+    <!-- 1. DAILY LMS -->
     <section class="view-pane" id="pane-lms">
       <div class="lms-bar">
         <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700">
@@ -427,55 +432,69 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
     </section>
 
     <div class="stage-container" id="stageContainer">
-      <!-- 2. TRAINING ACADEMY -->
+      <!-- 2. TRAINING ACADEMY (training 17.html STYLE: VIDEO END-BASED, PDF NO-TIMER, AUDIO END-BASED) -->
       <section class="view-pane" id="pane-academy">
-        <div class="sec-head">
+        <div class="acad-banner">
           <div>
             <h2 id="acadTitle">TARA Executive Training Academy</h2>
-            <p>Sequential Video, PDF & Audio modules with quizzes and official PDF transcript</p>
+            <p id="acadSubText">Complete each module in sequence to unlock the next.</p>
           </div>
-          <span class="pill p-gold" id="acadProgPill">0% Complete</span>
+          <span class="acad-pill" id="acadProgPill">0 / 0 Done</span>
+        </div>
+
+        <div class="acad-prog-box">
+          <div class="acad-prog-top">
+            <span id="acadProgLabel">Module 1</span>
+            <span id="acadProgPct">0%</span>
+          </div>
+          <div class="acad-prog-track"><div class="acad-prog-fill" id="acadProgFill"></div></div>
         </div>
 
         <div class="card" id="acadDoneBanner" style="display:none;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-color:var(--gold);text-align:center">
-          <div style="font-size:36px">🏆</div>
+          <div style="font-size:38px">🏆</div>
           <h3 style="font-size:20px;font-weight:800;margin:4px 0">All Training Modules Completed!</h3>
-          <p id="acadDoneMsg" style="font-size:13.5px;color:#E2E8F0;margin-bottom:12px">Your completion is recorded and shared with the TARA admin team.</p>
-          <a id="acadPdfLink" href="#" target="_blank" rel="noopener" class="btn-gold" style="text-decoration:none;display:none">📄 Open PDF report (admin)</a>
+          <p style="font-size:13.5px;color:#E2E8F0;margin-bottom:10px">Your assessment answers and learning summary have been submitted to the TARA Admin Team.</p>
+          <a id="acadPdfLink" href="#" target="_blank" rel="noopener" class="btn-gold" style="text-decoration:none;display:none">📄 Open PDF Report (Admin)</a>
         </div>
 
-        <div class="acad-grid">
-          <div class="card">
-            <div class="sec-head" style="margin-bottom:10px">
-              <div>
-                <span class="pill p-gold" id="acadModBadge">MODULE 1 · VIDEO</span>
-                <h3 id="acadModTitle" style="font-size:18px;font-weight:800;margin-top:5px">Loading Module…</h3>
-              </div>
-              <button type="button" class="btn-ghost" id="acadFsBtn">⛶ Full Screen</button>
+        <div class="acad-layout">
+          <!-- CURRICULUM SIDEBAR (LEFT ON DESKTOP, BELOW ON MOBILE) -->
+          <aside class="acad-side">
+            <div class="acad-side-head"><span>Course Modules</span><small id="acadSideCnt">0/0</small></div>
+            <div class="acad-list" id="acadSidebarList"></div>
+          </aside>
+
+          <!-- MEDIA STAGE + STATS + QUIZ -->
+          <div>
+            <div class="video-card" id="acadMediaCard">
+              <div class="video-hud" id="acadHudBadge">● VIDEO · WATCH TO END</div>
+              <button type="button" class="fs-btn" id="acadFsBtn" aria-label="Full screen">⛶</button>
+              <div id="acadMediaMount"></div>
+              <button type="button" class="unmute-hint" id="acadUnmuteBtn">Tap to unmute</button>
+              <button type="button" class="tap-play" id="acadTapPlayBtn">▶ Tap to play</button>
             </div>
-            <div class="media-box video-aspect" id="acadMediaBox"></div>
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px;font-size:13px;font-weight:700">
-              <span id="acadStatusTxt">● Strict Anti-Skip Mode Active</span>
-              <span id="acadTimerTxt">00:00 / 00:00</span>
+
+            <div class="acad-stats">
+              <div class="acad-stat"><small>Current Module</small><b id="acadModTitle" style="color:var(--teal)">Loading…</b></div>
+              <div class="acad-stat"><small id="acadStat2Lbl">Playback</small><b id="acadTimerTxt">00:00</b></div>
+              <div class="acad-stat"><small>Status</small><b id="acadStatusTxt" style="color:var(--ok)">Ready</b></div>
             </div>
-            <div id="acadSavedNote" style="display:none;padding:11px 13px;border-radius:11px;background:var(--ok-soft);border:1px solid rgba(22,163,74,.35);margin-bottom:12px;font-size:13px"></div>
-            <button type="button" class="btn-quiz-open" id="acadOpenQuizBtn" disabled>Complete Watch/Read Time to Unlock Quiz</button>
+
+            <div id="acadSavedNote" style="display:none;margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--ok-soft);border:1px solid rgba(22,163,74,.35);font-size:13px"></div>
+
+            <button type="button" class="btn-acad-main" id="acadOpenQuizBtn" disabled>Watch video to the end to unlock quiz</button>
 
             <div class="quiz-box" id="acadQuizBox">
-              <h4 style="font-size:16px;font-weight:800;margin-bottom:10px">Module Assessment & Learning Reflection</h4>
+              <h4 style="font-size:16px;font-weight:800;margin-bottom:4px">Module Assessment & Learning Summary</h4>
+              <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">Answer all questions and write what you learned to unlock the next module.</p>
               <div id="acadQuestionsList"></div>
               <div class="field" style="margin-top:12px">
                 <label id="acadRefLabel">Is module se aapne kya sikha? (Min 3 words)</label>
                 <textarea id="acadRefInp" class="inp" placeholder="Write your key learnings in 1-2 clear lines…"></textarea>
               </div>
-              <button type="button" class="btn-pri" style="width:100%" id="acadSubmitQuizBtn">Submit Quiz & Unlock Next Module ➔</button>
+              <button type="button" class="btn-pri" style="width:100%;background:var(--teal)" id="acadSubmitQuizBtn">Submit Quiz & Unlock Next Module ➔</button>
               <div class="err-box" id="acadQuizErr"></div>
             </div>
-          </div>
-
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h3 style="font-size:15px;font-weight:800">Course modules</h3><span id="acadSideCnt" style="font-size:12px;font-weight:700;color:var(--mute)">0/0</span></div><div class="acad-prog"><i id="acadSideBar"></i></div>
-            <div id="acadSidebarList"></div>
           </div>
         </div>
       </section>
@@ -559,7 +578,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
         <div class="sec-head">
           <div>
             <h2>My Daily Tasks & Active Pipeline</h2>
-            <p>Only active leads. Rejected and Not Interested leads are removed.</p>
+            <p>Only active leads are shown ("Not Interested" leads are automatically excluded)</p>
           </div>
           <select id="adminPipeSelect" class="sel-box" style="display:none"></select>
         </div>
@@ -584,7 +603,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
         <div class="card">
           <div class="sec-head" style="margin-bottom:10px">
             <h3 style="font-size:16px;font-weight:800">Active Candidate Funnel (<span id="pipeCount">0</span>)</h3>
-            <input type="text" id="pipeFilterInp" class="inp" style="max-width:260px;height:40px" placeholder="Search candidate or stage…">
+            <input type="text" id="pipeFilterInp" class="inp" style="max-width:260px;min-height:42px" placeholder="Search candidate or stage…">
           </div>
           <div class="sub-tabs" id="pipeStageChips">
             <button type="button" class="stab active" data-pstage="">All Active</button>
@@ -654,7 +673,6 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
           <span class="pill p-ok" id="flagBandBadge">🟢 Good Performance</span>
         </div>
 
-        <!-- SESSIONS & FULL FUNNEL TRACKER -->
         <div class="card">
           <div class="sec-head" style="margin-bottom:12px">
             <div>
@@ -835,12 +853,13 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
   </div>
 </div>
 
-<!-- ACADEMY PRESENCE CHECK -->
-<div class="pc-modal" id="pcModal">
-  <div style="font-size:48px">👋</div>
-  <h2 style="font-size:22px;margin:8px 0">Attention Check: Still Watching?</h2>
-  <p style="font-size:14px;color:#CBD5E1;max-width:340px">Tap below within <b id="pcSec">20</b> seconds to confirm presence.</p>
-  <button type="button" class="btn-gold" style="margin-top:16px;padding:0 28px;height:48px" id="pcConfirmBtn">Yes, I am Active!</button>
+<!-- ACADEMY PRESENCE CHECK (training 17.html STYLE) -->
+<div class="pc-modal" id="pcModal" role="alertdialog" aria-modal="true">
+  <div class="pc-ring"><svg viewBox="0 0 120 120"><circle class="pc-rb" cx="60" cy="60" r="52"/><circle class="pc-rf" id="pcRing" cx="60" cy="60" r="52"/></svg><div class="pc-wave">👋</div></div>
+  <h2 style="font-size:22px">Still with us?</h2>
+  <p style="font-size:14px;color:#B7C3E0;max-width:320px">Tap below to confirm you are watching.<br>The lesson restarts from the beginning if missed.</p>
+  <button type="button" class="pc-go" id="pcConfirmBtn">Yes, I'm here!</button>
+  <div style="font-size:13px;color:#9FB0D3" id="pcSec">20s</div>
 </div>
 
 <div class="toast" id="toastBox"></div>
@@ -850,7 +869,7 @@ const TEAM_API_URL = "https://script.google.com/macros/s/AKfycbyGwPqXz9sdjZpuIRk
 
 const MODULE_META = {
   lms: { badge: "Live Session & Daily Room", desc: "Join your daily team learning meeting with instant Single Sign-On." },
-  academy: { badge: "Structured Course & Quiz", desc: "Complete Video, PDF & Audio modules, pass quizzes, and get your PDF transcript." },
+  academy: { badge: "Structured Course & Quiz", desc: "Complete Video, PDF & Audio modules, pass quizzes, and submit learning summary." },
   attendance: { badge: "Calendar, Strikes & 48h Leave", desc: "Inspect monthly attendance, discipline strikes, and apply 48h advance leave." },
   tasks: { badge: "Priority Queue & Active Leads", desc: "Track daily pending follow-ups and active-only candidate funnel stages." },
   forms: { badge: "4-in-1 Trackers & Lookup", desc: "Details, Assessment, Onboarding, Rejections & anti-cheat masked name search." },
@@ -862,7 +881,7 @@ const MODULE_META = {
 
 let currentUser = null, sessionToken = null, activeModules = [];
 let calYear = new Date().getFullYear(), calMonth = new Date().getMonth() + 1;
-let heartbeatTimer = null, liveLoginTimer = null;
+let heartbeatTimer = null;
 
 let cachedFormsData = { details: [], assessment: [], onboarding: [], rejection: [] }, activeFormTab = "details";
 let cachedPipeList = [], activePipeStage = "";
@@ -870,9 +889,11 @@ let cachedFunnels = { weekly: {}, monthly: {}, total: {} }, activeFunnelPeriod =
 let cachedLbData = {}, activeLbTab = "overall";
 let pendingAdminCallback = null;
 
+/* ACADEMY STATE (END-BASED VIDEO/AUDIO, NO-TIMER PDF) */
 let acConfig = {}, acModules = [], acCompleted = [], acResponses = {}, acActiveMod = null;
-let acEnded = false, acEndBased = false;
-let acWatched = 0, acRequired = 60, acInterval = null, ytPlayer = null, bunnyPlayer = null, bunnyPlaying = false;
+let acWatched = 0, acDuration = 0, acMediaEnded = false, acInterval = null;
+let ytPlayer = null, bunnyPlayer = null, bunnyPlaying = false, acIdleSecs = 0, acResumeOnShow = false;
+const PC_SECS = 20;
 let pcTargetSec = 0, pcTriggered = false, pcDeadline = 0, pcTimer = null;
 
 (function () {
@@ -896,11 +917,60 @@ function showToast(msg) {
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
+function isAdminUser() {
+  return !!currentUser && (currentUser.isAdmin === true || String(currentUser.isAdmin).toLowerCase() === "true");
+}
 function openModal(id) { document.getElementById(id).classList.add("open"); }
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 document.querySelectorAll(".modal-backdrop").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
 });
+
+/* COLLAPSIBLE LIVE LOGIN DRAWER (AUTO-HIDDEN, OPENS ON TAP) */
+const livePillBtn = document.getElementById("liveTogglePill");
+const liveDrawer = document.getElementById("liveDrawer");
+livePillBtn.onclick = e => {
+  e.stopPropagation();
+  const isOpen = liveDrawer.classList.toggle("open");
+  livePillBtn.classList.toggle("open", isOpen);
+};
+document.addEventListener("click", e => {
+  if (liveDrawer.classList.contains("open") && !liveDrawer.contains(e.target) && !livePillBtn.contains(e.target)) {
+    liveDrawer.classList.remove("open");
+    livePillBtn.classList.remove("open");
+  }
+});
+
+function renderLiveLoginBar(live) {
+  if (!live) return;
+  const shortNet = (live.netLogin && live.netLogin !== "00:00:00") ? live.netLogin.slice(0, 5) + "h" : "Live";
+  document.getElementById("livePillText").textContent = shortNet;
+  document.getElementById("llIn").textContent = live.loginTime || "--:--";
+  document.getElementById("llNet").textContent = live.netLogin || "00:00:00";
+  document.getElementById("llTarget").textContent = live.targetLabel || "07:00:00";
+  document.getElementById("llBreak").textContent = live.totalBreak || "00:00:00";
+  document.getElementById("llFill").style.width = (live.progressPct || 0) + "%";
+  document.getElementById("llPct").textContent = (live.progressPct || 0) + "%";
+  document.getElementById("llBadge").textContent = live.badge || "Not Logged In";
+
+  if (isAdminUser() && Array.isArray(live.teamLive)) {
+    document.getElementById("teamLiveBtn").style.display = "inline-block";
+    document.getElementById("teamLiveCount").textContent = live.teamLive.length;
+    document.getElementById("teamLiveBody").innerHTML = live.teamLive.length
+      ? live.teamLive.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.loginTime)}</td><td><b>${esc(t.netLogin)}</b></td><td>${esc(t.totalBreak)}</td><td><span class="pill p-gold">${esc(t.badge)}</span></td></tr>`).join("")
+      : `<tr><td colspan="5" style="text-align:center;padding:16px">No active logins recorded today.</td></tr>`;
+  } else {
+    document.getElementById("teamLiveBtn").style.display = "none";
+  }
+}
+document.getElementById("teamLiveBtn").onclick = () => { liveDrawer.classList.remove("open"); livePillBtn.classList.remove("open"); openModal("teamLiveModal"); };
+document.getElementById("refreshLiveBtn").onclick = async () => {
+  showToast("Refreshing live login status…");
+  try {
+    const d = await apiCall({ action: "GET_LIVE_LOGIN" });
+    if (d.success) renderLiveLoginBar(d.liveLogin);
+  } catch (e) {}
+};
 
 function openLeaveModal() {
   const minDt = new Date(Date.now() + 48 * 60 * 60 * 1000);
@@ -926,13 +996,11 @@ document.getElementById("adminActConfirmBtn").onclick = async () => {
   try {
     await pendingAdminCallback(val);
     closeModal("adminActionModal");
-  } finally {
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 };
 
-function skelCards(n, h) { return Array.from({ length: n }, () => `<div class="sk" style="height:${h || 96}px;margin-bottom:10px"></div>`).join(""); }
-function emptyState(title, hint) { return `<div class="empty"><b>${esc(title)}</b>${esc(hint || "")}</div>`; }
+function skelCards(n, h) { return Array.from({ length: n }, () => `<div class="sk" style="height:${h || 90}px;margin-bottom:10px"></div>`).join(""); }
+
 async function apiCall(payload) {
   const ctl = new AbortController();
   const to = setTimeout(() => ctl.abort(), 30000);
@@ -945,7 +1013,7 @@ async function apiCall(payload) {
     });
     data = await res.json();
   } catch (e) {
-    showToast("Could not reach the server. Check your connection and try again.");
+    showToast("Network error. Please check your connection.");
     throw e;
   } finally { clearTimeout(to); }
   if (data && data.unauthorized) {
@@ -954,35 +1022,6 @@ async function apiCall(payload) {
   }
   return data;
 }
-
-/* LIVE LOGIN BAR */
-function renderLiveLoginBar(live) {
-  if (!live) return;
-  if (!isAdminUser()) { document.getElementById("teamLiveBtn").style.display = "none"; document.getElementById("teamLiveBody").innerHTML = ""; }
-  document.getElementById("llIn").textContent = live.loginTime || "--:--";
-  document.getElementById("llNet").textContent = live.netLogin || "00:00:00";
-  document.getElementById("llTarget").textContent = live.targetLabel || "07:00:00";
-  document.getElementById("llBreak").textContent = live.totalBreak || "00:00:00";
-  document.getElementById("llFill").style.width = (live.progressPct || 0) + "%";
-  document.getElementById("llPct").textContent = (live.progressPct || 0) + "%";
-  document.getElementById("llBadge").textContent = live.badge || "Not Logged In";
-
-  if (currentUser && isAdminUser() && Array.isArray(live.teamLive)) {
-    document.getElementById("teamLiveBtn").style.display = "inline-block";
-    document.getElementById("teamLiveCount").textContent = live.teamLive.length;
-    document.getElementById("teamLiveBody").innerHTML = live.teamLive.length
-      ? live.teamLive.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.loginTime)}</td><td><b>${esc(t.netLogin)}</b></td><td>${esc(t.totalBreak)}</td><td><span class="pill p-gold">${esc(t.badge)}</span></td></tr>`).join("")
-      : `<tr><td colspan="5" style="text-align:center;padding:16px">No active logins recorded today.</td></tr>`;
-  }
-}
-document.getElementById("teamLiveBtn").onclick = () => openModal("teamLiveModal");
-document.getElementById("refreshLiveBtn").onclick = async () => {
-  showToast("Refreshing live login status…");
-  try {
-    const d = await apiCall({ action: "GET_LIVE_LOGIN" });
-    if (d.success) renderLiveLoginBar(d.liveLogin);
-  } catch (e) {}
-};
 
 /* LOGIN */
 document.getElementById("pinToggleBtn").onclick = function () {
@@ -1008,7 +1047,7 @@ async function submitTeamLogin() {
   }
 
   btn.disabled = true;
-  btn.innerHTML = '<span class="spin"></span>Verifying…';
+  btn.innerHTML = '<span class="spin"></span>Signing in…';
   errEl.style.display = "none";
 
   try {
@@ -1027,6 +1066,7 @@ async function submitTeamLogin() {
       if (document.getElementById("rememberId").checked) localStorage.setItem("tara_last_id", identifier);
       else localStorage.removeItem("tara_last_id");
     } catch (e) {}
+
     currentUser = data.user;
     sessionToken = data.sessionToken;
     activeModules = (Array.isArray(data.modules) && data.modules.length > 0)
@@ -1058,9 +1098,8 @@ function initWorkspace(teamRoster, liveLogin) {
   document.getElementById("appShell").classList.add("ready");
 
   document.getElementById("tbUserRole").textContent = `${currentUser.role} · ${currentUser.workingType}`;
-  document.getElementById("tbUserBadge").textContent = `${currentUser.name} (${currentUser.fboId})`;
   document.getElementById("hubWelcomeName").textContent = `Welcome, ${currentUser.name}`;
-  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any module card to launch full screen.`;
+  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any module card to open.`;
 
   renderLiveLoginBar(liveLogin);
 
@@ -1109,7 +1148,7 @@ function renderHubCards() {
   const grid = document.getElementById("hubCardsGrid");
   grid.innerHTML = "";
   activeModules.forEach(mod => {
-    const meta = MODULE_META[mod.key] || { badge: "Workspace Module", desc: `Open ${mod.title} in full screen.` };
+    const meta = MODULE_META[mod.key] || { badge: "Module", desc: `Open ${mod.title}.` };
     const card = document.createElement("button");
     card.type = "button";
     card.className = "hub-card";
@@ -1125,17 +1164,19 @@ function renderHubCards() {
     card.onclick = () => openModule(mod.key, true);
     grid.appendChild(card);
   });
-
 }
 
 function openModule(key, pushHistory) {
   if (key !== "academy") stopAcademyMedia();
+  liveDrawer.classList.remove("open");
+  livePillBtn.classList.remove("open");
+
   const mod = activeModules.find(m => m.key === key);
   document.getElementById("hubHome").style.display = "none";
   document.getElementById("moduleStage").classList.add("active");
   document.getElementById("backToHubBtn").classList.add("show");
   document.getElementById("tbLogoBox").style.display = "none";
-  document.getElementById("tbMainTitle").textContent = mod ? mod.title : "Workspace Module";
+  document.getElementById("tbMainTitle").textContent = mod ? mod.title : "Module";
 
   document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
   document.getElementById("stageContainer").style.display = (key === "lms") ? "none" : "block";
@@ -1155,40 +1196,6 @@ function openModule(key, pushHistory) {
   if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
 }
 
-function stopAcademyMedia() {
-  clearInterval(acInterval); acInterval = null;
-  closePresenceCheck();
-  exitAcadFullscreen();
-  try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch (e) {}
-  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
-  try { if (bunnyPlayer && bunnyPlayer.pause) bunnyPlayer.pause(); } catch (e) {}
-  const aud = document.getElementById("acadHtmlAudio");
-  if (aud) { try { aud.pause(); } catch (e) {} }
-  ytPlayer = null; bunnyPlayer = null; bunnyPlaying = false; acActiveMod = null;
-  const box = document.getElementById("acadMediaBox");
-  if (box) box.innerHTML = "";
-}
-function isAdminUser() { return !!currentUser && (currentUser.isAdmin === true || String(currentUser.isAdmin).toLowerCase() === "true"); }
-function showAcadDone(allDone, pdfUrl) {
-  if (!allDone) return;
-  document.getElementById("acadDoneBanner").style.display = "block";
-  const link = document.getElementById("acadPdfLink");
-  const ok = isAdminUser() && pdfUrl && String(pdfUrl).startsWith("http");
-  if (ok) link.href = pdfUrl;
-  link.style.display = ok ? "inline-flex" : "none";
-}
-function unlockAcadQuiz() {
-  const q = document.getElementById("acadOpenQuizBtn");
-  q.disabled = false; q.classList.add("ready");
-  q.textContent = "Finished! Take quiz & submit learning ➔";
-  document.getElementById("acadStatusTxt").textContent = "✓ Finished";
-}
-function acMarkEnded() {
-  if (!acActiveMod || acEnded) return;
-  let dur = 0; try { dur = ytPlayer && ytPlayer.getDuration ? ytPlayer.getDuration() : 0; } catch (e) {}
-  if (dur && acWatched < dur * 0.7) { showToast("Please watch the full video to unlock the quiz."); return; }
-  acEnded = true; unlockAcadQuiz();
-}
 function showHubHome(pushHistory) {
   stopAcademyMedia();
   document.getElementById("moduleStage").classList.remove("active");
@@ -1209,33 +1216,63 @@ window.addEventListener("popstate", e => {
 });
 
 /* =========================================================
-   MODULE 2: INTEGRATED TRAINING ACADEMY
+   MODULE 2: TRAINING ACADEMY (training 17.html ENGINE)
+   - VIDEO: End-based (watch to the end)
+   - PDF: No timer at all (instant quiz access)
+   - AUDIO: End-based (listen to the end)
    ========================================================= */
 function acIsFs() {
-  const b = document.getElementById("acadMediaBox");
-  return !!(document.fullscreenElement || document.webkitFullscreenElement || (b && b.classList.contains("pseudo-fs")));
+  const b = document.getElementById("acadMediaCard");
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || (b && b.classList.contains("pseudo")));
 }
-function lockLandscape() { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }
-function unlockOrient() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} }
+function updAcadFsBtn() {
+  const b = document.getElementById("acadFsBtn");
+  b.textContent = acIsFs() ? "✕" : "⛶";
+  b.setAttribute("aria-label", acIsFs() ? "Exit full screen" : "Full screen");
+}
 function enterAcadFullscreen() {
-  const box = document.getElementById("acadMediaBox");
-  const fallback = () => box.classList.add("pseudo-fs");
-  if (box.requestFullscreen) box.requestFullscreen().then(lockLandscape).catch(fallback);
-  else if (box.webkitRequestFullscreen) { try { box.webkitRequestFullscreen(); lockLandscape(); } catch (e) { fallback(); } }
-  else fallback();
+  const box = document.getElementById("acadMediaCard");
+  const pseudo = () => { box.classList.add("pseudo"); document.body.style.overflow = "hidden"; updAcadFsBtn(); };
+  const r = box.requestFullscreen || box.webkitRequestFullscreen;
+  if (!r) return pseudo();
+  try {
+    Promise.resolve(r.call(box)).then(() => {
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+      updAcadFsBtn();
+    }).catch(pseudo);
+  } catch (e) { pseudo(); }
 }
 function exitAcadFullscreen() {
-  const box = document.getElementById("acadMediaBox");
-  if (box) box.classList.remove("pseudo-fs");
-  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-  unlockOrient();
+  const box = document.getElementById("acadMediaCard");
+  if (box) box.classList.remove("pseudo");
+  document.body.style.overflow = "";
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+  } catch (e) {}
+  if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+  updAcadFsBtn();
 }
-["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) unlockOrient(); }));
-document.getElementById("acadFsBtn").onclick = () => {
-  const box = document.getElementById("acadMediaBox");
-  if (document.fullscreenElement || box.classList.contains("pseudo-fs")) exitAcadFullscreen();
-  else enterAcadFullscreen();
-};
+["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
+  if (!acIsFs() && screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+  updAcadFsBtn();
+}));
+document.getElementById("acadFsBtn").onclick = () => acIsFs() ? exitAcadFullscreen() : enterAcadFullscreen();
+document.addEventListener("keydown", e => { if (e.key === "Escape" && acIsFs()) exitAcadFullscreen(); });
+
+function stopAcademyMedia() {
+  clearInterval(acInterval); acInterval = null;
+  closePresenceCheck();
+  exitAcadFullscreen();
+  try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch (e) {}
+  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
+  try { if (bunnyPlayer && bunnyPlayer.pause) bunnyPlayer.pause(); } catch (e) {}
+  const aud = document.getElementById("acadHtmlAudio");
+  if (aud) { try { aud.pause(); } catch (e) {} }
+  ytPlayer = null; bunnyPlayer = null; bunnyPlaying = false; acActiveMod = null;
+  const m = document.getElementById("acadMediaMount");
+  if (m) m.innerHTML = "";
+}
 
 async function loadAcademyModule() {
   try {
@@ -1250,7 +1287,15 @@ async function loadAcademyModule() {
     updateAcadProgress();
     renderAcadSidebar();
 
-    showAcadDone(acModules.length > 0 && acModules.every(m => acCompleted.includes(m.id)), data.pdfUrl);
+    const allDone = acModules.length > 0 && acModules.every(m => acCompleted.includes(m.id));
+    if (allDone) {
+      document.getElementById("acadDoneBanner").style.display = "block";
+      const link = document.getElementById("acadPdfLink");
+      if (isAdminUser() && data.pdfUrl && String(data.pdfUrl).startsWith("http")) {
+        link.href = data.pdfUrl;
+        link.style.display = "inline-flex";
+      }
+    }
 
     const firstPending = acModules.find(m => !acCompleted.includes(m.id)) || acModules[0];
     if (firstPending) loadAcadLesson(firstPending);
@@ -1261,9 +1306,11 @@ function updateAcadProgress() {
   const total = acModules.length;
   const done = acModules.filter(m => acCompleted.includes(m.id)).length;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-  document.getElementById("acadProgPill").textContent = `${done}/${total} Completed (${pct}%)`;
-  document.getElementById("acadSideCnt").textContent = `${done}/${total} done`;
-  document.getElementById("acadSideBar").style.width = pct + "%";
+  document.getElementById("acadProgPill").textContent = `${done} / ${total} Done`;
+  document.getElementById("acadSideCnt").textContent = `${done}/${total}`;
+  document.getElementById("acadProgLabel").textContent = `Course Progress · ${done} of ${total} Modules Completed`;
+  document.getElementById("acadProgPct").textContent = `${pct}%`;
+  document.getElementById("acadProgFill").style.width = `${pct}%`;
 }
 
 function renderAcadSidebar() {
@@ -1278,22 +1325,35 @@ function renderAcadSidebar() {
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "m-item" + (isDone ? " done" : "") + (isCur ? " cur" : "") + (!canOpen ? " locked" : "");
+    btn.className = "t-item" + (isDone ? " done" : "") + (isCur ? " cur" : "") + (!canOpen ? " locked" : "");
     btn.disabled = !canOpen;
-    const lockSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-    const chip = isDone ? '<span class="ms ms-done">Done</span>' : (isCur ? '<span class="ms ms-cur">Now</span>' : (canOpen ? '<span class="ms ms-open">Start</span>' : `<span class="ms ms-lock">${lockSvg} Locked</span>`));
-    const meta = canOpen ? `${esc(m.contentType)} · ${Math.max(1, Math.round(m.minSeconds / 60))} min` : `Finish module ${idx} to unlock`;
+    const stIcon = isDone ? "✅" : (isCur ? "▶️" : (canOpen ? "🔓" : "🔒"));
+    const ruleTag = m.contentType === "PDF" ? "Read & Quiz" : "Watch to End";
     btn.innerHTML = `
-      <div class="m-num">${isDone ? "✓" : (canOpen ? idx + 1 : lockSvg)}</div>
-      <div class="m-txt">
-        <div class="m-ttl">${esc(m.title)}</div>
-        <div class="m-meta">${meta}</div>
+      <div class="t-num">${idx + 1}</div>
+      <div class="t-info">
+        <div class="t-title">${esc(m.title)}</div>
+        <div class="t-meta"><span class="t-tag">${esc(m.contentType)}</span><span>${ruleTag}</span></div>
       </div>
-      ${chip}
+      <div style="font-size:13px;font-weight:800">${stIcon}</div>
     `;
     if (canOpen) btn.onclick = () => loadAcadLesson(m);
     box.appendChild(btn);
   });
+}
+
+function showAcadTapPlay(label) {
+  const b = document.getElementById("acadTapPlayBtn");
+  b.textContent = label || "▶ Tap to play";
+  b.classList.add("show");
+}
+function hideAcadTapPlay() { document.getElementById("acadTapPlayBtn").classList.remove("show"); }
+
+function unlockAcadQuizButton(label) {
+  const qBtn = document.getElementById("acadOpenQuizBtn");
+  qBtn.disabled = false;
+  qBtn.classList.add("ready");
+  qBtn.textContent = label || "Completed! Take Quiz & Submit Learning ➔";
 }
 
 function loadAcadLesson(mod) {
@@ -1301,19 +1361,22 @@ function loadAcadLesson(mod) {
   clearInterval(acInterval);
   closePresenceCheck();
   exitAcadFullscreen();
+  hideAcadTapPlay();
+  document.getElementById("acadUnmuteBtn").style.display = "none";
 
   acWatched = 0;
-  acRequired = Number(mod.minSeconds || 60);
+  acDuration = 0;
+  acMediaEnded = false;
+  acIdleSecs = 0;
   pcTriggered = false;
-  pcTargetSec = Math.max(15, Math.floor(acRequired * 0.55));
+  pcTargetSec = 0;
   try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
   ytPlayer = null;
   bunnyPlayer = null;
   bunnyPlaying = false;
-  acEnded = false; acEndBased = false;
 
   const isDone = acCompleted.includes(mod.id);
-  document.getElementById("acadModBadge").textContent = `MODULE ${mod.order} · ${mod.contentType}`;
+  const type = mod.contentType; // VIDEO, PDF, AUDIO
   document.getElementById("acadModTitle").textContent = mod.title;
   document.getElementById("acadQuizBox").classList.remove("show");
   document.getElementById("acadQuizErr").style.display = "none";
@@ -1329,133 +1392,295 @@ function loadAcadLesson(mod) {
   }
 
   const qBtn = document.getElementById("acadOpenQuizBtn");
-  if (isDone) {
-    qBtn.disabled = false;
-    qBtn.classList.add("ready");
-    qBtn.textContent = "Module Completed · Retake or Update Reflection";
-  } else {
-    qBtn.disabled = true;
-    qBtn.classList.remove("ready");
-    qBtn.textContent = "Complete Watch/Read Time to Unlock Quiz";
-  }
+  const hud = document.getElementById("acadHudBadge");
+  const stat2Lbl = document.getElementById("acadStat2Lbl");
+  const timerTxt = document.getElementById("acadTimerTxt");
+  const statusTxt = document.getElementById("acadStatusTxt");
 
   renderAcadSidebar();
   mountAcadMedia(mod);
-  if (!isDone) qBtn.textContent = acEndBased ? "Watch until the end to unlock the quiz" : `Read for ${Math.max(1, Math.round(acRequired / 60))} min to unlock the quiz`;
+
+  // RULE 1: PDF — NO TIMER AT ALL!
+  if (type === "PDF") {
+    hud.textContent = "● PDF DOCUMENT · NO TIMER";
+    stat2Lbl.textContent = "Format";
+    timerTxt.textContent = "Self-Paced PDF";
+    statusTxt.textContent = "Ready for Quiz";
+    unlockAcadQuizButton(isDone ? "Module Completed · Retake Quiz / Update Note" : "Read PDF & Take Quiz ➔");
+    return;
+  }
+
+  // RULE 2 & 3: VIDEO & AUDIO — END-BASED UNLOCK!
+  hud.textContent = type === "AUDIO" ? "● AUDIO · LISTEN TO END" : "● VIDEO · WATCH TO END";
+  stat2Lbl.textContent = "Watched";
+  timerTxt.textContent = "00:00";
+  statusTxt.textContent = isDone ? "Completed" : "Playing";
+
+  if (isDone) {
+    unlockAcadQuizButton("Module Completed · Retake Quiz / Update Note");
+  } else {
+    qBtn.disabled = true;
+    qBtn.classList.remove("ready");
+    qBtn.textContent = type === "AUDIO" ? "Listen to audio until the end to unlock quiz" : "Watch video until the end to unlock quiz";
+  }
+
+  const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
   acInterval = setInterval(() => {
     if (!acActiveMod || pcTimer) return;
-    let active = !document.hidden;
-    if (active && mod.contentType === "VIDEO") {
-      if (ytPlayer && ytPlayer.getPlayerState) active = ytPlayer.getPlayerState() === 1;
-      else if (bunnyPlayer) active = bunnyPlaying;
-    } else if (active && mod.contentType === "AUDIO") {
+
+    // Read real duration for Video or Audio
+    if (acDuration <= 0) {
+      try {
+        if (ytPlayer && ytPlayer.getDuration) { const d = ytPlayer.getDuration(); if (d > 0) acDuration = d; }
+        else if (bunnyPlayer) bunnyPlayer.getDuration(d => { if (d > 0) acDuration = d; });
+        else {
+          const aud = document.getElementById("acadHtmlAudio");
+          if (aud && aud.duration && isFinite(aud.duration)) acDuration = aud.duration;
+        }
+      } catch (e) {}
+    }
+
+    let playing = false;
+    if (type === "VIDEO") {
+      if (ytPlayer && ytPlayer.getPlayerState) playing = ytPlayer.getPlayerState() === 1;
+      else if (bunnyPlayer) playing = bunnyPlaying;
+    } else if (type === "AUDIO") {
       const aud = document.getElementById("acadHtmlAudio");
-      if (aud) active = !aud.paused;
+      playing = aud ? (!aud.paused && !aud.ended) : !document.hidden;
     }
-    const fmt = x => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
-    let dur = acRequired;
-    if (acEndBased && ytPlayer && ytPlayer.getDuration) { try { dur = Math.floor(ytPlayer.getDuration() || 0) || acRequired; } catch (e) {} }
+
+    const active = playing && !document.hidden;
     if (active) {
+      acIdleSecs = 0;
+      hideAcadTapPlay();
       acWatched++;
-      pcTargetSec = Math.max(20, Math.floor(dur * 0.5));
-      if (!pcTriggered && !acEnded && acWatched >= pcTargetSec && (acEndBased || acWatched < acRequired) && !acCompleted.includes(mod.id)) triggerPresenceCheck();
+
+      // Schedule single presence check at ~50% of media duration
+      if (!pcTriggered && !acMediaEnded && !isDone && acDuration >= 25) {
+        if (!pcTargetSec) pcTargetSec = Math.max(15, Math.floor(acDuration * 0.5));
+        if (acWatched >= pcTargetSec) {
+          triggerPresenceCheck();
+          return;
+        }
+      }
+    } else if (!document.hidden && !acMediaEnded && type === "VIDEO") {
+      const st = ytPlayer && ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+      if (st !== 3 && ++acIdleSecs >= 3) showAcadTapPlay("▶ Tap to play");
     }
-    let txt = `${fmt(acWatched)} / ${fmt(acRequired)}`;
-    if (acEndBased) {
-      try { txt = (ytPlayer && ytPlayer.getCurrentTime && dur) ? `${fmt(ytPlayer.getCurrentTime())} / ${fmt(dur)}` : `${fmt(acWatched)} watched`; } catch (e) {}
+
+    timerTxt.textContent = acDuration > 0 ? `${fmt(acWatched)} / ${fmt(acDuration)}` : fmt(acWatched);
+    if (!acMediaEnded) {
+      statusTxt.textContent = active ? "● Active" : "⏸ Paused";
+      statusTxt.style.color = active ? "var(--ok)" : "var(--warn)";
     }
-    document.getElementById("acadTimerTxt").textContent = txt;
-    if (!acEnded) document.getElementById("acadStatusTxt").textContent = active ? "● Playing · progress tracked" : "⏸ Paused (tap media, stay on this tab)";
-    if (!acEndBased && acWatched >= acRequired) unlockAcadQuiz();
   }, 1000);
 }
 
+function onAcadMediaEnded() {
+  if (!acActiveMod) return;
+  // Guard against false early 'ended' trigger if video duration is known
+  if (acDuration > 20 && acWatched < Math.floor(acDuration * 0.7) && !acCompleted.includes(acActiveMod.id)) {
+    showToast("Please watch the complete lesson from start to finish.");
+    restartAcadMedia();
+    return;
+  }
+  acMediaEnded = true;
+  hideAcadTapPlay();
+  document.getElementById("acadStatusTxt").textContent = "✓ Finished";
+  document.getElementById("acadStatusTxt").style.color = "var(--ok)";
+  unlockAcadQuizButton("Finished! Take Quiz & Submit Learning ➔");
+}
+
+function restartAcadMedia() {
+  acWatched = 0;
+  acMediaEnded = false;
+  pcTriggered = false;
+  pcTargetSec = 0;
+  hideAcadTapPlay();
+  try {
+    if (ytPlayer && ytPlayer.seekTo) { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); }
+    else if (bunnyPlayer) { bunnyPlayer.setCurrentTime(0); bunnyPlayer.play(); }
+    else {
+      const aud = document.getElementById("acadHtmlAudio");
+      if (aud) { aud.currentTime = 0; aud.play(); }
+    }
+  } catch (e) {}
+}
+
+document.getElementById("acadTapPlayBtn").onclick = () => {
+  hideAcadTapPlay();
+  acIdleSecs = 0;
+  try {
+    if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
+    else if (bunnyPlayer) bunnyPlayer.play();
+    else {
+      const aud = document.getElementById("acadHtmlAudio");
+      if (aud) aud.play();
+    }
+  } catch (e) {}
+};
+
 function mountAcadMedia(mod) {
-  const box = document.getElementById("acadMediaBox");
-  box.className = "media-box";
-  box.innerHTML = `<button type="button" class="exit-fs-float" onclick="exitAcadFullscreen()">✕ Exit Full Screen</button>`;
+  const card = document.getElementById("acadMediaCard");
+  const mount = document.getElementById("acadMediaMount");
+  card.className = "video-card";
+  mount.innerHTML = "";
 
   const driveId = (String(mod.mediaSource || "").match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/) || [])[1];
-  const ytId = (String(mod.mediaSource || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
+  const ytId = (String(mod.mediaSource || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
 
+  // 1. PDF MODE (NO TIMER)
   if (mod.contentType === "PDF") {
-    box.classList.add("pdf-aspect");
+    card.classList.add("pdf-mode");
     const url = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : mod.mediaSource;
-    box.insertAdjacentHTML("beforeend", `<iframe src="${esc(url)}" allow="autoplay"></iframe>`);
+    mount.innerHTML = `<iframe src="${esc(url)}" allow="autoplay"></iframe>`;
     return;
   }
+
+  // 2. AUDIO MODE (END-BASED + FORWARD SEEK BLOCKED)
   if (mod.contentType === "AUDIO") {
-    box.classList.add("audio-aspect");
-    if (driveId) {
-      box.insertAdjacentHTML("beforeend", `<div style="font-size:32px;margin-bottom:6px">🎧</div><div style="font-weight:800;margin-bottom:10px">Audio Training Session</div><iframe src="https://drive.google.com/file/d/${driveId}/preview" style="position:relative;width:100%;height:80px;border-radius:10px"></iframe>`);
-    } else {
-      box.insertAdjacentHTML("beforeend", `<div style="font-size:32px;margin-bottom:6px">🎧</div><audio id="acadHtmlAudio" controls controlsList="nodownload noplaybackrate" style="width:100%"><source src="${esc(mod.mediaSource)}"></audio>`);
-    }
+    card.classList.add("audio-mode");
+    const audioSrc = driveId ? `https://drive.google.com/uc?export=open&id=${driveId}` : mod.mediaSource;
+    mount.innerHTML = `
+      <div style="font-size:38px;margin-bottom:8px">🎧</div>
+      <div style="font-weight:800;font-size:15px;margin-bottom:12px">${esc(mod.title)}</div>
+      <audio id="acadHtmlAudio" controls controlsList="nodownload noplaybackrate" preload="metadata" style="width:100%;max-width:460px">
+        <source src="${esc(audioSrc)}">
+      </audio>
+    `;
     const aud = document.getElementById("acadHtmlAudio");
-    if (aud) { acEndBased = true; aud.addEventListener("ended", acMarkEnded); }
+    let maxHeard = 0;
+    aud.addEventListener("timeupdate", () => { if (!aud.seeking && aud.currentTime > maxHeard) maxHeard = aud.currentTime; });
+    aud.addEventListener("seeking", () => {
+      if (!acCompleted.includes(mod.id) && aud.currentTime > maxHeard + 1.5) {
+        aud.currentTime = maxHeard;
+        showToast("Forward skipping is disabled during training.");
+      }
+    });
+    aud.addEventListener("ended", onAcadMediaEnded);
+    // Fallback if Google Drive blocks direct audio streaming for a specific file
+    aud.addEventListener("error", () => {
+      if (driveId) {
+        mount.innerHTML = `
+          <div style="font-size:34px;margin-bottom:6px">🎧</div>
+          <div style="font-weight:800;margin-bottom:10px">Listen to the complete audio track</div>
+          <iframe src="https://drive.google.com/file/d/${driveId}/preview" style="position:relative;width:100%;height:84px;border-radius:10px"></iframe>
+        `;
+        setTimeout(() => { if (acActiveMod && acActiveMod.id === mod.id) onAcadMediaEnded(); }, Math.max(30, Number(mod.minSeconds || 60)) * 1000);
+      }
+    }, true);
     return;
   }
 
-  box.classList.add("video-aspect");
+  // 3. VIDEO MODE (END-BASED + ANTI-SKIP SHIELD)
   if (ytId) {
-    acEndBased = true;
-    box.insertAdjacentHTML("beforeend", `<div id="acadYtFrame"></div><div class="yshield"></div>`);
-    const playOverlay = document.createElement("button");
-    playOverlay.type = "button";
-    playOverlay.textContent = "▶ Tap to Start Video";
-    playOverlay.style.cssText = "position:absolute;inset:0;z-index:5;background:rgba(11,22,53,.78);color:#fff;border:0;font-size:17px;font-weight:800;cursor:pointer;display:none";
-    playOverlay.onclick = () => { if (ytPlayer && ytPlayer.playVideo) { ytPlayer.playVideo(); playOverlay.style.display = "none"; } };
-    box.appendChild(playOverlay);
-
+    mount.innerHTML = `<div id="acadYtFrame"></div><div class="yshield"></div>`;
     const initYt = () => {
       ytPlayer = new YT.Player("acadYtFrame", {
         videoId: ytId, width: "100%", height: "100%",
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
         events: {
-          onReady: e => { e.target.playVideo(); setTimeout(() => { if (e.target && e.target.getPlayerState && e.target.getPlayerState() !== 1) playOverlay.style.display = "block"; }, 1200); },
-          onStateChange: e => { if (e.data === 1) playOverlay.style.display = "none"; if (e.data === 0) acMarkEnded(); }
+          onReady: e => {
+            e.target.playVideo();
+            setTimeout(() => {
+              try {
+                if (ytPlayer && ytPlayer.getPlayerState() !== 1) {
+                  ytPlayer.mute();
+                  ytPlayer.playVideo();
+                  const ub = document.getElementById("acadUnmuteBtn");
+                  ub.style.display = "block";
+                  ub.onclick = () => { try { ytPlayer.unMute(); } catch (x) {} ub.style.display = "none"; };
+                }
+              } catch (x) {}
+            }, 1800);
+          },
+          onStateChange: e => {
+            if (e.data === 1) { hideAcadTapPlay(); acIdleSecs = 0; }
+            if (e.data === 0) onAcadMediaEnded();
+          }
         }
       });
     };
     if (window.YT && YT.Player) initYt();
-    else { window.onYouTubeIframeAPIReady = initYt; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
+    else {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { prev && prev(); initYt(); };
+      if (!document.getElementById("ytapi")) {
+        const s = document.createElement("script");
+        s.id = "ytapi"; s.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(s);
+      }
+    }
     return;
   }
 
   if (String(mod.mediaSource || "").includes("<iframe")) {
-    box.insertAdjacentHTML("beforeend", mod.mediaSource);
-    const ifr = box.querySelector("iframe");
+    mount.innerHTML = mod.mediaSource;
+    const ifr = mount.querySelector("iframe");
     if (ifr && window.playerjs) {
       bunnyPlayer = new playerjs.Player(ifr);
       bunnyPlayer.on("ready", () => bunnyPlayer.play());
-      bunnyPlayer.on("play", () => { bunnyPlaying = true; });
+      bunnyPlayer.on("play", () => { bunnyPlaying = true; hideAcadTapPlay(); });
       bunnyPlayer.on("pause", () => { bunnyPlaying = false; });
-      bunnyPlayer.on("ended", acMarkEnded);
-      acEndBased = true;
+      bunnyPlayer.on("ended", onAcadMediaEnded);
     }
   }
 }
 
+/* PRESENCE CHECK (training 17.html RING) */
 function triggerPresenceCheck() {
   pcTriggered = true;
-  pcDeadline = Date.now() + 20000;
+  pcDeadline = Date.now() + PC_SECS * 1000;
   exitAcadFullscreen();
-  if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
-  if (bunnyPlayer) bunnyPlayer.pause();
+  try {
+    if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+    else if (bunnyPlayer) bunnyPlayer.pause();
+    else { const aud = document.getElementById("acadHtmlAudio"); if (aud) aud.pause(); }
+  } catch (e) {}
+
   document.getElementById("pcModal").classList.add("open");
   pcTimer = setInterval(() => {
     const left = Math.max(0, Math.ceil((pcDeadline - Date.now()) / 1000));
-    document.getElementById("pcSec").textContent = left;
-    if (left <= 0) { closePresenceCheck(); showToast("Presence check missed! Timer restarted."); loadAcadLesson(acActiveMod); }
-  }, 300);
+    document.getElementById("pcSec").textContent = left + "s";
+    document.getElementById("pcRing").style.strokeDashoffset = 327 * (1 - left / PC_SECS);
+    if (left <= 0) {
+      closePresenceCheck();
+      showToast("Presence check missed! Lesson restarted from beginning.");
+      restartAcadMedia();
+    }
+  }, 250);
 }
 function closePresenceCheck() { clearInterval(pcTimer); pcTimer = null; document.getElementById("pcModal").classList.remove("open"); }
 document.getElementById("pcConfirmBtn").onclick = () => {
   closePresenceCheck();
-  if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
-  if (bunnyPlayer) bunnyPlayer.play();
+  try {
+    if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
+    else if (bunnyPlayer) bunnyPlayer.play();
+    else { const aud = document.getElementById("acadHtmlAudio"); if (aud) aud.play(); }
+  } catch (e) {}
 };
+
+document.addEventListener("visibilitychange", () => {
+  if (!acActiveMod || acActiveMod.contentType === "PDF" || acMediaEnded) return;
+  if (document.hidden) {
+    try {
+      if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) { acResumeOnShow = true; ytPlayer.pauseVideo(); }
+      else if (bunnyPlayer && bunnyPlaying) { acResumeOnShow = true; bunnyPlayer.pause(); }
+      else {
+        const aud = document.getElementById("acadHtmlAudio");
+        if (aud && !aud.paused) { acResumeOnShow = true; aud.pause(); }
+      }
+    } catch (e) {}
+  } else if (acResumeOnShow && !pcTimer) {
+    acResumeOnShow = false;
+    try {
+      if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
+      else if (bunnyPlayer) bunnyPlayer.play();
+      else { const aud = document.getElementById("acadHtmlAudio"); if (aud) aud.play(); }
+    } catch (e) {}
+  }
+});
 
 document.getElementById("acadOpenQuizBtn").onclick = () => {
   exitAcadFullscreen();
@@ -1490,7 +1715,7 @@ document.getElementById("acadSubmitQuizBtn").onclick = async () => {
   const btn = document.getElementById("acadSubmitQuizBtn");
   const errBox = document.getElementById("acadQuizErr");
   btn.disabled = true;
-  btn.textContent = "Grading & Generating Report…";
+  btn.textContent = "Submitting & Saving…";
   errBox.style.display = "none";
 
   try {
@@ -1508,7 +1733,12 @@ document.getElementById("acadSubmitQuizBtn").onclick = async () => {
 
     if (data.allDone) {
       clearInterval(acInterval);
-      showAcadDone(true, data.pdfUrl);
+      document.getElementById("acadDoneBanner").style.display = "block";
+      if (isAdminUser() && data.pdfUrl && String(data.pdfUrl).startsWith("http")) {
+        const link = document.getElementById("acadPdfLink");
+        link.href = data.pdfUrl;
+        link.style.display = "inline-flex";
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       const nextMod = acModules.find(m => !acCompleted.includes(m.id));
@@ -1521,7 +1751,7 @@ document.getElementById("acadSubmitQuizBtn").onclick = async () => {
 };
 
 /* =========================================================
-   MODULE 3: ATTENDANCE, STRIKE GOVERNANCE & MODAL LEAVE
+   MODULE 3: ATTENDANCE, STRIKES & BUTTON-TRIGGERED LEAVE
    ========================================================= */
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 document.getElementById("prevMonthBtn").onclick = () => { calMonth--; if (calMonth < 1) { calMonth = 12; calYear--; } loadAttendanceModule(); };
@@ -1530,7 +1760,7 @@ document.getElementById("nextMonthBtn").onclick = () => { calMonth++; if (calMon
 async function loadAttendanceModule() {
   document.getElementById("monthLabel").textContent = `${MONTH_NAMES[calMonth - 1]} ${calYear}`;
   const grid = document.getElementById("calendarGrid");
-  grid.innerHTML = Array(35).fill('<div class="sk" style="height:54px"></div>').join("");
+  grid.innerHTML = Array(35).fill('<div class="sk" style="height:52px"></div>').join("");
 
   const targetFboId = isAdminUser() ? document.getElementById("adminAttSelect").value : currentUser.fboId;
   try {
@@ -1653,15 +1883,16 @@ window.decideLeave = function (ticketId, decision) {
 };
 
 /* =========================================================
-   MODULE 4: TASKS & ACTIVE-ONLY CANDIDATE PIPELINE
+   MODULE 4: TASKS & ACTIVE-ONLY PIPELINE
    ========================================================= */
 const DEAD_LEAD = /not\s*interested|reject|not\s*selected|declin|dropped|\bdead\b/i;
 function isActiveLead(c) {
   return !DEAD_LEAD.test([c.currentStage, c.result, c.latestRemark, c.assessment, c.onboarding, c.closing].join(" | "));
 }
+
 async function loadTasksPipelineModule() {
   const targetFboId = isAdminUser() ? document.getElementById("adminPipeSelect").value : currentUser.fboId;
-  document.getElementById("pipelineCardsList").innerHTML = skelCards(3);
+  document.getElementById("pipelineCardsList").innerHTML = skelCards(3, 96);
   try {
     const data = await apiCall({ action: "GET_TASKS_PIPELINE", targetFboId });
     if (!data.success) return;
@@ -1673,6 +1904,7 @@ async function loadTasksPipelineModule() {
     document.getElementById("tkAftD1").textContent = t.afterD1Pending || 0;
     document.getElementById("tkPreD2").textContent = t.preD2Pending || 0;
     document.getElementById("tkClose").textContent = t.closingPending || 0;
+
     const all = data.candidates || [];
     cachedPipeList = all.filter(isActiveLead);
     const hid = (data.hiddenNotInterestedCount || 0) + (all.length - cachedPipeList.length);
@@ -1704,7 +1936,7 @@ function renderPipelineList() {
   document.getElementById("pipeCount").textContent = filtered.length;
   const box = document.getElementById("pipelineCardsList");
   if (!filtered.length) {
-    box.innerHTML = emptyState("No active leads here", "Try another stage or clear the search.");
+    box.innerHTML = `<p style="font-size:13px;color:var(--mute);padding:12px 0">No active leads matching filter.</p>`;
     return;
   }
   box.innerHTML = filtered.slice(0, 90).map(c => `
@@ -1771,7 +2003,7 @@ function renderGlobalSearchMatches(matches, isAdmin) {
   const box = document.getElementById("globalSearchResults");
   box.innerHTML = matches.length
     ? `<div class="tbl-wrap"><table><thead><tr><th>Stage</th><th>Timestamp</th><th>Applicant Name</th><th>Submitted By</th><th>Contact (${isAdmin ? "Full" : "Masked"})</th><th>Email (${isAdmin ? "Full" : "Masked"})</th></tr></thead><tbody>${matches.map(m => `<tr><td><span class="pill p-info">${esc(m.stage)}</span></td><td>${esc(m.timestamp)}</td><td><b>${esc(m.applicantName)}</b></td><td><span class="pill p-gold">${esc(m.submittedBy)}</span></td><td>${esc(m.phone)}</td><td>${esc(m.email)}</td></tr>`).join("")}</tbody></table></div>`
-    : emptyState("No matching applicant", "Check the spelling or try fewer letters.");
+    : `<p style="font-size:13px;color:var(--mute)">No matching applicant found across company logs.</p>`;
 }
 
 /* =========================================================
@@ -1919,7 +2151,7 @@ async function loadTicketsModule() {
             </div>
           `;
         }).join("")
-      : emptyState("No tickets yet", "Tap Raise Support Ticket if something looks wrong.");
+      : `<p style="font-size:13px;color:var(--mute)">No support tickets raised yet.</p>`;
   } catch (e) {}
 }
 
@@ -1969,7 +2201,6 @@ document.getElementById("savePinBtn").onclick = async () => {
 
 function startHeartbeat() {
   clearInterval(heartbeatTimer);
-  clearInterval(liveLoginTimer);
   heartbeatTimer = setInterval(async () => {
     if (!currentUser || !sessionToken) return;
     try {
@@ -1981,19 +2212,19 @@ function startHeartbeat() {
   }, 15000);
 }
 
-function stopAllTimers() {
-  clearInterval(heartbeatTimer); clearInterval(liveLoginTimer); clearInterval(acInterval); clearInterval(pcTimer);
-  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
-}
 function forceLogout(msg) {
-  stopAllTimers();
+  clearInterval(heartbeatTimer);
+  stopAcademyMedia();
   try { sessionStorage.setItem("tara_logout_msg", msg); } catch (e) {}
   window.location.reload();
 }
 
-document.getElementById("logoutBtn").onclick = () => { stopAllTimers(); window.location.reload(); };
+document.getElementById("logoutBtn").onclick = () => {
+  clearInterval(heartbeatTimer);
+  stopAcademyMedia();
+  window.location.reload();
+};
 
-/* v2: remembered ID, logout notice, header height, Esc closes modals */
 (function () {
   try {
     const saved = localStorage.getItem("tara_last_id");
@@ -2002,12 +2233,13 @@ document.getElementById("logoutBtn").onclick = () => { stopAllTimers(); window.l
     if (msg) {
       sessionStorage.removeItem("tara_logout_msg");
       const el = document.getElementById("loginError");
-      el.textContent = msg; el.style.display = "block";
+      el.textContent = msg;
+      el.style.display = "block";
     }
   } catch (e) {}
-  const wrap = document.querySelector(".sticky-header-wrap");
-  if (wrap && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", wrap.offsetHeight + "px")).observe(wrap);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+  });
 })();
 </script>
 </body>

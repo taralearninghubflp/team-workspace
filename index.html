@@ -291,6 +291,24 @@ tr:last-child td{border-bottom:0}
   .toast{left:16px;right:16px;text-align:center;bottom:calc(76px + var(--safe-b))}
   .pdf-aspect{height:62dvh}.sec-head h2{font-size:18px}
 }
+
+/* academy module list v3 */
+.acad-prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.acad-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));border-radius:99px;transition:width .4s}
+.m-item{gap:12px;padding:12px;border-radius:14px;background:var(--card);min-height:60px;transition:border-color .2s,box-shadow .2s}
+.m-item:not(.locked):hover{border-color:var(--gold)}
+.m-item.cur{background:var(--card);border-color:var(--navy);box-shadow:0 0 0 3px var(--gold-soft)}
+.m-item.done{background:var(--card);border-color:rgba(22,163,74,.4)}
+.m-item.locked{opacity:1;cursor:not-allowed;background:var(--bg);border-style:dashed;color:var(--mute)}
+.m-item.locked .m-num{background:transparent;border-style:dashed;color:var(--mute)}
+.m-txt{flex:1;min-width:0}
+.m-ttl{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-meta{font-size:11.5px;color:var(--mute);margin-top:1px}
+.m-item.locked .m-ttl{font-weight:700}
+.ms{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}
+.ms-done{background:var(--ok-soft);color:var(--ok)}.ms-cur{background:var(--navy);color:#fff}
+.ms-open{background:var(--gold-soft);color:#9A6B12}[data-theme=dark] .ms-open{color:var(--gold)}
+.ms-lock{background:rgba(100,116,139,.14);color:var(--mute)}
 </style>
 </head>
 <body>
@@ -444,7 +462,7 @@ tr:last-child td{border-bottom:0}
           </div>
 
           <div class="card">
-            <h3 style="font-size:15px;font-weight:800;margin-bottom:12px">Course Modules</h3>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h3 style="font-size:15px;font-weight:800">Course modules</h3><span id="acadSideCnt" style="font-size:12px;font-weight:700;color:var(--mute)">0/0</span></div><div class="acad-prog"><i id="acadSideBar"></i></div>
             <div id="acadSidebarList"></div>
           </div>
         </div>
@@ -1105,6 +1123,7 @@ function renderHubCards() {
 }
 
 function openModule(key, pushHistory) {
+  if (key !== "academy") stopAcademyMedia();
   const mod = activeModules.find(m => m.key === key);
   document.getElementById("hubHome").style.display = "none";
   document.getElementById("moduleStage").classList.add("active");
@@ -1131,10 +1150,21 @@ function openModule(key, pushHistory) {
   if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
 }
 
-function showHubHome(pushHistory) {
-  clearInterval(acInterval);
+function stopAcademyMedia() {
+  clearInterval(acInterval); acInterval = null;
   closePresenceCheck();
   exitAcadFullscreen();
+  try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch (e) {}
+  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
+  try { if (bunnyPlayer && bunnyPlayer.pause) bunnyPlayer.pause(); } catch (e) {}
+  const aud = document.getElementById("acadHtmlAudio");
+  if (aud) { try { aud.pause(); } catch (e) {} }
+  ytPlayer = null; bunnyPlayer = null; bunnyPlaying = false; acActiveMod = null;
+  const box = document.getElementById("acadMediaBox");
+  if (box) box.innerHTML = "";
+}
+function showHubHome(pushHistory) {
+  stopAcademyMedia();
   syncQuickSwitch(null);
   document.getElementById("moduleStage").classList.remove("active");
   document.getElementById("hubHome").style.display = "block";
@@ -1200,6 +1230,8 @@ function updateAcadProgress() {
   const done = acModules.filter(m => acCompleted.includes(m.id)).length;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   document.getElementById("acadProgPill").textContent = `${done}/${total} Completed (${pct}%)`;
+  document.getElementById("acadSideCnt").textContent = `${done}/${total} done`;
+  document.getElementById("acadSideBar").style.width = pct + "%";
 }
 
 function renderAcadSidebar() {
@@ -1216,13 +1248,16 @@ function renderAcadSidebar() {
     btn.type = "button";
     btn.className = "m-item" + (isDone ? " done" : "") + (isCur ? " cur" : "") + (!canOpen ? " locked" : "");
     btn.disabled = !canOpen;
+    const lockSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    const chip = isDone ? '<span class="ms ms-done">Done</span>' : (isCur ? '<span class="ms ms-cur">Now</span>' : (canOpen ? '<span class="ms ms-open">Start</span>' : `<span class="ms ms-lock">${lockSvg} Locked</span>`));
+    const meta = canOpen ? `${esc(m.contentType)} · ${Math.max(1, Math.round(m.minSeconds / 60))} min` : `Finish module ${idx} to unlock`;
     btn.innerHTML = `
-      <div class="m-num">${isDone ? "✓" : idx + 1}</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.title)}</div>
-        <div style="font-size:11px;color:var(--mute)">${esc(m.contentType)} · ${Math.max(1, Math.round(m.minSeconds / 60))} min</div>
+      <div class="m-num">${isDone ? "✓" : (canOpen ? idx + 1 : lockSvg)}</div>
+      <div class="m-txt">
+        <div class="m-ttl">${esc(m.title)}</div>
+        <div class="m-meta">${meta}</div>
       </div>
-      <div>${isDone ? "✅" : (canOpen ? "▶️" : "🔒")}</div>
+      ${chip}
     `;
     if (canOpen) btn.onclick = () => loadAcadLesson(m);
     box.appendChild(btn);

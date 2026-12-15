@@ -35,6 +35,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* AUTO-RESTORE SPLASH */
+.boot-splash{position:fixed;inset:0;z-index:1200;background:var(--navy);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.boot-splash.show{display:flex}
+.boot-spinner{width:34px;height:34px;border:3px solid rgba(255,255,255,.22);border-top-color:var(--gold);border-radius:50%;animation:rot .75s linear infinite}
+
 /* LOGIN */
 .auth-screen{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:var(--bg);display:flex;flex-direction:column}
 .auth-hero{background:linear-gradient(145deg,var(--navy),var(--navy-2));color:#fff;padding:calc(32px + var(--safe-t)) 22px 76px;position:relative;overflow:hidden}
@@ -84,7 +89,6 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .gold-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
 .tb-actions{display:flex;align-items:center;gap:6px;flex:none}
 
-/* COMPACT LIVE LOGIN PILL (AUTO-HIDDEN DRAWER, OPENS ON TAP) */
 .live-pill-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:99px;border:1px solid rgba(74,222,128,.45);background:rgba(22,163,74,.2);color:#86EFAC;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .live-pill-btn i{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pulseDot 1.6s infinite}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
@@ -94,7 +98,6 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:14px}
 .logout-btn{height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
 
-/* COLLAPSIBLE LIVE LOGIN DRAWER */
 .live-drawer{display:none;background:#0E1E46;color:#fff;border-bottom:2px solid rgba(200,157,60,.45)}
 .live-drawer.open{display:block;animation:slideDown .2s ease}
 @keyframes slideDown{from{opacity:0;transform:translateY(-6px)}}
@@ -110,7 +113,7 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .llb-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(200,157,60,.2);border:1px solid rgba(200,157,60,.5);color:#FDE68A}
 .llb-mini-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
 
-/* HUB HOME (CLEAN MAIN PORTAL) */
+/* HUB HOME */
 .hub-wrap{max-width:1240px;width:100%;margin:auto;padding:20px 16px calc(36px + var(--safe-b))}
 .hub-welcome{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
 .hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:7px}
@@ -160,15 +163,7 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .modal-top h3{font-size:17px;font-weight:800}
 .modal-close{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
 
-/* LMS FULLSCREEN */
-#pane-lms.active{display:flex;flex-direction:column;height:calc(100dvh - 55px - var(--safe-t))}
-.lms-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:9px 14px}
-.lms-frame-wrap{flex:1;width:100%;background:#070B16;position:relative}
-.lms-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-/* =========================================================
-   TRAINING ACADEMY (INSPIRED BY training(17).html LMS COURSE UI)
-   ========================================================= */
+/* TRAINING ACADEMY */
 .acad-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,var(--teal-soft),var(--card) 65%);border:1px solid var(--line);border-left:5px solid var(--teal);margin-bottom:12px}
 .acad-banner h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .acad-banner p{font-size:12.5px;color:var(--mute)}
@@ -228,7 +223,6 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .t-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);margin-top:2px}
 .t-tag{font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;background:rgba(15,118,110,.14);color:var(--teal)}
 
-/* PRESENCE MODAL (FROM training(17).html) */
 .pc-modal{display:none;position:fixed;inset:0;z-index:4000;background:rgba(6,12,28,.92);color:#fff;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:20px}
 .pc-modal.open{display:flex}
 .pc-ring{position:relative;width:120px;height:120px;display:grid;place-items:center}
@@ -319,6 +313,12 @@ tr:last-child td{border-bottom:0}
 </head>
 <body>
 
+<!-- AUTO-RESTORE SPLASH (SHOWN BRIEFLY ON REFRESH WHILE VERIFYING SAVED SESSION) -->
+<div class="boot-splash" id="bootSplash">
+  <div class="boot-spinner"></div>
+  <div style="font-size:15px;font-weight:800">Restoring TARA Workspace…</div>
+</div>
+
 <!-- LOGIN VIEW -->
 <div class="auth-screen" id="authScreen">
   <section class="auth-hero">
@@ -348,7 +348,7 @@ tr:last-child td{border-bottom:0}
         <button type="button" class="pin-toggle" id="pinToggleBtn">Show</button>
       </div>
     </div>
-    <label class="remember"><input type="checkbox" id="rememberId" checked> Remember my ID on this device</label>
+    <label class="remember"><input type="checkbox" id="rememberId" checked> Stay signed in on this device</label>
     <button type="button" class="btn-login" id="loginSubmitBtn">Sign in</button>
     <div class="err-box" id="loginError" role="alert"></div>
   </main>
@@ -370,7 +370,6 @@ tr:last-child td{border-bottom:0}
           </div>
         </div>
         <div class="tb-actions">
-          <!-- COMPACT LIVE LOGIN PILL (HIDDEN DRAWER OPENS ON TAP) -->
           <button type="button" class="live-pill-btn" id="liveTogglePill" title="Tap to view live login hours">
             <i></i><span id="livePillText">Live</span><span class="chev">▾</span>
           </button>
@@ -380,7 +379,7 @@ tr:last-child td{border-bottom:0}
       </div>
     </header>
 
-    <!-- COLLAPSIBLE LIVE LOGIN DRAWER (OPENS ONLY WHEN PILL IS TAPPED) -->
+    <!-- COLLAPSIBLE LIVE LOGIN DRAWER -->
     <div class="live-drawer" id="liveDrawer">
       <div class="ld-inner">
         <div class="ld-top">
@@ -406,12 +405,12 @@ tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <!-- MAIN PORTAL HUB (CARDS) -->
+  <!-- MAIN PORTAL HUB -->
   <div class="hub-wrap" id="hubHome">
     <div class="hub-welcome">
       <div class="hub-tag">● TARA Executive Workspace</div>
       <h1 id="hubWelcomeName">Welcome back</h1>
-      <p id="hubWelcomeSub">Tap any module below to open it in full view.</p>
+      <p id="hubWelcomeSub">Tap any module below to open it.</p>
     </div>
     <div class="hub-sec-title">Workspace Modules</div>
     <div class="hub-grid" id="hubCardsGrid"></div>
@@ -419,20 +418,8 @@ tr:last-child td{border-bottom:0}
 
   <!-- INDIVIDUAL MODULE STAGE -->
   <div class="module-stage" id="moduleStage">
-    <!-- 1. DAILY LMS -->
-    <section class="view-pane" id="pane-lms">
-      <div class="lms-bar">
-        <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700">
-          <span class="pill p-ok">● Daily Learning Hub</span>
-          <span id="lmsUserLabel">SSO Active</span>
-        </div>
-        <a id="lmsExternalLink" href="https://taralearninghubflp.github.io/learning-portal/" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;display:inline-flex;align-items:center">Open External ↗</a>
-      </div>
-      <div class="lms-frame-wrap"><iframe id="lmsIframe" title="TARA Daily Learning LMS" allow="autoplay; fullscreen; camera; microphone"></iframe></div>
-    </section>
-
     <div class="stage-container" id="stageContainer">
-      <!-- 2. TRAINING ACADEMY (training 17.html STYLE: VIDEO END-BASED, PDF NO-TIMER, AUDIO END-BASED) -->
+      <!-- TRAINING ACADEMY -->
       <section class="view-pane" id="pane-academy">
         <div class="acad-banner">
           <div>
@@ -458,13 +445,11 @@ tr:last-child td{border-bottom:0}
         </div>
 
         <div class="acad-layout">
-          <!-- CURRICULUM SIDEBAR (LEFT ON DESKTOP, BELOW ON MOBILE) -->
           <aside class="acad-side">
             <div class="acad-side-head"><span>Course Modules</span><small id="acadSideCnt">0/0</small></div>
             <div class="acad-list" id="acadSidebarList"></div>
           </aside>
 
-          <!-- MEDIA STAGE + STATS + QUIZ -->
           <div>
             <div class="video-card" id="acadMediaCard">
               <div class="video-hud" id="acadHudBadge">● VIDEO · WATCH TO END</div>
@@ -499,7 +484,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 3. ATTENDANCE, STRIKES & BUTTON-TRIGGERED LEAVE -->
+      <!-- ATTENDANCE, STRIKES & BUTTON-TRIGGERED LEAVE -->
       <section class="view-pane" id="pane-attendance">
         <div class="sec-head">
           <div>
@@ -567,13 +552,12 @@ tr:last-child td{border-bottom:0}
         <div class="card">
           <div class="sec-head" style="margin-bottom:12px">
             <h3 style="font-size:16px;font-weight:800" id="leaveListHeading">My Leave Requests</h3>
-            <button type="button" class="btn-pri" onclick="openLeaveModal()">+ New Leave Request</button>
           </div>
           <div id="leaveRequestsList"><p style="font-size:13px;color:var(--mute)">No leave requests recorded.</p></div>
         </div>
       </section>
 
-      <!-- 4. TASKS & ACTIVE-ONLY PIPELINE -->
+      <!-- TASKS & ACTIVE-ONLY PIPELINE -->
       <section class="view-pane" id="pane-tasks">
         <div class="sec-head">
           <div>
@@ -618,7 +602,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 5. FORM TRACKERS & ANTI-CHEAT SEARCH -->
+      <!-- FORM TRACKERS & ANTI-CHEAT SEARCH -->
       <section class="view-pane" id="pane-forms">
         <div class="sec-head">
           <div>
@@ -654,7 +638,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 6. PERFORMANCE, SESSIONS FUNNEL (WEEKLY/MONTHLY/TOTAL) & FLAGS -->
+      <!-- PERFORMANCE, SESSIONS FUNNEL & FLAGS -->
       <section class="view-pane" id="pane-performance">
         <div class="sec-head">
           <div>
@@ -721,7 +705,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 7. LEADERBOARDS & WALL OF FAME -->
+      <!-- LEADERBOARDS & WALL OF FAME -->
       <section class="view-pane" id="pane-leaderboard">
         <div class="sec-head">
           <div><h2>Team Leaderboards & Wall of Fame</h2><p>Live rankings across Overall Score, Activity, Revenue, and Growth</p></div>
@@ -744,7 +728,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 8. SUPPORT DESK (BUTTON + MODAL) -->
+      <!-- SUPPORT DESK (SINGLE BUTTON + MODAL) -->
       <section class="view-pane" id="pane-support">
         <div class="sec-head">
           <div><h2>Help & Support Desk</h2><p>Track open issues or raise a new ticket for wrong attribution, leads, or technical support</p></div>
@@ -756,7 +740,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- 9. PROFILE -->
+      <!-- PROFILE -->
       <section class="view-pane" id="pane-profile">
         <div class="sec-head"><div><h2>My Executive Profile</h2><p>Verified workspace identity, shift target, and security PIN</p></div></div>
         <div class="split-2">
@@ -783,7 +767,7 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- MODAL 1: LEAVE REQUEST (OPENS ONLY ON BUTTON TAP) -->
+<!-- MODAL 1: LEAVE REQUEST -->
 <div class="modal-backdrop" id="leaveModal">
   <div class="modal-card">
     <div class="modal-top">
@@ -840,7 +824,7 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- MODAL 4: TEAM LIVE LOGIN -->
+<!-- MODAL 4: TEAM LIVE LOGIN (ADMIN ONLY) -->
 <div class="modal-backdrop" id="teamLiveModal">
   <div class="modal-card" style="max-width:620px">
     <div class="modal-top">
@@ -853,7 +837,7 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- ACADEMY PRESENCE CHECK (training 17.html STYLE) -->
+<!-- ACADEMY PRESENCE CHECK -->
 <div class="pc-modal" id="pcModal" role="alertdialog" aria-modal="true">
   <div class="pc-ring"><svg viewBox="0 0 120 120"><circle class="pc-rb" cx="60" cy="60" r="52"/><circle class="pc-rf" id="pcRing" cx="60" cy="60" r="52"/></svg><div class="pc-wave">👋</div></div>
   <h2 style="font-size:22px">Still with us?</h2>
@@ -866,9 +850,10 @@ tr:last-child td{border-bottom:0}
 
 <script>
 const TEAM_API_URL = "https://script.google.com/macros/s/AKfycbyGwPqXz9sdjZpuIRkl3Lum0hAfaB91p09-gVyfRiqJGYZ5bmsx8HUr21UX4PbZTso/exec";
+const SESSION_STORAGE_KEY = "tara_workspace_session_v2";
 
 const MODULE_META = {
-  lms: { badge: "Live Session & Daily Room", desc: "Join your daily team learning meeting with instant Single Sign-On." },
+  lms: { badge: "Opens in New Window ↗", desc: "Launch Daily Learning Hub in a dedicated browser window with SSO." },
   academy: { badge: "Structured Course & Quiz", desc: "Complete Video, PDF & Audio modules, pass quizzes, and submit learning summary." },
   attendance: { badge: "Calendar, Strikes & 48h Leave", desc: "Inspect monthly attendance, discipline strikes, and apply 48h advance leave." },
   tasks: { badge: "Priority Queue & Active Leads", desc: "Track daily pending follow-ups and active-only candidate funnel stages." },
@@ -889,7 +874,7 @@ let cachedFunnels = { weekly: {}, monthly: {}, total: {} }, activeFunnelPeriod =
 let cachedLbData = {}, activeLbTab = "overall";
 let pendingAdminCallback = null;
 
-/* ACADEMY STATE (END-BASED VIDEO/AUDIO, NO-TIMER PDF) */
+/* ACADEMY STATE */
 let acConfig = {}, acModules = [], acCompleted = [], acResponses = {}, acActiveMod = null;
 let acWatched = 0, acDuration = 0, acMediaEnded = false, acInterval = null;
 let ytPlayer = null, bunnyPlayer = null, bunnyPlaying = false, acIdleSecs = 0, acResumeOnShow = false;
@@ -906,6 +891,17 @@ document.getElementById("themeBtn").onclick = () => {
   document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("tara_team_theme", next); } catch (e) {}
 };
+
+function savePersistedSession(user, token) {
+  try {
+    if (document.getElementById("rememberId").checked) {
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ fboId: user.fboId, sessionToken: token }));
+    }
+  } catch (e) {}
+}
+function clearPersistedSession() {
+  try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+}
 
 function showToast(msg) {
   const el = document.getElementById("toastBox");
@@ -926,7 +922,7 @@ document.querySelectorAll(".modal-backdrop").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
 });
 
-/* COLLAPSIBLE LIVE LOGIN DRAWER (AUTO-HIDDEN, OPENS ON TAP) */
+/* COLLAPSIBLE LIVE LOGIN DRAWER */
 const livePillBtn = document.getElementById("liveTogglePill");
 const liveDrawer = document.getElementById("liveDrawer");
 livePillBtn.onclick = e => {
@@ -1023,7 +1019,7 @@ async function apiCall(payload) {
   return data;
 }
 
-/* LOGIN */
+/* LOGIN & AUTO-RESTORE ON PAGE REFRESH */
 document.getElementById("pinToggleBtn").onclick = function () {
   const inp = document.getElementById("loginPin");
   inp.type = inp.type === "password" ? "text" : "password";
@@ -1033,6 +1029,25 @@ document.getElementById("pinToggleBtn").onclick = function () {
   document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter") submitTeamLogin(); });
 });
 document.getElementById("loginSubmitBtn").onclick = submitTeamLogin;
+
+function applySessionPayload(data) {
+  currentUser = data.user;
+  sessionToken = data.sessionToken;
+  activeModules = (Array.isArray(data.modules) && data.modules.length > 0)
+    ? data.modules
+    : [
+        { key: "lms", title: "Daily Learning", icon: "🎥", configVal: "https://taralearninghubflp.github.io/learning-portal/" },
+        { key: "academy", title: "Training Academy", icon: "🎓" },
+        { key: "attendance", title: "Attendance & Leave", icon: "📅" },
+        { key: "tasks", title: "My Tasks & Pipeline", icon: "🎯" },
+        { key: "forms", title: "Form Trackers & Search", icon: "📋" },
+        { key: "performance", title: "Performance & Funnel", icon: "📊" },
+        { key: "leaderboard", title: "Leaderboards & Fame", icon: "🏆" },
+        { key: "support", title: "Help & Support Desk", icon: "🎫" },
+        { key: "profile", title: "My Profile", icon: "👤" }
+      ];
+  initWorkspace(data.teamRoster || [], data.liveLogin);
+}
 
 async function submitTeamLogin() {
   const identifier = document.getElementById("loginId").value.trim();
@@ -1062,34 +1077,49 @@ async function submitTeamLogin() {
       return;
     }
 
-    try {
-      if (document.getElementById("rememberId").checked) localStorage.setItem("tara_last_id", identifier);
-      else localStorage.removeItem("tara_last_id");
-    } catch (e) {}
-
-    currentUser = data.user;
-    sessionToken = data.sessionToken;
-    activeModules = (Array.isArray(data.modules) && data.modules.length > 0)
-      ? data.modules
-      : [
-          { key: "lms", title: "Daily Learning", icon: "🎥", configVal: "https://taralearninghubflp.github.io/learning-portal/" },
-          { key: "academy", title: "Training Academy", icon: "🎓" },
-          { key: "attendance", title: "Attendance & Leave", icon: "📅" },
-          { key: "tasks", title: "My Tasks & Pipeline", icon: "🎯" },
-          { key: "forms", title: "Form Trackers & Search", icon: "📋" },
-          { key: "performance", title: "Performance & Funnel", icon: "📊" },
-          { key: "leaderboard", title: "Leaderboards & Fame", icon: "🏆" },
-          { key: "support", title: "Help & Support Desk", icon: "🎫" },
-          { key: "profile", title: "My Profile", icon: "👤" }
-        ];
-
-    initWorkspace(data.teamRoster || [], data.liveLogin);
+    try { localStorage.setItem("tara_last_id", identifier); } catch (e) {}
+    savePersistedSession(data.user, data.sessionToken);
+    applySessionPayload(data);
   } catch (err) {
     errEl.textContent = "Network error connecting to TARA server.";
     errEl.style.display = "block";
   } finally {
     btn.disabled = false;
     btn.textContent = "Sign in";
+  }
+}
+
+async function tryAutoRestoreSession() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null"); } catch (e) {}
+  if (!saved || !saved.fboId || !saved.sessionToken) return;
+
+  const splash = document.getElementById("bootSplash");
+  splash.classList.add("show");
+  try {
+    const res = await fetch(TEAM_API_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "RESUME_SESSION", fboId: saved.fboId, sessionToken: saved.sessionToken })
+    });
+    const data = await res.json();
+    if (data && data.success) {
+      applySessionPayload(data);
+      const hashKey = (location.hash || "").replace("#", "").trim();
+      if (hashKey && activeModules.some(m => m.key === hashKey) && hashKey !== "lms") {
+        openModule(hashKey, false);
+      }
+    } else {
+      clearPersistedSession();
+      if (data && data.message) {
+        const el = document.getElementById("loginError");
+        el.textContent = data.message;
+        el.style.display = "block";
+      }
+    }
+  } catch (e) {
+    // Keep saved session on temporary offline reload; show login fallback if unreachable
+  } finally {
+    splash.classList.remove("show");
   }
 }
 
@@ -1127,16 +1157,11 @@ function initWorkspace(teamRoster, liveLogin) {
     document.getElementById("adminMatrixCard").style.display = "block";
     document.getElementById("leaveListHeading").textContent = "All Team Leave Requests (Admin Queue)";
     document.getElementById("tktListHeading").textContent = "All Team Support Tickets (Admin Inbox)";
-  }
-
-  const lmsMod = activeModules.find(m => m.key === "lms");
-  if (lmsMod) {
-    const base = lmsMod.configVal || "https://taralearninghubflp.github.io/learning-portal/";
-    const sep = base.includes("?") ? "&" : "?";
-    const ssoUrl = `${base}${sep}sso=1&fboId=${encodeURIComponent(currentUser.fboId)}&name=${encodeURIComponent(currentUser.name)}&role=${encodeURIComponent(currentUser.role)}`;
-    document.getElementById("lmsIframe").src = ssoUrl;
-    document.getElementById("lmsExternalLink").href = ssoUrl;
-    document.getElementById("lmsUserLabel").textContent = `Logged in as ${currentUser.name} (${currentUser.fboId})`;
+  } else {
+    ["adminAttSelect", "adminPipeSelect", "adminPerfSelect"].forEach(selId => {
+      document.getElementById(selId).style.display = "none";
+    });
+    document.getElementById("adminMatrixCard").style.display = "none";
   }
 
   renderHubCards();
@@ -1144,10 +1169,17 @@ function initWorkspace(teamRoster, liveLogin) {
   startHeartbeat();
 }
 
+function getLmsExternalUrl(mod) {
+  const base = (mod && mod.configVal) ? mod.configVal : "https://taralearninghubflp.github.io/learning-portal/";
+  const sep = base.includes("?") ? "&" : "?";
+  return `${base}${sep}sso=1&fboId=${encodeURIComponent(currentUser.fboId)}&name=${encodeURIComponent(currentUser.name)}&role=${encodeURIComponent(currentUser.role)}`;
+}
+
 function renderHubCards() {
   const grid = document.getElementById("hubCardsGrid");
   grid.innerHTML = "";
   activeModules.forEach(mod => {
+    const isExternalLms = mod.key === "lms";
     const meta = MODULE_META[mod.key] || { badge: "Module", desc: `Open ${mod.title}.` };
     const card = document.createElement("button");
     card.type = "button";
@@ -1159,19 +1191,29 @@ function renderHubCards() {
         <div class="hc-title">${esc(mod.title)}</div>
         <div class="hc-desc">${esc(meta.desc)}</div>
       </div>
-      <div class="hc-arrow">→</div>
+      <div class="hc-arrow">${isExternalLms ? "↗" : "→"}</div>
     `;
-    card.onclick = () => openModule(mod.key, true);
+    card.onclick = () => {
+      if (isExternalLms) {
+        window.open(getLmsExternalUrl(mod), "_blank", "noopener,noreferrer");
+      } else {
+        openModule(mod.key, true);
+      }
+    };
     grid.appendChild(card);
   });
 }
 
 function openModule(key, pushHistory) {
+  const mod = activeModules.find(m => m.key === key);
+  if (key === "lms") {
+    window.open(getLmsExternalUrl(mod), "_blank", "noopener,noreferrer");
+    return;
+  }
   if (key !== "academy") stopAcademyMedia();
   liveDrawer.classList.remove("open");
   livePillBtn.classList.remove("open");
 
-  const mod = activeModules.find(m => m.key === key);
   document.getElementById("hubHome").style.display = "none";
   document.getElementById("moduleStage").classList.add("active");
   document.getElementById("backToHubBtn").classList.add("show");
@@ -1179,7 +1221,7 @@ function openModule(key, pushHistory) {
   document.getElementById("tbMainTitle").textContent = mod ? mod.title : "Module";
 
   document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
-  document.getElementById("stageContainer").style.display = (key === "lms") ? "none" : "block";
+  document.getElementById("stageContainer").style.display = "block";
 
   const pane = document.getElementById("pane-" + key);
   if (pane) {
@@ -1211,15 +1253,12 @@ document.getElementById("backToHubBtn").onclick = () => showHubHome(true);
 window.addEventListener("popstate", e => {
   if (!currentUser) return;
   if (acIsFs()) { exitAcadFullscreen(); try { history.pushState({ module: "academy" }, "", "#academy"); } catch (x) {} return; }
-  if (e.state && e.state.module) openModule(e.state.module, false);
+  if (e.state && e.state.module && e.state.module !== "lms") openModule(e.state.module, false);
   else showHubHome(false);
 });
 
 /* =========================================================
-   MODULE 2: TRAINING ACADEMY (training 17.html ENGINE)
-   - VIDEO: End-based (watch to the end)
-   - PDF: No timer at all (instant quiz access)
-   - AUDIO: End-based (listen to the end)
+   MODULE 2: TRAINING ACADEMY
    ========================================================= */
 function acIsFs() {
   const b = document.getElementById("acadMediaCard");
@@ -1376,7 +1415,7 @@ function loadAcadLesson(mod) {
   bunnyPlaying = false;
 
   const isDone = acCompleted.includes(mod.id);
-  const type = mod.contentType; // VIDEO, PDF, AUDIO
+  const type = mod.contentType;
   document.getElementById("acadModTitle").textContent = mod.title;
   document.getElementById("acadQuizBox").classList.remove("show");
   document.getElementById("acadQuizErr").style.display = "none";
@@ -1400,7 +1439,6 @@ function loadAcadLesson(mod) {
   renderAcadSidebar();
   mountAcadMedia(mod);
 
-  // RULE 1: PDF — NO TIMER AT ALL!
   if (type === "PDF") {
     hud.textContent = "● PDF DOCUMENT · NO TIMER";
     stat2Lbl.textContent = "Format";
@@ -1410,7 +1448,6 @@ function loadAcadLesson(mod) {
     return;
   }
 
-  // RULE 2 & 3: VIDEO & AUDIO — END-BASED UNLOCK!
   hud.textContent = type === "AUDIO" ? "● AUDIO · LISTEN TO END" : "● VIDEO · WATCH TO END";
   stat2Lbl.textContent = "Watched";
   timerTxt.textContent = "00:00";
@@ -1429,7 +1466,6 @@ function loadAcadLesson(mod) {
   acInterval = setInterval(() => {
     if (!acActiveMod || pcTimer) return;
 
-    // Read real duration for Video or Audio
     if (acDuration <= 0) {
       try {
         if (ytPlayer && ytPlayer.getDuration) { const d = ytPlayer.getDuration(); if (d > 0) acDuration = d; }
@@ -1456,7 +1492,6 @@ function loadAcadLesson(mod) {
       hideAcadTapPlay();
       acWatched++;
 
-      // Schedule single presence check at ~50% of media duration
       if (!pcTriggered && !acMediaEnded && !isDone && acDuration >= 25) {
         if (!pcTargetSec) pcTargetSec = Math.max(15, Math.floor(acDuration * 0.5));
         if (acWatched >= pcTargetSec) {
@@ -1479,7 +1514,6 @@ function loadAcadLesson(mod) {
 
 function onAcadMediaEnded() {
   if (!acActiveMod) return;
-  // Guard against false early 'ended' trigger if video duration is known
   if (acDuration > 20 && acWatched < Math.floor(acDuration * 0.7) && !acCompleted.includes(acActiveMod.id)) {
     showToast("Please watch the complete lesson from start to finish.");
     restartAcadMedia();
@@ -1530,7 +1564,6 @@ function mountAcadMedia(mod) {
   const driveId = (String(mod.mediaSource || "").match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/) || [])[1];
   const ytId = (String(mod.mediaSource || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
 
-  // 1. PDF MODE (NO TIMER)
   if (mod.contentType === "PDF") {
     card.classList.add("pdf-mode");
     const url = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : mod.mediaSource;
@@ -1538,7 +1571,6 @@ function mountAcadMedia(mod) {
     return;
   }
 
-  // 2. AUDIO MODE (END-BASED + FORWARD SEEK BLOCKED)
   if (mod.contentType === "AUDIO") {
     card.classList.add("audio-mode");
     const audioSrc = driveId ? `https://drive.google.com/uc?export=open&id=${driveId}` : mod.mediaSource;
@@ -1559,7 +1591,6 @@ function mountAcadMedia(mod) {
       }
     });
     aud.addEventListener("ended", onAcadMediaEnded);
-    // Fallback if Google Drive blocks direct audio streaming for a specific file
     aud.addEventListener("error", () => {
       if (driveId) {
         mount.innerHTML = `
@@ -1573,7 +1604,6 @@ function mountAcadMedia(mod) {
     return;
   }
 
-  // 3. VIDEO MODE (END-BASED + ANTI-SKIP SHIELD)
   if (ytId) {
     mount.innerHTML = `<div id="acadYtFrame"></div><div class="yshield"></div>`;
     const initYt = () => {
@@ -1628,7 +1658,6 @@ function mountAcadMedia(mod) {
   }
 }
 
-/* PRESENCE CHECK (training 17.html RING) */
 function triggerPresenceCheck() {
   pcTriggered = true;
   pcDeadline = Date.now() + PC_SECS * 1000;
@@ -2127,7 +2156,7 @@ function renderLeaderboardView() {
 }
 
 /* =========================================================
-   MODULE 8: SUPPORT TICKETS (MODAL BASED)
+   MODULE 8: SUPPORT TICKETS (SINGLE BUTTON + MODAL)
    ========================================================= */
 async function loadTicketsModule() {
   document.getElementById("ticketsListContainer").innerHTML = skelCards(3, 84);
@@ -2215,6 +2244,7 @@ function startHeartbeat() {
 function forceLogout(msg) {
   clearInterval(heartbeatTimer);
   stopAcademyMedia();
+  clearPersistedSession();
   try { sessionStorage.setItem("tara_logout_msg", msg); } catch (e) {}
   window.location.reload();
 }
@@ -2222,6 +2252,7 @@ function forceLogout(msg) {
 document.getElementById("logoutBtn").onclick = () => {
   clearInterval(heartbeatTimer);
   stopAcademyMedia();
+  clearPersistedSession();
   window.location.reload();
 };
 
@@ -2240,6 +2271,7 @@ document.getElementById("logoutBtn").onclick = () => {
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
   });
+  tryAutoRestoreSession();
 })();
 </script>
 </body>

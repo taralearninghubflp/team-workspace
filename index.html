@@ -4,276 +4,239 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1635">
-<title>TARA Executive Workspace · Enterprise Team Portal</title>
+<title>TARA Executive Workspace · Enterprise Portal</title>
 <link rel="icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js"></script>
 <style>
 :root{
-  --bg:#F4F6FB;
-  --card:#FFFFFF;
-  --navy:#0B1635;
-  --navy-2:#13234E;
-  --gold:#C89D3C;
-  --gold-soft:rgba(200,157,60,.14);
-  --ink:#0F1B33;
-  --mute:#5D6D8A;
-  --line:#E2E8F2;
-  --pri:#1D4ED8;
-  --pri-soft:#EEF2FF;
-  --ok:#16A34A;
-  --ok-soft:rgba(22,163,74,.12);
-  --warn:#D97706;
-  --warn-soft:rgba(217,119,6,.13);
-  --bad:#DC2626;
-  --bad-soft:rgba(220,38,38,.12);
-  --info:#0284C7;
-  --info-soft:rgba(2,132,199,.12);
-  --purp:#7C3AED;
-  --purp-soft:rgba(124,58,237,.12);
-  --sh:0 2px 6px rgba(11,22,53,.05),0 12px 28px rgba(11,22,53,.06);
-  --r:18px;
-  --safe-t:env(safe-area-inset-top,0px);
-  --safe-b:env(safe-area-inset-bottom,0px);
+  --bg:#F4F6FB;--card:#FFFFFF;--navy:#0B1635;--navy-2:#13234E;--gold:#C89D3C;--gold-soft:rgba(200,157,60,.14);
+  --ink:#0F1B33;--mute:#5D6D8A;--line:#E2E8F2;--pri:#1D4ED8;--pri-soft:#EEF2FF;
+  --ok:#16A34A;--ok-soft:rgba(22,163,74,.12);--warn:#D97706;--warn-soft:rgba(217,119,6,.13);
+  --bad:#DC2626;--bad-soft:rgba(220,38,38,.12);--info:#0284C7;--info-soft:rgba(2,132,199,.12);
+  --purp:#7C3AED;--purp-soft:rgba(124,58,237,.12);
+  --sh:0 2px 6px rgba(11,22,53,.05),0 12px 28px rgba(11,22,53,.06);--r:18px;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
 }
 [data-theme=dark]{
-  --bg:#070D1D;
-  --card:#0F1933;
-  --ink:#EAF0FC;
-  --mute:#8FA1C4;
-  --line:#1D2B4D;
-  --pri:#60A5FA;
-  --pri-soft:rgba(96,165,250,.14);
-  --sh:0 10px 30px rgba(0,0,0,.4);
+  --bg:#070D1D;--card:#0F1933;--ink:#EAF0FC;--mute:#8FA1C4;--line:#1D2B4D;
+  --pri:#60A5FA;--pri-soft:rgba(96,165,250,.14);--sh:0 10px 30px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* LOGIN OVERLAY */
+/* LOGIN */
 .auth-screen{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:var(--bg);display:flex;flex-direction:column}
-.auth-hero{background:linear-gradient(145deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:calc(32px + var(--safe-t)) 22px 76px;position:relative;overflow:hidden}
-.auth-hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(200,157,60,.24),transparent 70%);top:-90px;right:-70px;pointer-events:none}
+.auth-hero{background:linear-gradient(145deg,var(--navy),var(--navy-2));color:#fff;padding:calc(32px + var(--safe-t)) 22px 76px;position:relative;overflow:hidden}
+.auth-hero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(200,157,60,.24),transparent 70%);top:-80px;right:-60px;pointer-events:none}
 .auth-hero-inner{max-width:480px;margin:auto;position:relative;z-index:1}
-.brand-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px 6px 8px;border-radius:99px;margin-bottom:18px}
-.brand-pill img{width:30px;height:30px;border-radius:8px;background:#fff;padding:3px;object-fit:contain}
-.brand-pill span{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#F8FAFC}
-.auth-hero h1{font-size:27px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.brand-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px 6px 8px;border-radius:99px;margin-bottom:16px}
+.brand-pill img{width:28px;height:28px;border-radius:8px;background:#fff;padding:2px}
+.brand-pill span{font-size:12px;font-weight:700;color:#F8FAFC}
+.auth-hero h1{font-size:27px;font-weight:800;line-height:1.2;margin-bottom:8px}
 .auth-hero h1 em{font-style:normal;color:var(--gold)}
 .auth-hero p{font-size:14px;color:rgba(255,255,255,.78)}
 
-.auth-card{width:calc(100% - 28px);max-width:440px;margin:-48px auto 32px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--sh);position:relative;z-index:2}
+.auth-card{width:calc(100% - 28px);max-width:430px;margin:-48px auto 32px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--sh);position:relative;z-index:2}
 .auth-card h2{font-size:20px;font-weight:800;margin-bottom:4px}
-.auth-card .sub{font-size:13.5px;color:var(--mute);margin-bottom:18px}
-.sec-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+.auth-card .sub{font-size:13.5px;color:var(--mute);margin-bottom:16px}
+.sec-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:5px 12px;border-radius:99px;margin-bottom:16px}
 .sec-badge i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.field{margin-bottom:15px}
+.field{margin-bottom:14px}
 .field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
 .field-wrap{position:relative}
-.inp{width:100%;height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.inp{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px}
 textarea.inp{height:92px;padding:12px 14px;resize:vertical}
-.inp:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(200,157,60,.22)}
-[data-theme=dark] .inp:focus{border-color:var(--gold)}
+.inp:focus{outline:none;border-color:var(--gold)}
 .pin-toggle{position:absolute;right:8px;top:6px;height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--pri);font-size:12.5px;font-weight:700;cursor:pointer}
-.btn-login{width:100%;height:52px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(11,22,53,.22);transition:transform .15s,opacity .2s;margin-top:4px}
-.btn-login:active{transform:scale(.98)}
+.btn-login{width:100%;height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px}
 .btn-login:disabled{opacity:.65;cursor:wait}
-.err-box{display:none;margin-top:13px;padding:11px 14px;border-radius:12px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
-.auth-foot{margin-top:18px;text-align:center;font-size:12px;color:var(--mute)}
+.err-box{display:none;margin-top:12px;padding:10px 13px;border-radius:11px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
 
-/* WORKSPACE SHELL */
+/* STICKY TOPBAR + PERSISTENT LIVE LOGIN BAR */
 .app{display:none;min-height:100vh;flex-direction:column}
 .app.ready{display:flex}
-
-.topbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;padding-top:var(--safe-t);border-bottom:1px solid rgba(255,255,255,.08)}
-.tb-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px}
-.tb-left{display:flex;align-items:center;gap:11px;min-width:0}
-.back-btn{display:none;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:11px;border:1px solid rgba(200,157,60,.45);background:rgba(200,157,60,.16);color:#FDE68A;font-size:13px;font-weight:800;cursor:pointer;flex:none;transition:.16s}
-.back-btn:hover{background:rgba(200,157,60,.26)}
+.sticky-header-wrap{position:sticky;top:0;z-index:50;box-shadow:0 6px 20px rgba(11,22,53,.12)}
+.topbar{background:var(--navy);color:#fff;padding-top:var(--safe-t);border-bottom:1px solid rgba(255,255,255,.08)}
+.tb-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.tb-left{display:flex;align-items:center;gap:10px;min-width:0}
+.back-btn{display:none;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(200,157,60,.5);background:rgba(200,157,60,.18);color:#FDE68A;font-size:12.5px;font-weight:800;cursor:pointer;flex:none}
 .back-btn.show{display:inline-flex}
-.tb-logo{width:38px;height:38px;border-radius:10px;background:#fff;padding:4px;flex:none}
+.tb-logo{width:36px;height:36px;border-radius:10px;background:#fff;padding:3px;flex:none}
 .tb-logo img{width:100%;height:100%;object-fit:contain}
-.tb-title{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-sub{font-size:11.5px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:6px}
+.tb-title{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-sub{font-size:11px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:5px}
 .gold-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-.tb-actions{display:flex;align-items:center;gap:8px;flex:none}
-.tb-user-pill{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
-.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:15px}
-.logout-btn{height:38px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
-.logout-btn:hover{background:rgba(220,38,38,.25);border-color:rgba(220,38,38,.5)}
+.tb-actions{display:flex;align-items:center;gap:7px;flex:none}
+.tb-user-pill{display:none;align-items:center;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:14px}
+.logout-btn{height:36px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
 
-/* HUB HOME (CARD LAUNCHER) */
-.hub-wrap{max-width:1240px;width:100%;margin:auto;padding:22px 16px calc(36px + var(--safe-b))}
-.hub-welcome{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:22px;padding:24px 22px;margin-bottom:22px;position:relative;overflow:hidden;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
-.hub-welcome::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(200,157,60,.25),transparent 70%);right:-40px;bottom:-70px;pointer-events:none}
-.hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:10px}
-.hub-welcome h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
-.hub-welcome p{font-size:13.5px;color:rgba(255,255,255,.78)}
+.live-login-bar{background:linear-gradient(90deg,#0E1E46,#152A5C);color:#fff;border-bottom:2px solid rgba(200,157,60,.45)}
+.llb-inner{max-width:1320px;margin:auto;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.llb-left,.llb-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live-dot-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:rgba(22,163,74,.22);border:1px solid rgba(74,222,128,.45);color:#86EFAC;padding:3px 9px;border-radius:99px}
+.live-dot-pill i{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+.llb-metrics{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px}
+.llb-m{color:rgba(255,255,255,.78)}.llb-m b{color:#fff;font-weight:800}
+.llb-track{height:7px;width:76px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.llb-fill{height:100%;width:0%;background:linear-gradient(90deg,#F59E0B,#4ADE80);border-radius:99px;transition:width .4s ease}
+.llb-pct{font-size:11.5px;font-weight:800;color:#FDE68A}
+.llb-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(200,157,60,.2);border:1px solid rgba(200,157,60,.5);color:#FDE68A}
+.llb-mini-btn{height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
 
-.hub-sec-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:12px}
-.hub-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.hub-card{display:flex;align-items:center;gap:16px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:19px 18px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .18s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
-.hub-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 32px rgba(11,22,53,.11)}
-.hub-card:active{transform:scale(.985)}
-.hc-icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:grid;place-items:center;font-size:25px;flex:none;box-shadow:0 6px 16px rgba(11,22,53,.18)}
+/* HUB HOME */
+.hub-wrap{max-width:1240px;width:100%;margin:auto;padding:20px 16px calc(36px + var(--safe-b))}
+.hub-welcome{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:22px;padding:22px 20px;margin-bottom:20px;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
+.hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:8px}
+.hub-welcome h1{font-size:22px;font-weight:800;margin-bottom:3px}
+.hub-welcome p{font-size:13px;color:rgba(255,255,255,.78)}
+.hub-sec-title{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:12px}
+.hub-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.hub-card{display:flex;align-items:center;gap:15px;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:18px 16px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .18s,border-color .2s;position:relative}
+.hub-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.hc-icon{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
 .hc-body{flex:1;min-width:0}
 .hc-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:4px}
 [data-theme=dark] .hc-badge{color:var(--gold)}
-.hc-title{font-size:16.5px;font-weight:800;color:var(--ink);margin-bottom:2px}
-.hc-desc{font-size:12.5px;color:var(--mute);line-height:1.4}
-.hc-arrow{width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--ink);flex:none;transition:.18s}
-.hub-card:hover .hc-arrow{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hc-title{font-size:16px;font-weight:800;margin-bottom:2px}
+.hc-desc{font-size:12.5px;color:var(--mute);line-height:1.38}
+.hc-arrow{width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+.hub-card:hover .hc-arrow{background:var(--navy);color:#fff}
 
-/* FULLSCREEN MODULE STAGE */
+/* STAGE & COMPONENTS */
 .module-stage{display:none;flex:1;flex-direction:column;width:100%}
-.module-stage.active{display:flex;animation:fadeIn .22s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}}
-
-.stage-container{max-width:1260px;width:100%;margin:auto;padding:18px 16px calc(36px + var(--safe-b));flex:1}
-.view-pane{display:none}
-.view-pane.active{display:block}
-
+.module-stage.active{display:flex}
+.stage-container{max-width:1260px;width:100%;margin:auto;padding:18px 16px calc(38px + var(--safe-b));flex:1}
+.view-pane{display:none}.view-pane.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:16px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.sec-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.sec-head h2{font-size:19.5px;font-weight:800}
 .sec-head p{font-size:13px;color:var(--mute)}
 
-/* SUB-TABS & PILLS */
 .sub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.stab{height:38px;padding:0 15px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.stab{height:37px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer}
 .stab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px}
-.p-ok{background:var(--ok-soft);color:var(--ok)}
-.p-warn{background:var(--warn-soft);color:var(--warn)}
-.p-bad{background:var(--bad-soft);color:var(--bad)}
-.p-info{background:var(--info-soft);color:var(--info)}
-.p-gold{background:var(--gold-soft);color:#9A6B12}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-bad{background:var(--bad-soft);color:var(--bad)}.p-info{background:var(--info-soft);color:var(--info)}.p-gold{background:var(--gold-soft);color:#9A6B12}
 [data-theme=dark] .p-gold{color:var(--gold)}
 
-/* BUTTONS */
-.btn-pri{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn-pri{height:42px;padding:0 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn-pri:disabled{opacity:.6;cursor:wait}
-.btn-sm{height:32px;padding:0 11px;border-radius:9px;border:0;font-size:12px;font-weight:700;cursor:pointer}
-.btn-ok{background:var(--ok);color:#fff}
-.btn-bad{background:var(--bad);color:#fff}
+.btn-gold{height:42px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#C89D3C,#A87F24);color:#0B1635;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-sm{height:32px;padding:0 12px;border-radius:9px;border:0;font-size:12px;font-weight:700;cursor:pointer}
+.btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}
+.btn-ghost{height:38px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer}
 
-/* FULLSCREEN LMS VIEW */
-#pane-lms.active{display:flex;flex-direction:column;height:calc(100vh - 61px - var(--safe-t))}
-.lms-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
-.lms-bar-left{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
-.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--ok-soft);padding:4px 10px;border-radius:99px}
-.lms-ext-btn{height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+/* MODALS */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:2500;background:rgba(6,12,28,.74);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-card{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.modal-top h3{font-size:17px;font-weight:800}
+.modal-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+
+/* LMS FULLSCREEN */
+#pane-lms.active{display:flex;flex-direction:column;height:calc(100vh - 108px - var(--safe-t))}
+.lms-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:9px 16px}
 .lms-frame-wrap{flex:1;width:100%;background:#070B16;position:relative}
 .lms-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-/* ATTENDANCE, STRIKES & LEAVE */
+/* GRIDS & FUNNEL */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi-lbl{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase}
+.kpi-val{font-size:21px;font-weight:800;margin-top:2px}
+.kpi-sub{font-size:11px;color:var(--mute);margin-top:2px}
+
+.funnel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.f-step{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 12px}
+.f-step.highlight{border-color:rgba(200,157,60,.55);background:linear-gradient(135deg,var(--card),var(--gold-soft))}
+.f-num{font-size:24px;font-weight:800}
+.f-lbl{font-size:11.5px;font-weight:800;color:var(--mute);text-transform:uppercase}
+.f-conv{font-size:11px;font-weight:700;color:var(--ok);margin-top:3px}
+
+/* CALENDAR */
 .att-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.sel-box{height:40px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:13.5px;font-weight:700;cursor:pointer}
+.sel-box{height:40px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:700;cursor:pointer}
 .month-nav{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:3px}
 .month-nav button{width:32px;height:32px;border:0;border-radius:9px;background:transparent;font-weight:800;cursor:pointer}
-.month-nav span{min-width:128px;text-align:center;font-size:13.5px;font-weight:800}
-
-.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
-.kpi-lbl{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
-.kpi-val{font-size:21px;font-weight:800;margin-top:3px}
-.kpi-sub{font-size:11.5px;color:var(--mute);margin-top:2px}
-
+.month-nav span{min-width:124px;text-align:center;font-size:13px;font-weight:800}
 .gov-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);margin-bottom:16px}
-.cal-legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:14px}
-.leg-item{display:inline-flex;align-items:center;gap:6px}
-.leg-dot{width:10px;height:10px;border-radius:3px}
-.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center;font-size:11.5px;font-weight:800;color:var(--mute)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.leg-item{display:inline-flex;align-items:center;gap:6px}.leg-dot{width:10px;height:10px;border-radius:3px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center;font-size:11px;font-weight:800;color:var(--mute)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cal-cell{min-height:66px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:7px 6px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.16s;text-align:left}
-.cal-cell:hover{transform:translateY(-2px);border-color:var(--gold)}
-.cal-cell.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+.cal-cell{min-height:64px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:6px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left}
+.cal-cell.empty{background:transparent;border-color:transparent;pointer-events:none}
 .cal-cell.selected{border-color:var(--navy);box-shadow:0 0 0 3px var(--gold-soft)}
-[data-theme=dark] .cal-cell.selected{border-color:var(--gold)}
-.cal-day{font-size:12.5px;font-weight:800}
-.cal-pill{align-self:flex-start;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px}
-.cal-hrs{font-size:10px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.st-P{background:var(--ok-soft);color:var(--ok)}
-.st-A{background:var(--bad-soft);color:var(--bad)}
-.st-H{background:var(--warn-soft);color:var(--warn)}
-.st-L{background:var(--info-soft);color:var(--info)}
-.st-HD{background:var(--purp-soft);color:var(--purp)}
-.st-WO{background:rgba(100,116,139,.14);color:var(--mute)}
+.cal-day{font-size:12px;font-weight:800}.cal-pill{align-self:flex-start;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px}.cal-hrs{font-size:10px;color:var(--mute);font-weight:600}
+.st-P{background:var(--ok-soft);color:var(--ok)}.st-A{background:var(--bad-soft);color:var(--bad)}.st-H{background:var(--warn-soft);color:var(--warn)}
+.st-L{background:var(--info-soft);color:var(--info)}.st-HD{background:var(--purp-soft);color:var(--purp)}.st-WO{background:rgba(100,116,139,.14);color:var(--mute)}
 .st-PENDING,.st-UPCOMING{background:transparent;color:var(--mute);border:1px dashed var(--line)}
 
 .day-detail{border:1.5px solid rgba(200,157,60,.45);background:linear-gradient(135deg,var(--card),var(--gold-soft))}
-.dd-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.dd-date{font-size:16px;font-weight:800}
 .dd-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .dd-m{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-.dd-m small{display:block;font-size:11px;color:var(--mute);font-weight:700}
-.dd-m b{font-size:14.5px;font-weight:800}
-.dd-rem{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.dd-m small{display:block;font-size:11px;color:var(--mute);font-weight:700}.dd-m b{font-size:14.5px;font-weight:800}
 
+/* PIPELINE, TABLES, LISTS */
 .split-2{display:grid;gap:16px}
 .list-item{padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg);margin-bottom:10px}
 .li-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
-
-/* TASKS & PIPELINE */
 .prio-box{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(200,157,60,.4)}
 .pipe-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:10px}
 .stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
 .st-box{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 4px;text-align:center;font-size:11px;font-weight:700}
 .st-box span{display:block;font-size:13px;margin-top:2px}
 
-/* TABLES & SEARCH */
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
-th{background:var(--navy);color:#fff;padding:11px 12px;font-weight:700;white-space:nowrap}
+th{background:var(--navy);color:#fff;padding:10px 12px;font-weight:700;white-space:nowrap}
 td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:last-child td{border-bottom:0}
-tr:hover td{background:var(--bg)}
 
-/* PROGRESS BARS & PODIUM */
-.prog-row{margin-bottom:12px}
-.prog-lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px}
-.prog-track{height:9px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:99px}
 .podium{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
 .pod-card{border-radius:16px;padding:16px;border:1.5px solid var(--line);background:var(--card);text-align:center}
 .pod-1{border-color:var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--card))}
 
-/* PROFILE VIEW */
-.prof-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
-.prof-row:last-child{border-bottom:0}
-.prof-row span{color:var(--mute);font-weight:600}
-.prof-row b{font-weight:800}
+/* ACADEMY */
+.acad-grid{display:grid;gap:18px}
+.media-box{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#070B16;border:1px solid var(--line);margin-bottom:14px}
+.video-aspect{aspect-ratio:16/9}.pdf-aspect{height:480px;background:#1E293B}.audio-aspect{padding:26px 18px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center}
+.media-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yshield{position:absolute;inset:0;z-index:2}
+.media-box.pseudo-fs{position:fixed!important;inset:0!important;z-index:3500!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important}
+.exit-fs-float{display:none;position:fixed;top:14px;right:14px;z-index:3510;height:38px;padding:0 15px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(11,22,53,.88);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer}
+.media-box.pseudo-fs .exit-fs-float,.media-box:fullscreen .exit-fs-float{display:inline-flex;align-items:center;gap:6px}
+.btn-quiz-open{width:100%;height:48px;border:0;border-radius:13px;background:var(--line);color:var(--mute);font-weight:800;font-size:14.5px}
+.btn-quiz-open.ready{background:var(--ok);color:#fff;cursor:pointer}
+.quiz-box{display:none;margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}.quiz-box.show{display:block}
+.q-card{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px}
+.opt-lbl{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);margin-bottom:6px;cursor:pointer;font-size:13px;font-weight:600}
+.m-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:left;margin-bottom:8px;cursor:pointer}
+.m-item.cur{border-color:var(--navy);background:var(--pri-soft)}.m-item.done{border-color:rgba(22,163,74,.45)}.m-item.locked{opacity:.52;cursor:not-allowed}
+.m-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);flex:none}
+.m-item.done .m-num{background:var(--ok);color:#fff;border-color:var(--ok)}.m-item.cur .m-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pc-modal{display:none;position:fixed;inset:0;z-index:4000;background:rgba(6,12,28,.92);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.pc-modal.open{display:flex}
 
-.toast{position:fixed;right:16px;bottom:calc(24px + var(--safe-b));z-index:2000;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
+.prof-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.prof-row:last-child{border-bottom:0}.prof-row span{color:var(--mute);font-weight:600}
+.toast{position:fixed;right:16px;bottom:calc(22px + var(--safe-b));z-index:4500;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
 
-@media(min-width:768px){
-  .hub-grid{grid-template-columns:repeat(2,1fr)}
-  .podium{grid-template-columns:repeat(3,1fr)}
-}
+@media(min-width:768px){.hub-grid{grid-template-columns:repeat(2,1fr)}.podium{grid-template-columns:repeat(3,1fr)}.funnel-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:960px){
-  .auth-screen{flex-direction:row}
-  .auth-hero{flex:1.05;display:flex;align-items:center;padding:56px}
-  .auth-hero h1{font-size:38px}
-  .auth-card{margin:auto 56px;flex:.95}
-  .tb-user-pill{display:inline-flex}
-  .hub-grid{grid-template-columns:repeat(4,1fr)}
-  .hub-card{flex-direction:column;align-items:flex-start;padding:22px 20px}
-  .hc-arrow{position:absolute;top:20px;right:18px}
-  .kpi-grid{grid-template-columns:repeat(6,1fr)}
-  .dd-metrics{grid-template-columns:repeat(4,1fr)}
-  .cal-cell{min-height:80px;padding:9px 10px}
-  .split-2{grid-template-columns:1fr 1fr}
+  .auth-screen{flex-direction:row}.auth-hero{flex:1.05;display:flex;align-items:center;padding:56px}.auth-hero h1{font-size:38px}.auth-card{margin:auto 56px;flex:.95}
+  .tb-user-pill{display:inline-flex}.hub-grid{grid-template-columns:repeat(3,1fr)}.hub-card{flex-direction:column;align-items:flex-start;padding:22px 20px}.hc-arrow{position:absolute;top:20px;right:18px}
+  .kpi-grid{grid-template-columns:repeat(6,1fr)}.dd-metrics{grid-template-columns:repeat(4,1fr)}.cal-cell{min-height:78px;padding:9px 10px}
+  .split-2{grid-template-columns:1fr 1fr}.acad-grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
 }
-@media(max-width:460px){
-  .cal-hrs{display:none}
-  .cal-cell{min-height:54px;padding:6px 4px;align-items:center}
-  .stepper{grid-template-columns:repeat(3,1fr)}
-}
+@media(max-width:480px){.cal-hrs{display:none}.cal-cell{min-height:54px;padding:5px 4px;align-items:center}.stepper{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -287,7 +250,7 @@ tr:hover td{background:var(--bg)}
         <span>TARA TALENT SOLUTIONS</span>
       </div>
       <h1>Executive <em>Team Workspace</em></h1>
-      <p>Unified operating system for Daily Learning LMS, Attendance & 48h Leave, Candidate Pipeline, Anti-Cheat Form Trackers, Performance Flags, and Leaderboards.</p>
+      <p>Unified portal for Live Login Status, Daily Learning, Training Academy, Attendance & 48h Leave, Active Pipeline, Sessions Funnel, Flags, and Leaderboards.</p>
     </div>
   </section>
 
@@ -295,12 +258,10 @@ tr:hover td{background:var(--bg)}
     <h2>Team Sign In</h2>
     <p class="sub">Enter your FBO ID, registered Email, or Mobile number.</p>
     <div class="sec-badge"><i></i> Single-Device Protected Access</div>
-
     <div class="field">
       <label for="loginId">FBO ID / Email / Mobile</label>
       <input type="text" id="loginId" class="inp" placeholder="TTS-2511-95944 or mobile/email" autocomplete="username" autocapitalize="none">
     </div>
-
     <div class="field">
       <label for="loginPin">Access PIN</label>
       <div class="field-wrap">
@@ -308,64 +269,136 @@ tr:hover td{background:var(--bg)}
         <button type="button" class="pin-toggle" id="pinToggleBtn">Show</button>
       </div>
     </div>
-
     <button type="button" class="btn-login" id="loginSubmitBtn">Sign In to Workspace</button>
     <div class="err-box" id="loginError" role="alert"></div>
-    <div class="auth-foot">TARA Talent Solutions · Enterprise Team Portal</div>
   </main>
 </div>
 
 <!-- MAIN PORTAL APP -->
 <div class="app" id="appShell">
-  <header class="topbar">
-    <div class="tb-inner">
-      <div class="tb-left">
-        <button type="button" class="back-btn" id="backToHubBtn" aria-label="Back to workspace">← Back</button>
-        <div class="tb-logo" id="tbLogoBox"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
-        <div>
-          <div class="tb-title" id="tbMainTitle">TARA Executive Workspace</div>
-          <div class="tb-sub"><span class="gold-dot"></span><span id="tbUserRole">Active Team Member</span></div>
+  <div class="sticky-header-wrap">
+    <header class="topbar">
+      <div class="tb-inner">
+        <div class="tb-left">
+          <button type="button" class="back-btn" id="backToHubBtn">← Back</button>
+          <div class="tb-logo" id="tbLogoBox"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
+          <div>
+            <div class="tb-title" id="tbMainTitle">TARA Executive Workspace</div>
+            <div class="tb-sub"><span class="gold-dot"></span><span id="tbUserRole">Active Team Member</span></div>
+          </div>
+        </div>
+        <div class="tb-actions">
+          <div class="tb-user-pill" id="tbUserBadge">--</div>
+          <button type="button" class="icon-btn" id="themeBtn" title="Toggle Theme">🌓</button>
+          <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
         </div>
       </div>
+    </header>
 
-      <div class="tb-actions">
-        <div class="tb-user-pill" id="tbUserBadge">--</div>
-        <button type="button" class="icon-btn" id="themeBtn" title="Toggle Dark/Light Theme" aria-label="Toggle theme">🌓</button>
-        <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+    <!-- ALWAYS-VISIBLE LIVE LOGIN VISUAL BAR -->
+    <div class="live-login-bar" id="liveLoginBar">
+      <div class="llb-inner">
+        <div class="llb-left">
+          <span class="live-dot-pill"><i></i> LIVE LOGIN</span>
+          <div class="llb-metrics">
+            <span class="llb-m">In: <b id="llIn">--:--</b></span>
+            <span class="llb-m">Net: <b id="llNet">00:00:00</b> / <span id="llTarget">07:00:00</span></span>
+            <span class="llb-m">Break: <b id="llBreak">00:00:00</b></span>
+          </div>
+        </div>
+        <div class="llb-right">
+          <div style="display:flex;align-items:center;gap:7px">
+            <div class="llb-track"><div class="llb-fill" id="llFill"></div></div>
+            <span class="llb-pct" id="llPct">0%</span>
+          </div>
+          <span class="llb-badge" id="llBadge">Checking…</span>
+          <button type="button" class="llb-mini-btn" id="teamLiveBtn" style="display:none">👥 Team Live (<span id="teamLiveCount">0</span>)</button>
+          <button type="button" class="llb-mini-btn" id="refreshLiveBtn" title="Refresh Live Login">↻</button>
+        </div>
       </div>
     </div>
-  </header>
+  </div>
 
-  <!-- VIEW 1: CARD LAUNCHER HUB (HOME) -->
+  <!-- HUB HOME -->
   <div class="hub-wrap" id="hubHome">
     <div class="hub-welcome">
       <div class="hub-tag">● Verified Executive Access</div>
       <h1 id="hubWelcomeName">Welcome back</h1>
-      <p id="hubWelcomeSub">Select any module card below to open in full screen.</p>
+      <p id="hubWelcomeSub">Select any module below to open in full screen.</p>
     </div>
-
     <div class="hub-sec-title">Workspace Modules</div>
     <div class="hub-grid" id="hubCardsGrid"></div>
   </div>
 
-  <!-- VIEW 2: FULL-SCREEN ACTIVE MODULE STAGE -->
+  <!-- MODULE STAGE -->
   <div class="module-stage" id="moduleStage">
-    <!-- MODULE 1: FULLSCREEN DAILY LMS -->
+    <!-- 1. LMS -->
     <section class="view-pane" id="pane-lms">
       <div class="lms-bar">
-        <div class="lms-bar-left">
-          <span class="live-pill">● Daily Learning Hub</span>
-          <span id="lmsUserLabel">Connected via Single Sign-On</span>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700">
+          <span class="pill p-ok">● Daily Learning Hub</span>
+          <span id="lmsUserLabel">SSO Active</span>
         </div>
-        <a id="lmsExternalLink" href="https://taralearninghubflp.github.io/learning-portal/" target="_blank" rel="noopener" class="lms-ext-btn">Open External ↗</a>
+        <a id="lmsExternalLink" href="https://taralearninghubflp.github.io/learning-portal/" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;display:inline-flex;align-items:center">Open External ↗</a>
       </div>
-      <div class="lms-frame-wrap">
-        <iframe id="lmsIframe" title="TARA Daily Learning LMS" allow="autoplay; fullscreen; camera; microphone"></iframe>
-      </div>
+      <div class="lms-frame-wrap"><iframe id="lmsIframe" title="TARA Daily Learning LMS" allow="autoplay; fullscreen; camera; microphone"></iframe></div>
     </section>
 
     <div class="stage-container" id="stageContainer">
-      <!-- MODULE 2: ATTENDANCE, STRIKE DISCIPLINE & 48H LEAVE -->
+      <!-- 2. TRAINING ACADEMY -->
+      <section class="view-pane" id="pane-academy">
+        <div class="sec-head">
+          <div>
+            <h2 id="acadTitle">TARA Executive Training Academy</h2>
+            <p>Sequential Video, PDF & Audio modules with quizzes and official PDF transcript</p>
+          </div>
+          <span class="pill p-gold" id="acadProgPill">0% Complete</span>
+        </div>
+
+        <div class="card" id="acadDoneBanner" style="display:none;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-color:var(--gold);text-align:center">
+          <div style="font-size:36px">🏆</div>
+          <h3 style="font-size:20px;font-weight:800;margin:4px 0">All Training Modules Completed!</h3>
+          <p style="font-size:13.5px;color:#E2E8F0;margin-bottom:12px">Your official PDF transcript has been emailed to you and the TARA leadership team.</p>
+          <a id="acadPdfLink" href="#" target="_blank" rel="noopener" class="btn-gold" style="text-decoration:none">📄 View / Download Official PDF Report</a>
+        </div>
+
+        <div class="acad-grid">
+          <div class="card">
+            <div class="sec-head" style="margin-bottom:10px">
+              <div>
+                <span class="pill p-gold" id="acadModBadge">MODULE 1 · VIDEO</span>
+                <h3 id="acadModTitle" style="font-size:18px;font-weight:800;margin-top:5px">Loading Module…</h3>
+              </div>
+              <button type="button" class="btn-ghost" id="acadFsBtn">⛶ Full Screen</button>
+            </div>
+            <div class="media-box video-aspect" id="acadMediaBox"></div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px;font-size:13px;font-weight:700">
+              <span id="acadStatusTxt">● Strict Anti-Skip Mode Active</span>
+              <span id="acadTimerTxt">00:00 / 00:00</span>
+            </div>
+            <div id="acadSavedNote" style="display:none;padding:11px 13px;border-radius:11px;background:var(--ok-soft);border:1px solid rgba(22,163,74,.35);margin-bottom:12px;font-size:13px"></div>
+            <button type="button" class="btn-quiz-open" id="acadOpenQuizBtn" disabled>Complete Watch/Read Time to Unlock Quiz</button>
+
+            <div class="quiz-box" id="acadQuizBox">
+              <h4 style="font-size:16px;font-weight:800;margin-bottom:10px">Module Assessment & Learning Reflection</h4>
+              <div id="acadQuestionsList"></div>
+              <div class="field" style="margin-top:12px">
+                <label id="acadRefLabel">Is module se aapne kya sikha? (Min 3 words)</label>
+                <textarea id="acadRefInp" class="inp" placeholder="Write your key learnings in 1-2 clear lines…"></textarea>
+              </div>
+              <button type="button" class="btn-pri" style="width:100%" id="acadSubmitQuizBtn">Submit Quiz & Unlock Next Module ➔</button>
+              <div class="err-box" id="acadQuizErr"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:12px">Course Modules</h3>
+            <div id="acadSidebarList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ATTENDANCE, STRIKES & BUTTON-TRIGGERED LEAVE -->
       <section class="view-pane" id="pane-attendance">
         <div class="sec-head">
           <div>
@@ -373,7 +406,8 @@ tr:hover td{background:var(--bg)}
             <p id="attSubtitle">Shift Target: Full-Time (07:00 hrs/day)</p>
           </div>
           <div class="att-controls">
-            <select id="adminAttSelect" class="sel-box" style="display:none" aria-label="Select team member"></select>
+            <button type="button" class="btn-gold" onclick="openLeaveModal()">+ Apply Leave (48h)</button>
+            <select id="adminAttSelect" class="sel-box" style="display:none"></select>
             <div class="month-nav">
               <button type="button" id="prevMonthBtn">‹</button>
               <span id="monthLabel">December 2026</span>
@@ -384,10 +418,10 @@ tr:hover td{background:var(--bg)}
 
         <div class="gov-banner">
           <div>
-            <div style="font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase">Attendance Discipline Engine (STRIKE System — Separate from Performance Flags)</div>
-            <div style="font-size:15px;font-weight:800;margin-top:2px" id="strikeHeadline">Strikes: 0 · Streak: 0 Days</div>
+            <div style="font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase">Attendance Discipline (STRIKE System — Separate from Performance Flags)</div>
+            <div style="font-size:15px;font-weight:800;margin-top:2px" id="strikeHeadline">Attendance Strikes: 0 · Consistent Weeks: 0</div>
           </div>
-          <span class="pill p-ok" id="strikeStatusBadge">Clean Record</span>
+          <span class="pill p-ok" id="strikeStatusBadge">Good Standing</span>
         </div>
 
         <div class="kpi-grid">
@@ -406,18 +440,16 @@ tr:hover td{background:var(--bg)}
             <span class="leg-item"><i class="leg-dot" style="background:var(--bad)"></i> A · Absent</span>
             <span class="leg-item"><i class="leg-dot" style="background:var(--info)"></i> L · Leave</span>
             <span class="leg-item"><i class="leg-dot" style="background:var(--purp)"></i> HD · Holiday</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#64748B"></i> WO · Sunday Off</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#64748B"></i> WO · Sunday</span>
           </div>
-          <div class="cal-weekdays">
-            <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
-          </div>
+          <div class="cal-weekdays"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div>
           <div class="cal-grid" id="calendarGrid"></div>
         </div>
 
-        <div class="card day-detail" id="dayDetailCard">
-          <div class="dd-top">
+        <div class="card day-detail">
+          <div class="li-top" style="padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px">
             <div>
-              <div class="dd-date" id="ddDateTitle">Select a date on the calendar</div>
+              <div style="font-size:15.5px;font-weight:800" id="ddDateTitle">Select a date on the calendar</div>
               <small style="color:var(--mute);font-weight:600" id="ddShiftInfo">Click any day above to inspect login hours & remarks</small>
             </div>
             <span class="cal-pill st-WO" id="ddStatusPill">--</span>
@@ -426,58 +458,36 @@ tr:hover td{background:var(--bg)}
             <div class="dd-m"><small>Net Login</small><b id="ddNetLogin">--</b></div>
             <div class="dd-m"><small>Total Login</small><b id="ddTotalLogin">--</b></div>
             <div class="dd-m"><small>Total Break</small><b id="ddBreak">--</b></div>
-            <div class="dd-m"><small>Less Login (Shortfall)</small><b id="ddLessLogin">--</b></div>
+            <div class="dd-m"><small>Less Login</small><b id="ddLessLogin">--</b></div>
           </div>
-          <div class="dd-rem"><b>System Remarks:</b> <span id="ddRemarks">No date selected.</span></div>
+          <div style="margin-top:10px;font-size:13px;padding:9px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)"><b>Remarks:</b> <span id="ddRemarks">No date selected.</span></div>
         </div>
 
-        <!-- 48-HOUR ADVANCE LEAVE SYSTEM -->
-        <div class="split-2">
-          <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Apply Leave (48-Hour Advance Rule)</h3>
-            <p style="font-size:12.5px;color:var(--mute);margin-bottom:14px">Leaves must be requested at least <b>48 hours prior</b> to the leave date.</p>
-            <div class="field">
-              <label for="leaveDateInp">Leave Date (Min 48h from now)</label>
-              <input type="date" id="leaveDateInp" class="inp">
-            </div>
-            <div class="field">
-              <label for="leaveTypeInp">Leave Type</label>
-              <select id="leaveTypeInp" class="inp">
-                <option value="Full Day Leave">Full Day Leave</option>
-                <option value="Half Day Leave">Half Day Leave</option>
-                <option value="Emergency / Medical">Emergency / Medical</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="leaveReasonInp">Reason</label>
-              <textarea id="leaveReasonInp" class="inp" placeholder="State clear reason for leave request..."></textarea>
-            </div>
-            <button type="button" class="btn-pri" id="submitLeaveBtn">Submit Leave Request</button>
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:12px">
+            <h3 style="font-size:16px;font-weight:800" id="leaveListHeading">My Leave Requests</h3>
+            <button type="button" class="btn-pri" onclick="openLeaveModal()">+ New Leave Request</button>
           </div>
-
-          <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:10px" id="leaveListHeading">Leave Request Status</h3>
-            <div id="leaveRequestsList"><p style="font-size:13px;color:var(--mute)">No leave requests found.</p></div>
-          </div>
+          <div id="leaveRequestsList"><p style="font-size:13px;color:var(--mute)">No leave requests recorded.</p></div>
         </div>
       </section>
 
-      <!-- MODULE 3: MY DAILY TASKS & CANDIDATE PIPELINE -->
+      <!-- 4. TASKS & ACTIVE-ONLY PIPELINE -->
       <section class="view-pane" id="pane-tasks">
         <div class="sec-head">
           <div>
-            <h2>My Daily Tasks & Candidate Pipeline</h2>
-            <p>Live follow-up queue and 6-step candidate conversion tracker</p>
+            <h2>My Daily Tasks & Active Pipeline</h2>
+            <p>Only active leads are shown ("Not Interested" leads are automatically excluded)</p>
           </div>
-          <select id="adminPipeSelect" class="sel-box" style="display:none" aria-label="Select executive"></select>
+          <select id="adminPipeSelect" class="sel-box" style="display:none"></select>
         </div>
 
         <div class="prio-box">
           <div>
-            <div style="font-size:11.5px;font-weight:800;color:var(--gold);text-transform:uppercase">Top Priority Action Right Now</div>
+            <div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase">Top Priority Action Right Now</div>
             <div style="font-size:20px;font-weight:800;margin-top:2px" id="prioTaskText">Loading tasks…</div>
           </div>
-          <span class="pill p-gold">Focus on Pending Follow-Ups First</span>
+          <span class="pill p-gold" id="hiddenNiBadge">Active Leads Only</span>
         </div>
 
         <div class="kpi-grid">
@@ -490,26 +500,35 @@ tr:hover td{background:var(--bg)}
         </div>
 
         <div class="card">
-          <div class="sec-head" style="margin-bottom:12px">
-            <h3 style="font-size:16px;font-weight:800">My Candidate Funnel (<span id="pipeCount">0</span>)</h3>
-            <input type="text" id="pipeFilterInp" class="inp" style="max-width:260px;height:40px" placeholder="Filter by candidate or stage…">
+          <div class="sec-head" style="margin-bottom:10px">
+            <h3 style="font-size:16px;font-weight:800">Active Candidate Funnel (<span id="pipeCount">0</span>)</h3>
+            <input type="text" id="pipeFilterInp" class="inp" style="max-width:260px;height:40px" placeholder="Search candidate or stage…">
+          </div>
+          <div class="sub-tabs" id="pipeStageChips">
+            <button type="button" class="stab active" data-pstage="">All Active</button>
+            <button type="button" class="stab" data-pstage="details">Details</button>
+            <button type="button" class="stab" data-pstage="assessment">Assessment</button>
+            <button type="button" class="stab" data-pstage="onboarding">Onboarding</button>
+            <button type="button" class="stab" data-pstage="day 1">Day 1</button>
+            <button type="button" class="stab" data-pstage="day 2">Day 2</button>
+            <button type="button" class="stab" data-pstage="closing">Closing</button>
           </div>
           <div id="pipelineCardsList"></div>
         </div>
       </section>
 
-      <!-- MODULE 4: 4-IN-1 FORM TRACKERS & ANTI-CHEAT SEARCH -->
+      <!-- 5. FORM TRACKERS & ANTI-CHEAT SEARCH -->
       <section class="view-pane" id="pane-forms">
         <div class="sec-head">
           <div>
             <h2>Form Trackers & Global Name Search</h2>
-            <p>View your submissions across all 4 funnel forms or verify wrong-attribution via masked global lookup</p>
+            <p>Your submissions across all 4 funnel forms + anti-cheat masked company lookup</p>
           </div>
         </div>
 
         <div class="card" style="border-color:rgba(200,157,60,.45)">
           <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Global Applicant Name Verification (Anti-Cheat Protected)</h3>
-          <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">Search any applicant name across the company to verify if they selected another executive by mistake. Contact numbers & emails remain masked for data security.</p>
+          <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">Verify if an applicant selected another executive by mistake. Contact numbers & emails remain masked for non-admins.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <input type="text" id="globalSearchInp" class="inp" style="flex:1;min-width:220px" placeholder="Enter applicant full or partial name (min 2 letters)…">
             <button type="button" class="btn-pri" id="globalSearchBtn">Search All Forms</button>
@@ -518,7 +537,7 @@ tr:hover td{background:var(--bg)}
         </div>
 
         <div class="sub-tabs" id="formSubTabs">
-          <button type="button" class="stab active" data-ftab="details">📋 Details Form (<span id="cnt-details">0</span>)</button>
+          <button type="button" class="stab active" data-ftab="details">📋 Details (<span id="cnt-details">0</span>)</button>
           <button type="button" class="stab" data-ftab="assessment">📊 Assessment (<span id="cnt-assessment">0</span>)</button>
           <button type="button" class="stab" data-ftab="onboarding">📈 Onboarding (<span id="cnt-onboarding">0</span>)</button>
           <button type="button" class="stab" data-ftab="rejection">📌 Rejections (<span id="cnt-rejection">0</span>)</button>
@@ -527,161 +546,119 @@ tr:hover td{background:var(--bg)}
         <div class="card">
           <div class="tbl-wrap">
             <table>
-              <thead>
-                <tr><th>Timestamp</th><th>Applicant Name</th><th>Contact Number</th><th>Email ID</th><th>Submitted By</th></tr>
-              </thead>
+              <thead><tr><th>Timestamp</th><th>Applicant Name</th><th>Contact Number</th><th>Email ID</th><th>Submitted By</th></tr></thead>
               <tbody id="myFormsTableBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- MODULE 5: PERFORMANCE, FLAG GOVERNANCE & MON-SAT SKILL COACH -->
+      <!-- 6. PERFORMANCE, SESSIONS FUNNEL (WEEKLY/MONTHLY/TOTAL) & FLAGS -->
       <section class="view-pane" id="pane-performance">
         <div class="sec-head">
           <div>
-            <h2>Performance, Flags & Skill Coach</h2>
-            <p>Funnel conversion analytics, Quality Flag status, and Mon–Sat coaching remarks</p>
+            <h2>Performance, Sessions Funnel & Flags</h2>
+            <p>End-to-end funnel & session tracking (Calls ➔ Details ➔ Assessment ➔ Onboarding ➔ S1 ➔ S2 ➔ S3 ➔ Billing)</p>
           </div>
-          <select id="adminPerfSelect" class="sel-box" style="display:none" aria-label="Select executive"></select>
+          <select id="adminPerfSelect" class="sel-box" style="display:none"></select>
         </div>
 
-        <!-- SEPARATE FLAG GOVERNANCE CARD -->
         <div class="gov-banner" style="border-color:rgba(200,157,60,.45)">
           <div>
-            <div style="font-size:11.5px;font-weight:800;color:var(--mute);text-transform:uppercase">Performance Quality Governance (FLAG System — Separate from Attendance Strikes)</div>
-            <div style="font-size:16px;font-weight:800;margin-top:2px" id="flagHeadline">Active Flags: 0 · Status: Good Performance</div>
-            <div style="font-size:12px;color:var(--mute);margin-top:2px" id="flagRuleSub">Score Band: 80–100 (Good) · 65–79 (Needs Improvement) · 50–64 (Alert) · 35–49 (Review) · 0–34 (Lead Review)</div>
+            <div style="font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase">Performance Quality Governance (FLAG System — Separate from Attendance Strikes)</div>
+            <div style="font-size:16px;font-weight:800;margin-top:2px" id="flagHeadline">Performance Flags: 🔴 0 · Active / Normal</div>
+            <div style="font-size:12px;color:var(--mute);margin-top:2px" id="flagRuleSub">Score Band Rules</div>
           </div>
           <span class="pill p-ok" id="flagBandBadge">🟢 Good Performance</span>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-lbl">Live Score</div><div class="kpi-val" style="color:var(--gold)" id="pfScore">0 / 40</div><div class="kpi-sub" id="pfAch">0% Target</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Calls</div><div class="kpi-val" id="pfCalls">0</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Details</div><div class="kpi-val" id="pfDetails">0</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Assessment</div><div class="kpi-val" id="pfAss">0</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Onboarding</div><div class="kpi-val" id="pfOnb">0</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Closing</div><div class="kpi-val" style="color:var(--ok)" id="pfClose">0</div></div>
+        <!-- SESSIONS & FULL FUNNEL TRACKER -->
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:12px">
+            <div>
+              <h3 style="font-size:17px;font-weight:800">Complete Funnel & Sessions Tracker</h3>
+              <p>Track progression from Calls to Session 1, Session 2, Session 3, and Billing</p>
+            </div>
+            <div class="sub-tabs" id="funnelPeriodTabs" style="margin-bottom:0">
+              <button type="button" class="stab active" data-period="weekly">This Week</button>
+              <button type="button" class="stab" data-period="monthly">This Month</button>
+              <button type="button" class="stab" data-period="total">All-Time Total</button>
+            </div>
+          </div>
+          <div class="funnel-grid" id="sessionsFunnelGrid"></div>
         </div>
 
         <div class="split-2">
           <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Weekly Funnel Progression (Mon–Sat)</h3>
-            <div id="funnelBarsContainer"></div>
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Today's Live Score & Conversion %</h3>
+            <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+              <div class="kpi-card"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--gold)" id="pfScore">0/40</div></div>
+              <div class="kpi-card"><div class="kpi-lbl">Target %</div><div class="kpi-val" id="pfAch">0%</div></div>
+              <div class="kpi-card"><div class="kpi-lbl">Today Calls</div><div class="kpi-val" id="pfCalls">0</div></div>
+            </div>
+            <div id="convPctsList"></div>
           </div>
 
           <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Auto-Generated Skill Leak & Coaching Remarks</h3>
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Weekly Skill Leak & Coaching Remarks</h3>
             <div id="skillRemarksContainer"></div>
           </div>
         </div>
 
-        <!-- ADMIN REPORTING MATRIX -->
         <div class="card" id="adminMatrixCard" style="display:none">
           <div class="sec-head" style="margin-bottom:12px">
             <div>
-              <h3 style="font-size:17px;font-weight:800">Admin Master Team Reporting Matrix (APMX)</h3>
-              <p>Latest daily productivity, assessment conversion, onboardings, and login discipline across all executives</p>
+              <h3 style="font-size:16.5px;font-weight:800">Admin Master Team Reporting Matrix (APMX)</h3>
+              <p>Latest daily calls, assessment conversion, onboardings, and attendance across all executives</p>
             </div>
           </div>
           <div class="tbl-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Date</th><th>Executive</th><th>Total Calls</th><th>Ass. Allotted</th><th>Ass. Done</th><th>Ass. Selected</th><th>Onboarded</th><th>Attendance</th><th>Late Login</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Date</th><th>Executive</th><th>Total Calls</th><th>Ass. Allotted</th><th>Ass. Done</th><th>Selected</th><th>Onboarded</th><th>Att.</th><th>Late Login</th></tr></thead>
               <tbody id="adminMatrixBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- MODULE 6: LEADERBOARDS & RECOGNITION WALL OF FAME -->
+      <!-- 7. LEADERBOARDS & WALL OF FAME -->
       <section class="view-pane" id="pane-leaderboard">
         <div class="sec-head">
-          <div>
-            <h2>Team Leaderboards & Wall of Fame</h2>
-            <p>Live rankings across Overall Score, Activity, Revenue, and Growth</p>
-          </div>
+          <div><h2>Team Leaderboards & Wall of Fame</h2><p>Live rankings across Overall Score, Activity, Revenue, and Growth</p></div>
         </div>
-
         <div class="sub-tabs" id="lbSubTabs">
           <button type="button" class="stab active" data-lbtab="overall">🏆 Overall Master</button>
           <button type="button" class="stab" data-lbtab="activity">📞 Activity</button>
           <button type="button" class="stab" data-lbtab="revenue">💰 Revenue (7K & 2CC)</button>
           <button type="button" class="stab" data-lbtab="growth">🚀 Growth</button>
         </div>
-
         <div class="podium" id="lbPodium"></div>
-
         <div class="card">
           <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr><th>Rank</th><th>Executive Name</th><th>Metric 1</th><th>Metric 2</th><th>Metric 3</th><th>Total Points</th></tr>
-              </thead>
-              <tbody id="lbTableBody"></tbody>
-            </table>
+            <table><thead id="lbTableHead"></thead><tbody id="lbTableBody"></tbody></table>
           </div>
         </div>
-
         <div class="card">
           <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Recognition Wall of Fame</h3>
           <div class="kpi-grid" id="wallOfFameGrid"></div>
         </div>
       </section>
 
-      <!-- MODULE 7: HELP & SUPPORT TICKET DESK -->
+      <!-- 8. SUPPORT DESK (BUTTON + MODAL) -->
       <section class="view-pane" id="pane-support">
         <div class="sec-head">
-          <div>
-            <h2>Help & Support Desk</h2>
-            <p>Raise support tickets for wrong lead attribution, technical issues, leave queries, or payouts</p>
-          </div>
+          <div><h2>Help & Support Desk</h2><p>Track open issues or raise a new ticket for wrong attribution, leads, or technical support</p></div>
+          <button type="button" class="btn-gold" onclick="openModal('ticketModal')">+ Raise Support Ticket</button>
         </div>
-
-        <div class="split-2">
-          <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Raise a New Ticket</h3>
-            <div class="field">
-              <label for="tktCatInp">Issue Category</label>
-              <select id="tktCatInp" class="inp">
-                <option value="Wrong Name Attribution">Wrong Name Attribution (Applicant selected wrong executive)</option>
-                <option value="Lead / Pipeline Issue">Lead / Pipeline Sync Issue</option>
-                <option value="Attendance / Login Query">Attendance / Login Hours Query</option>
-                <option value="LMS / Technical Support">LMS / Technical Support</option>
-                <option value="Payout / Incentive Query">Payout / Incentive Query</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="tktSubInp">Subject / Applicant Name</label>
-              <input type="text" id="tktSubInp" class="inp" placeholder="e.g., Applicant Rohit Sharma selected wrong name">
-            </div>
-            <div class="field">
-              <label for="tktDescInp">Detailed Description</label>
-              <textarea id="tktDescInp" class="inp" placeholder="Provide date, applicant details, or exact issue description…"></textarea>
-            </div>
-            <button type="button" class="btn-pri" id="createTktBtn">Submit Support Ticket</button>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px" id="tktListHeading">My Support Tickets</h3>
-            <div id="ticketsListContainer"><p style="font-size:13px;color:var(--mute)">Loading tickets…</p></div>
-          </div>
+        <div class="card">
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:12px" id="tktListHeading">My Support Tickets</h3>
+          <div id="ticketsListContainer"><p style="font-size:13px;color:var(--mute)">Loading tickets…</p></div>
         </div>
       </section>
 
-      <!-- MODULE 8: PROFILE & SECURITY -->
+      <!-- 9. PROFILE -->
       <section class="view-pane" id="pane-profile">
-        <div class="sec-head">
-          <div>
-            <h2>My Executive Profile</h2>
-            <p>Verified workspace identity, shift target, and security PIN</p>
-          </div>
-        </div>
-
+        <div class="sec-head"><div><h2>My Executive Profile</h2><p>Verified workspace identity, shift target, and security PIN</p></div></div>
         <div class="split-2">
           <div class="card">
             <h3 style="font-size:16px;font-weight:800;margin-bottom:8px">Account & Shift Details</h3>
@@ -693,7 +670,6 @@ tr:hover td{background:var(--bg)}
             <div class="prof-row"><span>Registered Email</span><b id="profEmail">--</b></div>
             <div class="prof-row"><span>Registered Mobile</span><b id="profPhone">--</b></div>
           </div>
-
           <div class="card">
             <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Change Security PIN</h3>
             <p style="font-size:13px;color:var(--mute);margin-bottom:12px">Update your portal login PIN anytime.</p>
@@ -703,50 +679,120 @@ tr:hover td{background:var(--bg)}
           </div>
         </div>
       </section>
-
-      <!-- DYNAMIC FALLBACK FOR FUTURE TABS -->
-      <section class="view-pane" id="pane-custom">
-        <div class="card">
-          <h2 id="customTitle" style="font-size:18px;font-weight:800;margin-bottom:6px">Module</h2>
-          <p id="customDesc" style="font-size:14px;color:var(--mute)">Configured via Portal_Modules sheet.</p>
-        </div>
-      </section>
     </div>
   </div>
+</div>
+
+<!-- MODAL 1: LEAVE REQUEST (OPENS ONLY ON BUTTON TAP) -->
+<div class="modal-backdrop" id="leaveModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3>Apply Leave (48-Hour Advance Rule)</h3>
+      <button type="button" class="modal-close" onclick="closeModal('leaveModal')">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--mute);margin-bottom:14px">Leaves must be requested at least <b>48 hours prior</b> to the leave date.</p>
+    <div class="field"><label for="leaveDateInp">Leave Date (Min 48h advance)</label><input type="date" id="leaveDateInp" class="inp"></div>
+    <div class="field">
+      <label for="leaveTypeInp">Leave Type</label>
+      <select id="leaveTypeInp" class="inp">
+        <option value="Full Day Leave">Full Day Leave</option>
+        <option value="Half Day Leave">Half Day Leave</option>
+        <option value="Emergency / Medical">Emergency / Medical</option>
+      </select>
+    </div>
+    <div class="field"><label for="leaveReasonInp">Reason</label><textarea id="leaveReasonInp" class="inp" placeholder="State clear reason for leave request…"></textarea></div>
+    <button type="button" class="btn-pri" style="width:100%" id="submitLeaveBtn">Submit Leave Request</button>
+  </div>
+</div>
+
+<!-- MODAL 2: SUPPORT TICKET -->
+<div class="modal-backdrop" id="ticketModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3>Raise a New Support Ticket</h3>
+      <button type="button" class="modal-close" onclick="closeModal('ticketModal')">✕</button>
+    </div>
+    <div class="field">
+      <label for="tktCatInp">Issue Category</label>
+      <select id="tktCatInp" class="inp">
+        <option value="Wrong Name Attribution">Wrong Name Attribution</option>
+        <option value="Lead / Pipeline Issue">Lead / Pipeline Sync Issue</option>
+        <option value="Attendance / Login Query">Attendance / Login Hours Query</option>
+        <option value="LMS / Technical Support">LMS / Technical Support</option>
+        <option value="Payout / Incentive Query">Payout / Incentive Query</option>
+      </select>
+    </div>
+    <div class="field"><label for="tktSubInp">Subject / Applicant Name</label><input type="text" id="tktSubInp" class="inp" placeholder="e.g., Applicant selected wrong executive"></div>
+    <div class="field"><label for="tktDescInp">Detailed Description</label><textarea id="tktDescInp" class="inp" placeholder="Provide date, applicant details, or exact issue…"></textarea></div>
+    <button type="button" class="btn-pri" style="width:100%" id="createTktBtn">Submit Support Ticket</button>
+  </div>
+</div>
+
+<!-- MODAL 3: ADMIN ACTION -->
+<div class="modal-backdrop" id="adminActionModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3 id="adminActTitle">Update Record</h3>
+      <button type="button" class="modal-close" onclick="closeModal('adminActionModal')">✕</button>
+    </div>
+    <div class="field"><label id="adminActLabel">Admin Remark / Resolution Note</label><textarea id="adminActInput" class="inp" placeholder="Enter your note or resolution…"></textarea></div>
+    <button type="button" class="btn-pri" style="width:100%" id="adminActConfirmBtn">Confirm & Notify via Email</button>
+  </div>
+</div>
+
+<!-- MODAL 4: TEAM LIVE LOGIN -->
+<div class="modal-backdrop" id="teamLiveModal">
+  <div class="modal-card" style="max-width:620px">
+    <div class="modal-top">
+      <h3>Live Team Login Overview (Today)</h3>
+      <button type="button" class="modal-close" onclick="closeModal('teamLiveModal')">✕</button>
+    </div>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Executive</th><th>In Time</th><th>Net Login</th><th>Break</th><th>Status</th></tr></thead><tbody id="teamLiveBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ACADEMY PRESENCE CHECK -->
+<div class="pc-modal" id="pcModal">
+  <div style="font-size:48px">👋</div>
+  <h2 style="font-size:22px;margin:8px 0">Attention Check: Still Watching?</h2>
+  <p style="font-size:14px;color:#CBD5E1;max-width:340px">Tap below within <b id="pcSec">20</b> seconds to confirm presence.</p>
+  <button type="button" class="btn-gold" style="margin-top:16px;padding:0 28px;height:48px" id="pcConfirmBtn">Yes, I am Active!</button>
 </div>
 
 <div class="toast" id="toastBox"></div>
 
 <script>
-const TEAM_API_URL = "https://script.google.com/macros/s/AKfycby2lZ1e4oyMu14i1t68SCoR-ncLAQcYBE0ih2qfqt-uc_El6lZ-LsfgQzco3gcXxUi8/exec";
+const TEAM_API_URL = "https://script.google.com/macros/s/AKfycbyGwPqXz9sdjZpuIRkl3Lum0hAfaB91p09-gVyfRiqJGYZ5bmsx8HUr21UX4PbZTso/exec";
 
 const MODULE_META = {
-  lms: { badge: "Live Session & Training", desc: "Join your daily team learning meeting & modules with auto SSO login." },
-  attendance: { badge: "Calendar, Strikes & 48h Leave", desc: "Check monthly attendance, discipline strikes, and apply 48h advance leave." },
-  tasks: { badge: "Action Queue & Funnel", desc: "View priority follow-up tasks and 6-step candidate pipeline status." },
-  forms: { badge: "4-in-1 Trackers & Lookup", desc: "Inspect Details, Assessment, Onboarding, Rejections & anti-cheat name search." },
-  performance: { badge: "KPIs, Flags & Skill Coach", desc: "Track quality flags, funnel conversion %, Mon–Sat coaching, and team matrix." },
+  lms: { badge: "Live Session & Daily Room", desc: "Join your daily team learning meeting with instant Single Sign-On." },
+  academy: { badge: "Structured Course & Quiz", desc: "Complete Video, PDF & Audio modules, pass quizzes, and get your PDF transcript." },
+  attendance: { badge: "Calendar, Strikes & 48h Leave", desc: "Inspect monthly attendance, discipline strikes, and apply 48h advance leave." },
+  tasks: { badge: "Priority Queue & Active Leads", desc: "Track daily pending follow-ups and active-only candidate funnel stages." },
+  forms: { badge: "4-in-1 Trackers & Lookup", desc: "Details, Assessment, Onboarding, Rejections & anti-cheat masked name search." },
+  performance: { badge: "Sessions Funnel, Flags & Coach", desc: "Weekly/Monthly/Total Calls→S1→S2→S3→Billing tracker, Flags & coaching." },
   leaderboard: { badge: "Rankings & Wall of Fame", desc: "Live standings across Overall, Activity, Revenue, Growth & Winners." },
-  support: { badge: "Help & Issue Resolution", desc: "Raise support tickets for wrong attribution, leads, attendance, or payouts." },
+  support: { badge: "Help & Ticket Desk", desc: "Raise and track support tickets for attribution, leads, attendance, or payouts." },
   profile: { badge: "Identity & Security", desc: "View your FBO ID, shift hours target (4h/7h), mentor, and update PIN." }
 };
 
-let currentUser = null;
-let sessionToken = null;
-let activeModules = [];
-let calYear = new Date().getFullYear();
-let calMonth = new Date().getMonth() + 1;
-let heartbeatTimer = null;
+let currentUser = null, sessionToken = null, activeModules = [];
+let calYear = new Date().getFullYear(), calMonth = new Date().getMonth() + 1;
+let heartbeatTimer = null, liveLoginTimer = null;
 
-// Cached data states
-let cachedFormsData = { details: [], assessment: [], onboarding: [], rejection: [] };
-let activeFormTab = "details";
-let cachedPipeList = [];
-let cachedLbData = { overall: [], activity: [], revenue: [], growth: [], winners: [] };
-let activeLbTab = "overall";
+let cachedFormsData = { details: [], assessment: [], onboarding: [], rejection: [] }, activeFormTab = "details";
+let cachedPipeList = [], activePipeStage = "";
+let cachedFunnels = { weekly: {}, monthly: {}, total: {} }, activeFunnelPeriod = "weekly";
+let cachedLbData = {}, activeLbTab = "overall";
+let pendingAdminCallback = null;
 
-/* THEME */
-(function initTheme() {
+let acConfig = {}, acModules = [], acCompleted = [], acResponses = {}, acActiveMod = null;
+let acWatched = 0, acRequired = 60, acInterval = null, ytPlayer = null, bunnyPlayer = null, bunnyPlaying = false;
+let pcTargetSec = 0, pcTriggered = false, pcDeadline = 0, pcTimer = null;
+
+(function () {
   let t = "light";
   try { t = localStorage.getItem("tara_team_theme") || "light"; } catch (e) {}
   document.documentElement.setAttribute("data-theme", t);
@@ -764,10 +810,43 @@ function showToast(msg) {
   clearTimeout(el._t);
   el._t = setTimeout(() => { el.style.display = "none"; }, 3800);
 }
-
 function esc(s) {
-  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+document.querySelectorAll(".modal-backdrop").forEach(m => {
+  m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
+});
+
+function openLeaveModal() {
+  const minDt = new Date(Date.now() + 48 * 60 * 60 * 1000);
+  const minStr = `${minDt.getFullYear()}-${String(minDt.getMonth() + 1).padStart(2, "0")}-${String(minDt.getDate()).padStart(2, "0")}`;
+  const inp = document.getElementById("leaveDateInp");
+  inp.min = minStr;
+  if (!inp.value || inp.value < minStr) inp.value = minStr;
+  openModal("leaveModal");
+}
+
+function openAdminPrompt(title, label, cb) {
+  document.getElementById("adminActTitle").textContent = title;
+  document.getElementById("adminActLabel").textContent = label;
+  document.getElementById("adminActInput").value = "";
+  pendingAdminCallback = cb;
+  openModal("adminActionModal");
+}
+document.getElementById("adminActConfirmBtn").onclick = async () => {
+  if (!pendingAdminCallback) return;
+  const val = document.getElementById("adminActInput").value.trim();
+  const btn = document.getElementById("adminActConfirmBtn");
+  btn.disabled = true;
+  try {
+    await pendingAdminCallback(val);
+    closeModal("adminActionModal");
+  } finally {
+    btn.disabled = false;
+  }
+};
 
 async function apiCall(payload) {
   const res = await fetch(TEAM_API_URL, {
@@ -782,12 +861,39 @@ async function apiCall(payload) {
   return data;
 }
 
+/* LIVE LOGIN BAR */
+function renderLiveLoginBar(live) {
+  if (!live) return;
+  document.getElementById("llIn").textContent = live.loginTime || "--:--";
+  document.getElementById("llNet").textContent = live.netLogin || "00:00:00";
+  document.getElementById("llTarget").textContent = live.targetLabel || "07:00:00";
+  document.getElementById("llBreak").textContent = live.totalBreak || "00:00:00";
+  document.getElementById("llFill").style.width = (live.progressPct || 0) + "%";
+  document.getElementById("llPct").textContent = (live.progressPct || 0) + "%";
+  document.getElementById("llBadge").textContent = live.badge || "Not Logged In";
+
+  if (currentUser && currentUser.isAdmin && Array.isArray(live.teamLive)) {
+    document.getElementById("teamLiveBtn").style.display = "inline-block";
+    document.getElementById("teamLiveCount").textContent = live.teamLive.length;
+    document.getElementById("teamLiveBody").innerHTML = live.teamLive.length
+      ? live.teamLive.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.loginTime)}</td><td><b>${esc(t.netLogin)}</b></td><td>${esc(t.totalBreak)}</td><td><span class="pill p-gold">${esc(t.badge)}</span></td></tr>`).join("")
+      : `<tr><td colspan="5" style="text-align:center;padding:16px">No active logins recorded today.</td></tr>`;
+  }
+}
+document.getElementById("teamLiveBtn").onclick = () => openModal("teamLiveModal");
+document.getElementById("refreshLiveBtn").onclick = async () => {
+  showToast("Refreshing live login status…");
+  try {
+    const d = await apiCall({ action: "GET_LIVE_LOGIN" });
+    if (d.success) renderLiveLoginBar(d.liveLogin);
+  } catch (e) {}
+};
+
 /* LOGIN */
 document.getElementById("pinToggleBtn").onclick = function () {
   const inp = document.getElementById("loginPin");
-  const show = inp.type === "password";
-  inp.type = show ? "text" : "password";
-  this.textContent = show ? "Hide" : "Show";
+  inp.type = inp.type === "password" ? "text" : "password";
+  this.textContent = inp.type === "text" ? "Hide" : "Show";
 };
 ["loginId", "loginPin"].forEach(id => {
   document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter") submitTeamLogin(); });
@@ -828,16 +934,17 @@ async function submitTeamLogin() {
       ? data.modules
       : [
           { key: "lms", title: "Daily Learning", icon: "🎥", configVal: "https://taralearninghubflp.github.io/learning-portal/" },
+          { key: "academy", title: "Training Academy", icon: "🎓" },
           { key: "attendance", title: "Attendance & Leave", icon: "📅" },
           { key: "tasks", title: "My Tasks & Pipeline", icon: "🎯" },
           { key: "forms", title: "Form Trackers & Search", icon: "📋" },
-          { key: "performance", title: "Performance & Skills", icon: "📊" },
+          { key: "performance", title: "Performance & Funnel", icon: "📊" },
           { key: "leaderboard", title: "Leaderboards & Fame", icon: "🏆" },
           { key: "support", title: "Help & Support Desk", icon: "🎫" },
           { key: "profile", title: "My Profile", icon: "👤" }
         ];
 
-    initWorkspace(data.teamRoster || []);
+    initWorkspace(data.teamRoster || [], data.liveLogin);
   } catch (err) {
     errEl.textContent = "Network error connecting to TARA server.";
     errEl.style.display = "block";
@@ -847,16 +954,17 @@ async function submitTeamLogin() {
   }
 }
 
-function initWorkspace(teamRoster) {
+function initWorkspace(teamRoster, liveLogin) {
   document.getElementById("authScreen").style.display = "none";
   document.getElementById("appShell").classList.add("ready");
 
   document.getElementById("tbUserRole").textContent = `${currentUser.role} · ${currentUser.workingType}`;
   document.getElementById("tbUserBadge").textContent = `${currentUser.name} (${currentUser.fboId})`;
   document.getElementById("hubWelcomeName").textContent = `Welcome, ${currentUser.name}`;
-  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Select any module card to launch full screen.`;
+  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any module card to launch full screen.`;
 
-  // Populate Profile
+  renderLiveLoginBar(liveLogin);
+
   document.getElementById("profName").textContent = currentUser.name;
   document.getElementById("profFboId").textContent = currentUser.fboId;
   document.getElementById("profRole").textContent = currentUser.role;
@@ -866,22 +974,10 @@ function initWorkspace(teamRoster) {
   document.getElementById("profEmail").textContent = currentUser.email || "-";
   document.getElementById("profPhone").textContent = currentUser.phone || "-";
 
-  // Set min date for 48-hour advance leave input
-  const minLeaveDt = new Date(Date.now() + 48 * 60 * 60 * 1000);
-  const yyyy = minLeaveDt.getFullYear();
-  const mm = String(minLeaveDt.getMonth() + 1).padStart(2, "0");
-  const dd = String(minLeaveDt.getDate()).padStart(2, "0");
-  const minStr = `${yyyy}-${mm}-${dd}`;
-  const leaveInp = document.getElementById("leaveDateInp");
-  leaveInp.min = minStr;
-  leaveInp.value = minStr;
-
-  // Admin dropdowns across Attendance, Pipeline, and Performance
   if (currentUser.isAdmin && teamRoster.length > 0) {
     const optsHtml = teamRoster.map(m =>
       `<option value="${esc(m.fboId)}" ${m.fboId === currentUser.fboId ? "selected" : ""}>${esc(m.name)} (${esc(m.fboId)})</option>`
     ).join("");
-
     ["adminAttSelect", "adminPipeSelect", "adminPerfSelect"].forEach(selId => {
       const el = document.getElementById(selId);
       el.style.display = "inline-block";
@@ -895,7 +991,6 @@ function initWorkspace(teamRoster) {
     document.getElementById("tktListHeading").textContent = "All Team Support Tickets (Admin Inbox)";
   }
 
-  // Configure Daily LMS SSO URL
   const lmsMod = activeModules.find(m => m.key === "lms");
   if (lmsMod) {
     const base = lmsMod.configVal || "https://taralearninghubflp.github.io/learning-portal/";
@@ -942,40 +1037,34 @@ function openModule(key, pushHistory) {
   document.getElementById("tbMainTitle").textContent = mod ? mod.title : "Workspace Module";
 
   document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
-  const isLms = key === "lms";
-  document.getElementById("stageContainer").style.display = isLms ? "none" : "block";
+  document.getElementById("stageContainer").style.display = (key === "lms") ? "none" : "block";
 
-  const knownPane = document.getElementById("pane-" + key);
-  if (knownPane) {
-    knownPane.classList.add("active");
-    if (key === "attendance") loadAttendanceModule();
+  const pane = document.getElementById("pane-" + key);
+  if (pane) {
+    pane.classList.add("active");
+    if (key === "academy") loadAcademyModule();
+    else if (key === "attendance") loadAttendanceModule();
     else if (key === "tasks") loadTasksPipelineModule();
     else if (key === "forms") loadFormsModule("");
     else if (key === "performance") loadPerformanceModule();
     else if (key === "leaderboard") loadLeaderboardModule();
     else if (key === "support") loadTicketsModule();
-  } else {
-    document.getElementById("customTitle").textContent = mod ? mod.title : "Module";
-    document.getElementById("customDesc").textContent = mod ? `Configured Source: ${mod.configVal || ""}` : "";
-    document.getElementById("pane-custom").classList.add("active");
   }
-
   window.scrollTo({ top: 0, behavior: "instant" });
-  if (pushHistory) {
-    try { history.pushState({ module: key }, "", "#" + key); } catch (e) {}
-  }
+  if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
 }
 
 function showHubHome(pushHistory) {
+  clearInterval(acInterval);
+  closePresenceCheck();
+  exitAcadFullscreen();
   document.getElementById("moduleStage").classList.remove("active");
   document.getElementById("hubHome").style.display = "block";
   document.getElementById("backToHubBtn").classList.remove("show");
   document.getElementById("tbLogoBox").style.display = "block";
   document.getElementById("tbMainTitle").textContent = "TARA Executive Workspace";
   window.scrollTo({ top: 0, behavior: "instant" });
-  if (pushHistory) {
-    try { history.pushState({ module: null }, "", location.pathname); } catch (e) {}
-  }
+  if (pushHistory) { try { history.pushState({ module: null }, "", location.pathname); } catch (e) {} }
 }
 
 document.getElementById("backToHubBtn").onclick = () => showHubHome(true);
@@ -986,7 +1075,302 @@ window.addEventListener("popstate", e => {
 });
 
 /* =========================================================
-   MODULE 2: ATTENDANCE, STRIKE DISCIPLINE & 48H LEAVE
+   MODULE 2: INTEGRATED TRAINING ACADEMY
+   ========================================================= */
+function enterAcadFullscreen() {
+  const box = document.getElementById("acadMediaBox");
+  if (box.requestFullscreen) box.requestFullscreen().catch(() => box.classList.add("pseudo-fs"));
+  else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+  else box.classList.add("pseudo-fs");
+}
+function exitAcadFullscreen() {
+  const box = document.getElementById("acadMediaBox");
+  if (box) box.classList.remove("pseudo-fs");
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+document.getElementById("acadFsBtn").onclick = () => {
+  const box = document.getElementById("acadMediaBox");
+  if (document.fullscreenElement || box.classList.contains("pseudo-fs")) exitAcadFullscreen();
+  else enterAcadFullscreen();
+};
+
+async function loadAcademyModule() {
+  try {
+    const data = await apiCall({ action: "GET_ACADEMY" });
+    if (!data.success) return;
+    acConfig = data.config || {};
+    acModules = data.modules || [];
+    acCompleted = data.completedIds || [];
+    acResponses = data.responses || {};
+
+    document.getElementById("acadTitle").textContent = acConfig.COURSE_TITLE || "TARA Executive Training Academy";
+    updateAcadProgress();
+    renderAcadSidebar();
+
+    if (data.pdfUrl && data.pdfUrl.startsWith("http")) {
+      document.getElementById("acadDoneBanner").style.display = "block";
+      document.getElementById("acadPdfLink").href = data.pdfUrl;
+    }
+
+    const firstPending = acModules.find(m => !acCompleted.includes(m.id)) || acModules[0];
+    if (firstPending) loadAcadLesson(firstPending);
+  } catch (e) {}
+}
+
+function updateAcadProgress() {
+  const total = acModules.length;
+  const done = acModules.filter(m => acCompleted.includes(m.id)).length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById("acadProgPill").textContent = `${done}/${total} Completed (${pct}%)`;
+}
+
+function renderAcadSidebar() {
+  const box = document.getElementById("acadSidebarList");
+  box.innerHTML = "";
+  let unlockNext = true;
+  acModules.forEach((m, idx) => {
+    const isDone = acCompleted.includes(m.id);
+    const isCur = acActiveMod && acActiveMod.id === m.id;
+    const canOpen = isDone || unlockNext;
+    if (!isDone) unlockNext = false;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "m-item" + (isDone ? " done" : "") + (isCur ? " cur" : "") + (!canOpen ? " locked" : "");
+    btn.disabled = !canOpen;
+    btn.innerHTML = `
+      <div class="m-num">${isDone ? "✓" : idx + 1}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.title)}</div>
+        <div style="font-size:11px;color:var(--mute)">${esc(m.contentType)} · ${Math.max(1, Math.round(m.minSeconds / 60))} min</div>
+      </div>
+      <div>${isDone ? "✅" : (canOpen ? "▶️" : "🔒")}</div>
+    `;
+    if (canOpen) btn.onclick = () => loadAcadLesson(m);
+    box.appendChild(btn);
+  });
+}
+
+function loadAcadLesson(mod) {
+  acActiveMod = mod;
+  clearInterval(acInterval);
+  closePresenceCheck();
+  exitAcadFullscreen();
+
+  acWatched = 0;
+  acRequired = Number(mod.minSeconds || 60);
+  pcTriggered = false;
+  pcTargetSec = Math.max(15, Math.floor(acRequired * 0.55));
+  ytPlayer = null;
+  bunnyPlayer = null;
+  bunnyPlaying = false;
+
+  const isDone = acCompleted.includes(mod.id);
+  document.getElementById("acadModBadge").textContent = `MODULE ${mod.order} · ${mod.contentType}`;
+  document.getElementById("acadModTitle").textContent = mod.title;
+  document.getElementById("acadQuizBox").classList.remove("show");
+  document.getElementById("acadQuizErr").style.display = "none";
+  document.getElementById("acadRefInp").value = "";
+
+  const noteBox = document.getElementById("acadSavedNote");
+  if (isDone && acResponses[mod.id]) {
+    const r = acResponses[mod.id];
+    noteBox.style.display = "block";
+    noteBox.innerHTML = `✅ <b>Completed (${r.scorePct}% Quiz Score)</b> · Submitted ${esc(r.submittedAt)}<br><span style="color:var(--mute)">Your Note: "${esc(r.reflection)}"</span>`;
+  } else {
+    noteBox.style.display = "none";
+  }
+
+  const qBtn = document.getElementById("acadOpenQuizBtn");
+  if (isDone) {
+    qBtn.disabled = false;
+    qBtn.classList.add("ready");
+    qBtn.textContent = "Module Completed · Retake or Update Reflection";
+  } else {
+    qBtn.disabled = true;
+    qBtn.classList.remove("ready");
+    qBtn.textContent = "Complete Watch/Read Time to Unlock Quiz";
+  }
+
+  renderAcadSidebar();
+  mountAcadMedia(mod);
+
+  acInterval = setInterval(() => {
+    if (!acActiveMod || pcTimer) return;
+    let active = !document.hidden;
+    if (active && mod.contentType === "VIDEO") {
+      if (ytPlayer && ytPlayer.getPlayerState) active = ytPlayer.getPlayerState() === 1;
+      else if (bunnyPlayer) active = bunnyPlaying;
+    } else if (active && mod.contentType === "AUDIO") {
+      const aud = document.getElementById("acadHtmlAudio");
+      if (aud) active = !aud.paused;
+    }
+
+    if (active) {
+      acWatched++;
+      if (!pcTriggered && acWatched >= pcTargetSec && acWatched < acRequired && !acCompleted.includes(mod.id)) {
+        triggerPresenceCheck();
+      }
+    }
+    const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    document.getElementById("acadTimerTxt").textContent = `${fmt(acWatched)} / ${fmt(acRequired)}`;
+    document.getElementById("acadStatusTxt").textContent = active ? "● Active & Tracking Progress" : "⏸ Paused (Tap media or stay on this tab)";
+
+    if (acWatched >= acRequired) {
+      qBtn.disabled = false;
+      qBtn.classList.add("ready");
+      qBtn.textContent = "Module Completed! Take Quiz & Submit Learning ➔";
+    }
+  }, 1000);
+}
+
+function mountAcadMedia(mod) {
+  const box = document.getElementById("acadMediaBox");
+  box.className = "media-box";
+  box.innerHTML = `<button type="button" class="exit-fs-float" onclick="exitAcadFullscreen()">✕ Exit Full Screen</button>`;
+
+  const driveId = (String(mod.mediaSource || "").match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/) || [])[1];
+  const ytId = (String(mod.mediaSource || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
+
+  if (mod.contentType === "PDF") {
+    box.classList.add("pdf-aspect");
+    const url = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : mod.mediaSource;
+    box.insertAdjacentHTML("beforeend", `<iframe src="${esc(url)}" allow="autoplay"></iframe>`);
+    return;
+  }
+  if (mod.contentType === "AUDIO") {
+    box.classList.add("audio-aspect");
+    if (driveId) {
+      box.insertAdjacentHTML("beforeend", `<div style="font-size:32px;margin-bottom:6px">🎧</div><div style="font-weight:800;margin-bottom:10px">Audio Training Session</div><iframe src="https://drive.google.com/file/d/${driveId}/preview" style="position:relative;width:100%;height:80px;border-radius:10px"></iframe>`);
+    } else {
+      box.insertAdjacentHTML("beforeend", `<div style="font-size:32px;margin-bottom:6px">🎧</div><audio id="acadHtmlAudio" controls controlsList="nodownload noplaybackrate" style="width:100%"><source src="${esc(mod.mediaSource)}"></audio>`);
+    }
+    return;
+  }
+
+  box.classList.add("video-aspect");
+  if (ytId) {
+    box.insertAdjacentHTML("beforeend", `<div id="acadYtFrame"></div><div class="yshield"></div>`);
+    const playOverlay = document.createElement("button");
+    playOverlay.type = "button";
+    playOverlay.textContent = "▶ Tap to Start Video";
+    playOverlay.style.cssText = "position:absolute;inset:0;z-index:5;background:rgba(11,22,53,.78);color:#fff;border:0;font-size:17px;font-weight:800;cursor:pointer;display:none";
+    playOverlay.onclick = () => { if (ytPlayer && ytPlayer.playVideo) { ytPlayer.playVideo(); playOverlay.style.display = "none"; } };
+    box.appendChild(playOverlay);
+
+    const initYt = () => {
+      ytPlayer = new YT.Player("acadYtFrame", {
+        videoId: ytId, width: "100%", height: "100%",
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
+        events: {
+          onReady: e => { e.target.playVideo(); setTimeout(() => { if (e.target && e.target.getPlayerState && e.target.getPlayerState() !== 1) playOverlay.style.display = "block"; }, 1200); },
+          onStateChange: e => { if (e.data === 1) playOverlay.style.display = "none"; }
+        }
+      });
+    };
+    if (window.YT && YT.Player) initYt();
+    else { window.onYouTubeIframeAPIReady = initYt; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
+    return;
+  }
+
+  if (mod.mediaSource.includes("<iframe")) {
+    box.insertAdjacentHTML("beforeend", mod.mediaSource);
+    const ifr = box.querySelector("iframe");
+    if (ifr && window.playerjs) {
+      bunnyPlayer = new playerjs.Player(ifr);
+      bunnyPlayer.on("ready", () => bunnyPlayer.play());
+      bunnyPlayer.on("play", () => { bunnyPlaying = true; });
+      bunnyPlayer.on("pause", () => { bunnyPlaying = false; });
+    }
+  }
+}
+
+function triggerPresenceCheck() {
+  pcTriggered = true;
+  pcDeadline = Date.now() + 20000;
+  exitAcadFullscreen();
+  if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+  if (bunnyPlayer) bunnyPlayer.pause();
+  document.getElementById("pcModal").classList.add("open");
+  pcTimer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((pcDeadline - Date.now()) / 1000));
+    document.getElementById("pcSec").textContent = left;
+    if (left <= 0) { closePresenceCheck(); showToast("Presence check missed! Timer restarted."); loadAcadLesson(acActiveMod); }
+  }, 300);
+}
+function closePresenceCheck() { clearInterval(pcTimer); pcTimer = null; document.getElementById("pcModal").classList.remove("open"); }
+document.getElementById("pcConfirmBtn").onclick = () => {
+  closePresenceCheck();
+  if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
+  if (bunnyPlayer) bunnyPlayer.play();
+};
+
+document.getElementById("acadOpenQuizBtn").onclick = () => {
+  exitAcadFullscreen();
+  const qBox = document.getElementById("acadQuizBox");
+  qBox.classList.add("show");
+  document.getElementById("acadRefLabel").textContent = acActiveMod.reflectionPrompt || "Is module se aapne kya sikha?";
+  const qs = acActiveMod.questions || [];
+  document.getElementById("acadQuestionsList").innerHTML = qs.length
+    ? qs.map(q => `
+        <div class="q-card">
+          <div style="font-size:14px;font-weight:800;margin-bottom:8px">Q${esc(q.qNo)}. ${esc(q.question)}</div>
+          ${["A","B","C","D"].filter(k => q.options[k]).map(k => `<label class="opt-lbl"><input type="radio" name="acq_${esc(q.qNo)}" value="${k}"><span><b>${k})</b> ${esc(q.options[k])}</span></label>`).join("")}
+        </div>
+      `).join("")
+    : `<p style="font-size:13px;color:var(--mute)">Write your key learnings below to complete this module.</p>`;
+  qBox.scrollIntoView({ behavior: "smooth" });
+};
+
+document.getElementById("acadSubmitQuizBtn").onclick = async () => {
+  const qs = acActiveMod.questions || [];
+  const quizAnswers = {};
+  for (let i = 0; i < qs.length; i++) {
+    const sel = document.querySelector(`input[name="acq_${qs[i].qNo}"]:checked`);
+    if (!sel) return showToast(`Please answer Question ${qs[i].qNo}.`);
+    quizAnswers[qs[i].qNo] = sel.value;
+  }
+  const reflection = document.getElementById("acadRefInp").value.trim();
+  if (reflection.length < 15 || reflection.split(/\s+/).filter(Boolean).length < 3 || /(.)\1{4,}/.test(reflection)) {
+    return showToast("Please write at least 3 meaningful words about what you learned.");
+  }
+
+  const btn = document.getElementById("acadSubmitQuizBtn");
+  const errBox = document.getElementById("acadQuizErr");
+  btn.disabled = true;
+  btn.textContent = "Grading & Generating Report…";
+  errBox.style.display = "none";
+
+  try {
+    const data = await apiCall({ action: "SUBMIT_MODULE", moduleId: acActiveMod.id, quizAnswers, reflection });
+    if (!data.success) {
+      errBox.textContent = data.message || "Submission failed.";
+      errBox.style.display = "block";
+      return;
+    }
+    acCompleted = data.completedIds || acCompleted;
+    acResponses = data.responses || acResponses;
+    updateAcadProgress();
+    renderAcadSidebar();
+    showToast(data.message);
+
+    if (data.allDone) {
+      clearInterval(acInterval);
+      document.getElementById("acadDoneBanner").style.display = "block";
+      if (data.pdfUrl && data.pdfUrl.startsWith("http")) document.getElementById("acadPdfLink").href = data.pdfUrl;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const nextMod = acModules.find(m => !acCompleted.includes(m.id));
+      if (nextMod) loadAcadLesson(nextMod);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Quiz & Unlock Next Module ➔";
+  }
+};
+
+/* =========================================================
+   MODULE 3: ATTENDANCE, STRIKE GOVERNANCE & MODAL LEAVE
    ========================================================= */
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 document.getElementById("prevMonthBtn").onclick = () => { calMonth--; if (calMonth < 1) { calMonth = 12; calYear--; } loadAttendanceModule(); };
@@ -995,19 +1379,18 @@ document.getElementById("nextMonthBtn").onclick = () => { calMonth++; if (calMon
 async function loadAttendanceModule() {
   document.getElementById("monthLabel").textContent = `${MONTH_NAMES[calMonth - 1]} ${calYear}`;
   const grid = document.getElementById("calendarGrid");
-  grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--mute);font-weight:700">Loading attendance & discipline records…</div>`;
+  grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--mute);font-weight:700">Loading attendance…</div>`;
 
   const targetFboId = currentUser.isAdmin ? document.getElementById("adminAttSelect").value : currentUser.fboId;
   try {
     const data = await apiCall({ action: "GET_ATTENDANCE", targetFboId, year: calYear, month: calMonth });
-    if (!data.success) return showToast(data.message || "Error loading attendance.");
+    if (!data.success) return;
 
     const reqHrs = String(data.workingType).toLowerCase().includes("part") ? "04:00 hrs/day" : "07:00 hrs/day";
     document.getElementById("attSubtitle").textContent = `Shift Target: ${data.workingType} (${reqHrs}) · Group: ${data.groupName}`;
 
-    // Strike Governance (Strictly Attendance Discipline)
-    const st = data.strikeInfo || { strikes: "0", streak: "0", status: "Clean Record" };
-    document.getElementById("strikeHeadline").textContent = `Attendance Strikes: ${st.strikes} · Current Streak: ${st.streak} Days`;
+    const st = data.strikeInfo || { strikes: "0", consistentWeeks: "0", status: "Good Standing" };
+    document.getElementById("strikeHeadline").textContent = `Attendance Strikes: ${st.strikes} · Consistent Weeks: ${st.consistentWeeks}`;
     const stBadge = document.getElementById("strikeStatusBadge");
     stBadge.textContent = st.status;
     stBadge.className = "pill " + (Number(st.strikes) > 0 ? "p-bad" : "p-ok");
@@ -1077,11 +1460,10 @@ document.getElementById("submitLeaveBtn").onclick = async () => {
     showToast(data.message);
     if (data.success) {
       document.getElementById("leaveReasonInp").value = "";
+      closeModal("leaveModal");
       loadAttendanceModule();
     }
-  } finally {
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 };
 
 function renderLeaveRequests(leaves) {
@@ -1100,11 +1482,8 @@ function renderLeaveRequests(leaves) {
       : "";
     return `
       <div class="list-item">
-        <div class="li-top">
-          <b>${esc(l.name)} · ${esc(l.leaveDate)} (${esc(l.leaveType)})</b>
-          <span class="pill ${cls}">${esc(l.status)}</span>
-        </div>
-        <div style="font-size:12.5px;color:var(--mute)">ID: ${esc(l.ticketId)} · Applied: ${esc(l.submittedAt)}</div>
+        <div class="li-top"><b>${esc(l.name)} · ${esc(l.leaveDate)} (${esc(l.leaveType)})</b><span class="pill ${cls}">${esc(l.status)}</span></div>
+        <div style="font-size:12px;color:var(--mute)">ID: ${esc(l.ticketId)} · Applied: ${esc(l.submittedAt)}</div>
         <div style="font-size:13px;margin-top:4px">${esc(l.reason)}</div>
         ${l.adminRemark ? `<div style="font-size:12px;color:var(--pri);margin-top:4px"><b>Admin Note:</b> ${esc(l.adminRemark)}</div>` : ""}
         ${adminBtns}
@@ -1113,19 +1492,20 @@ function renderLeaveRequests(leaves) {
   }).join("");
 }
 
-window.decideLeave = async function (ticketId, decision) {
-  const remark = prompt(`Optional remark for ${decision} (${ticketId}):`) || "";
-  const data = await apiCall({ action: "DECIDE_LEAVE", ticketId, decision, remark });
-  showToast(data.message);
-  if (data.success) loadAttendanceModule();
+window.decideLeave = function (ticketId, decision) {
+  openAdminPrompt(`${decision} Leave (${ticketId})`, "Add optional remark for the executive:", async remark => {
+    const data = await apiCall({ action: "DECIDE_LEAVE", ticketId, decision, remark });
+    showToast(data.message);
+    if (data.success) loadAttendanceModule();
+  });
 };
 
 /* =========================================================
-   MODULE 3: MY DAILY TASKS & CANDIDATE PIPELINE
+   MODULE 4: TASKS & ACTIVE-ONLY CANDIDATE PIPELINE
    ========================================================= */
 async function loadTasksPipelineModule() {
   const targetFboId = currentUser.isAdmin ? document.getElementById("adminPipeSelect").value : currentUser.fboId;
-  document.getElementById("pipelineCardsList").innerHTML = `<p style="color:var(--mute);font-weight:700">Loading pipeline…</p>`;
+  document.getElementById("pipelineCardsList").innerHTML = `<p style="color:var(--mute);font-weight:700">Loading active leads…</p>`;
   try {
     const data = await apiCall({ action: "GET_TASKS_PIPELINE", targetFboId });
     if (!data.success) return;
@@ -1137,6 +1517,7 @@ async function loadTasksPipelineModule() {
     document.getElementById("tkAftD1").textContent = t.afterD1Pending || 0;
     document.getElementById("tkPreD2").textContent = t.preD2Pending || 0;
     document.getElementById("tkClose").textContent = t.closingPending || 0;
+    document.getElementById("hiddenNiBadge").textContent = `${data.candidates.length} Active · ${data.hiddenNotInterestedCount || 0} Not-Interested Hidden`;
 
     cachedPipeList = data.candidates || [];
     renderPipelineList();
@@ -1144,40 +1525,52 @@ async function loadTasksPipelineModule() {
 }
 
 document.getElementById("pipeFilterInp").oninput = renderPipelineList;
+document.getElementById("pipeStageChips").onclick = e => {
+  const btn = e.target.closest(".stab");
+  if (!btn) return;
+  document.querySelectorAll("#pipeStageChips .stab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activePipeStage = btn.dataset.pstage || "";
+  renderPipelineList();
+};
+
 function renderPipelineList() {
   const q = document.getElementById("pipeFilterInp").value.trim().toLowerCase();
-  const filtered = cachedPipeList.filter(c =>
-    !q || String(c.candidateName).toLowerCase().includes(q) || String(c.currentStage).toLowerCase().includes(q)
-  );
+  const filtered = cachedPipeList.filter(c => {
+    const st = String(c.currentStage || "").toLowerCase();
+    const nm = String(c.candidateName || "").toLowerCase();
+    const rm = String(c.latestRemark || "").toLowerCase();
+    if (activePipeStage && !st.includes(activePipeStage)) return false;
+    if (q && !nm.includes(q) && !st.includes(q) && !rm.includes(q)) return false;
+    return true;
+  });
   document.getElementById("pipeCount").textContent = filtered.length;
   const box = document.getElementById("pipelineCardsList");
   if (!filtered.length) {
-    box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No candidates matching filter.</p>`;
+    box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No active leads matching filter.</p>`;
     return;
   }
-  box.innerHTML = filtered.slice(0, 80).map(c => `
+  box.innerHTML = filtered.slice(0, 90).map(c => `
     <div class="pipe-card">
       <div class="li-top">
-        <div>
-          <b style="font-size:15px">${esc(c.candidateName)}</b>
-          <span style="font-size:12px;color:var(--mute);margin-left:8px">Lead: ${esc(c.leadDate)}</span>
-        </div>
+        <div><b style="font-size:15px">${esc(c.candidateName)}</b> <span style="font-size:12px;color:var(--mute);margin-left:6px">Lead: ${esc(c.leadDate)}</span></div>
         <span class="pill p-gold">${esc(c.currentStage)}</span>
       </div>
+      ${c.latestRemark ? `<div style="font-size:12.5px;color:var(--pri);margin-top:3px"><b>Remark:</b> ${esc(c.latestRemark)}</div>` : ""}
       <div class="stepper">
-        <div class="st-box">Assessment<span>${esc(c.assessment || "⬜")}</span></div>
-        <div class="st-box">Result<span>${esc(c.result || "⬜")}</span></div>
-        <div class="st-box">Onboarding<span>${esc(c.onboarding || "⬜")}</span></div>
-        <div class="st-box">Day 1<span>${esc(c.day1 || "⬜")}</span></div>
-        <div class="st-box">Day 2<span>${esc(c.day2 || "⬜")}</span></div>
-        <div class="st-box">Closing<span>${esc(c.closing || "⬜")}</span></div>
+        <div class="st-box">Assessment<span>${esc(c.assessment)}</span></div>
+        <div class="st-box">Result<span>${esc(c.result)}</span></div>
+        <div class="st-box">Onboarding<span>${esc(c.onboarding)}</span></div>
+        <div class="st-box">Day 1<span>${esc(c.day1)}</span></div>
+        <div class="st-box">Day 2<span>${esc(c.day2)}</span></div>
+        <div class="st-box">Closing<span>${esc(c.closing)}</span></div>
       </div>
     </div>
   `).join("");
 }
 
 /* =========================================================
-   MODULE 4: FORM TRACKERS & ANTI-CHEAT GLOBAL SEARCH
+   MODULE 5: FORM TRACKERS & ANTI-CHEAT SEARCH
    ========================================================= */
 async function loadFormsModule(searchQuery) {
   try {
@@ -1189,10 +1582,7 @@ async function loadFormsModule(searchQuery) {
     document.getElementById("cnt-onboarding").textContent = cachedFormsData.onboarding.length;
     document.getElementById("cnt-rejection").textContent = cachedFormsData.rejection.length;
     renderMyFormsTable();
-
-    if (searchQuery && searchQuery.trim().length >= 2) {
-      renderGlobalSearchMatches(data.globalMatches || [], data.isAdmin);
-    }
+    if (searchQuery && searchQuery.trim().length >= 2) renderGlobalSearchMatches(data.globalMatches || [], data.isAdmin);
   } catch (e) {}
 }
 
@@ -1208,19 +1598,9 @@ document.getElementById("formSubTabs").onclick = e => {
 function renderMyFormsTable() {
   const rows = cachedFormsData[activeFormTab] || [];
   const tbody = document.getElementById("myFormsTableBody");
-  if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:20px">No records found under your name in this category.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = rows.map(r => `
-    <tr>
-      <td>${esc(r.timestamp)}</td>
-      <td><b>${esc(r.name)}</b></td>
-      <td>${esc(r.phone)}</td>
-      <td>${esc(r.email)}</td>
-      <td><span class="pill p-ok">${esc(r.employee)}</span></td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = rows.length
+    ? rows.map(r => `<tr><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill p-ok">${esc(r.employee)}</span></td></tr>`).join("")
+    : `<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:20px">No records found under your name in this category.</td></tr>`;
 }
 
 document.getElementById("globalSearchBtn").onclick = () => {
@@ -1232,35 +1612,13 @@ document.getElementById("globalSearchBtn").onclick = () => {
 
 function renderGlobalSearchMatches(matches, isAdmin) {
   const box = document.getElementById("globalSearchResults");
-  if (!matches.length) {
-    box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No matching applicant found across Details, Assessment, Onboarding, or Rejection logs.</p>`;
-    return;
-  }
-  box.innerHTML = `
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr><th>Form Stage</th><th>Timestamp</th><th>Applicant Name</th><th>Submitted By (Employee)</th><th>Contact (${isAdmin ? "Full" : "Masked"})</th><th>Email (${isAdmin ? "Full" : "Masked"})</th></tr>
-        </thead>
-        <tbody>
-          ${matches.map(m => `
-            <tr>
-              <td><span class="pill p-info">${esc(m.stage)}</span></td>
-              <td>${esc(m.timestamp)}</td>
-              <td><b>${esc(m.applicantName)}</b></td>
-              <td><span class="pill p-gold">${esc(m.submittedBy)}</span></td>
-              <td>${esc(m.phone)}</td>
-              <td>${esc(m.email)}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
+  box.innerHTML = matches.length
+    ? `<div class="tbl-wrap"><table><thead><tr><th>Stage</th><th>Timestamp</th><th>Applicant Name</th><th>Submitted By</th><th>Contact (${isAdmin ? "Full" : "Masked"})</th><th>Email (${isAdmin ? "Full" : "Masked"})</th></tr></thead><tbody>${matches.map(m => `<tr><td><span class="pill p-info">${esc(m.stage)}</span></td><td>${esc(m.timestamp)}</td><td><b>${esc(m.applicantName)}</b></td><td><span class="pill p-gold">${esc(m.submittedBy)}</span></td><td>${esc(m.phone)}</td><td>${esc(m.email)}</td></tr>`).join("")}</tbody></table></div>`
+    : `<p style="font-size:13px;color:var(--mute)">No matching applicant found across company logs.</p>`;
 }
 
 /* =========================================================
-   MODULE 5: PERFORMANCE, FLAG SYSTEM & MON-SAT SKILL COACH
+   MODULE 6: PERFORMANCE, WEEKLY/MONTHLY/TOTAL SESSIONS & FLAGS
    ========================================================= */
 async function loadPerformanceModule() {
   const targetFboId = currentUser.isAdmin ? document.getElementById("adminPerfSelect").value : currentUser.fboId;
@@ -1268,75 +1626,73 @@ async function loadPerformanceModule() {
     const data = await apiCall({ action: "GET_PERFORMANCE", targetFboId });
     if (!data.success) return;
 
-    const s = data.liveStats || {};
-    document.getElementById("pfScore").textContent = `${s.score || 0} / ${s.targetScore || 40}`;
-    document.getElementById("pfAch").textContent = `${s.achievement || "0%"} (${s.tag || ""})`;
-    document.getElementById("pfCalls").textContent = s.calls || 0;
-    document.getElementById("pfDetails").textContent = s.details || 0;
-    document.getElementById("pfAss").textContent = s.assessment || 0;
-    document.getElementById("pfOnb").textContent = s.onboarding || 0;
-    document.getElementById("pfClose").textContent = s.closing || 0;
+    cachedFunnels = data.funnels || { weekly: {}, monthly: {}, total: {} };
+    renderSessionsFunnel();
 
-    // Flag Governance Card (Strictly Performance Quality Flags)
-    const fl = data.flagInfo || { activeFlags: "0", status: "Clear" };
+    const s = data.liveStats || {};
+    document.getElementById("pfScore").textContent = `${s.score || 0}/${s.targetScore || 40}`;
+    document.getElementById("pfAch").textContent = s.achievement || "0%";
+    document.getElementById("pfCalls").textContent = s.calls || 0;
+
+    const fl = data.flagInfo || { currentStatus: "Good Performance", activeFlags: "0", governanceAction: "Active / Normal" };
     const bd = data.bandInfo || { band: "Good Performance", color: "ok", icon: "🟢", ruleNote: "" };
-    document.getElementById("flagHeadline").textContent = `Performance Flags: 🔴 ${fl.activeFlags} · ${fl.status}`;
+    document.getElementById("flagHeadline").textContent = `Performance Flags: 🔴 ${fl.activeFlags} · ${fl.currentStatus} (${fl.governanceAction})`;
     document.getElementById("flagRuleSub").textContent = bd.ruleNote;
     const badge = document.getElementById("flagBandBadge");
     badge.textContent = `${bd.icon} ${bd.band}`;
     badge.className = `pill p-${bd.color}`;
 
-    // Weekly Mon-Sat Funnel Bars
     const sk = data.skillCoach || {};
-    const maxVal = Math.max(1, Number(sk.calls || 0));
-    const steps = [
-      { label: "Total Calls", val: sk.calls || 0 },
-      { label: "Details Collected", val: sk.details || 0 },
-      { label: "Assessment Attended", val: sk.assessment || 0 },
-      { label: "Assessment Selected", val: sk.selected || 0 },
-      { label: "Onboarded", val: sk.onboard || 0 },
-      { label: "Day 1 Training", val: sk.day1 || 0 },
-      { label: "Day 2 Training", val: sk.day2 || 0 },
-      { label: "Billing Done", val: sk.billing || 0 },
-      { label: "2CC Qualified", val: sk.twoCC || 0 }
-    ];
-    document.getElementById("funnelBarsContainer").innerHTML = steps.map(st => {
-      const pct = Math.min(100, Math.round((Number(st.val) / maxVal) * 100));
-      return `
-        <div class="prog-row">
-          <div class="prog-lbl"><span>${st.label}</span><span>${st.val}</span></div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-        </div>
-      `;
-    }).join("");
+    document.getElementById("convPctsList").innerHTML = (sk.conversionPcts || []).map(p =>
+      `<div class="prof-row" style="padding:7px 0;font-size:13px"><span>${esc(p.label)}</span><b>${esc(p.val)}</b></div>`
+    ).join("");
 
-    // Coaching Remarks
     const rems = sk.remarks || [];
     document.getElementById("skillRemarksContainer").innerHTML = rems.length
-      ? rems.map(r => `<div class="list-item"><b style="color:var(--pri);font-size:13px">${esc(r.area)}</b><div style="font-size:13.5px;margin-top:3px">${esc(r.advice)}</div></div>`).join("")
-      : `<p style="font-size:13px;color:var(--mute)">No skill leak flags detected for this week. Keep up the momentum!</p>`;
+      ? rems.map(r => `<div class="list-item"><b style="color:var(--pri);font-size:13px">${esc(r.area)}</b><div style="font-size:13px;margin-top:2px">${esc(r.advice)}</div></div>`).join("")
+      : `<p style="font-size:13px;color:var(--mute)">No skill leak remarks for this period.</p>`;
 
-    // Admin Reporting Matrix
     if (data.isAdmin && Array.isArray(data.adminTeamMatrix)) {
-      document.getElementById("adminMatrixBody").innerHTML = data.adminTeamMatrix.map(m => `
-        <tr>
-          <td>${esc(m.date)}</td>
-          <td><b>${esc(m.name)}</b></td>
-          <td>${esc(m.totalCalls)}</td>
-          <td>${esc(m.assAllotted)}</td>
-          <td>${esc(m.assCompleted)}</td>
-          <td>${esc(m.assSelected)}</td>
-          <td><b>${esc(m.onboardings)}</b></td>
-          <td><span class="pill ${m.attendance === "P" ? "p-ok" : "p-bad"}">${esc(m.attendance)}</span></td>
-          <td>${esc(m.lateLogin)}</td>
-        </tr>
-      `).join("");
+      document.getElementById("adminMatrixBody").innerHTML = data.adminTeamMatrix.map(m =>
+        `<tr><td>${esc(m.date)}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.totalCalls)}</td><td>${esc(m.assAllotted)}</td><td>${esc(m.assCompleted)}</td><td>${esc(m.assSelected)}</td><td><b>${esc(m.onboardings)}</b></td><td><span class="pill ${m.attendance === "P" ? "p-ok" : "p-bad"}">${esc(m.attendance)}</span></td><td>${esc(m.lateLogin)}</td></tr>`
+      ).join("");
     }
   } catch (e) {}
 }
 
+document.getElementById("funnelPeriodTabs").onclick = e => {
+  const btn = e.target.closest(".stab");
+  if (!btn) return;
+  document.querySelectorAll("#funnelPeriodTabs .stab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeFunnelPeriod = btn.dataset.period;
+  renderSessionsFunnel();
+};
+
+function renderSessionsFunnel() {
+  const f = cachedFunnels[activeFunnelPeriod] || {};
+  const pct = (num, den) => den > 0 ? Math.round((num / den) * 100) + "% conv" : "—";
+  const cards = [
+    { lbl: "1. Total Calls", val: f.calls || 0, sub: "Dialed leads", hi: false },
+    { lbl: "2. Details Filled", val: f.details || 0, sub: pct(f.details, f.calls), hi: false },
+    { lbl: "3. Assessment", val: f.assessment || 0, sub: pct(f.assessment, f.details), hi: false },
+    { lbl: "4. Onboarding", val: f.onboarding || 0, sub: pct(f.onboarding, f.assessment), hi: false },
+    { lbl: "5. Session 1 (S1)", val: f.s1 || 0, sub: pct(f.s1, f.onboarding), hi: true },
+    { lbl: "6. Session 2 (S2)", val: f.s2 || 0, sub: pct(f.s2, f.s1), hi: true },
+    { lbl: "7. Session 3 (S3)", val: f.s3 || 0, sub: pct(f.s3, f.s2), hi: true },
+    { lbl: "8. Billing Done", val: f.billing || 0, sub: pct(f.billing, f.s3), hi: true }
+  ];
+  document.getElementById("sessionsFunnelGrid").innerHTML = cards.map(c => `
+    <div class="f-step ${c.hi ? "highlight" : ""}">
+      <div class="f-lbl">${c.lbl}</div>
+      <div class="f-num">${c.val}</div>
+      <div class="f-conv">${c.sub}</div>
+    </div>
+  `).join("");
+}
+
 /* =========================================================
-   MODULE 6: LEADERBOARDS & RECOGNITION WALL OF FAME
+   MODULE 7: LEADERBOARDS & WALL OF FAME
    ========================================================= */
 async function loadLeaderboardModule() {
   try {
@@ -1345,16 +1701,9 @@ async function loadLeaderboardModule() {
     cachedLbData = data;
     renderLeaderboardView();
 
-    const wGrid = document.getElementById("wallOfFameGrid");
     const wins = data.winners || [];
-    wGrid.innerHTML = wins.length
-      ? wins.map(w => `
-          <div class="kpi-card" style="border-color:rgba(200,157,60,.45)">
-            <div class="kpi-lbl">${esc(w.category)}</div>
-            <div class="kpi-val" style="font-size:17px;color:var(--gold)">🏅 ${esc(w.winner)}</div>
-            <div class="kpi-sub">${esc(w.score)} · ${esc(w.status)}</div>
-          </div>
-        `).join("")
+    document.getElementById("wallOfFameGrid").innerHTML = wins.length
+      ? wins.map(w => `<div class="kpi-card" style="border-color:rgba(200,157,60,.45)"><div class="kpi-lbl">${esc(w.category)}</div><div class="kpi-val" style="font-size:17px;color:var(--gold)">🏅 ${esc(w.winner)}</div><div class="kpi-sub">${esc(w.score)} · ${esc(w.status)}</div></div>`).join("")
       : `<p style="font-size:13px;color:var(--mute)">Recognition winners will appear after weekly sync.</p>`;
   } catch (e) {}
 }
@@ -1369,33 +1718,27 @@ document.getElementById("lbSubTabs").onclick = e => {
 };
 
 function renderLeaderboardView() {
-  const rows = cachedLbData[activeLbTab] || [];
-  const pod = document.getElementById("lbPodium");
+  const board = cachedLbData[activeLbTab] || { headers: [], rows: [] };
+  const rows = board.rows || [];
+  const hdrs = board.headers || ["Rank", "Name", "Metric 1", "Metric 2", "Total"];
+
   const medals = ["🥇 Rank #1", "🥈 Rank #2", "🥉 Rank #3"];
-  pod.innerHTML = rows.slice(0, 3).map((r, idx) => `
+  document.getElementById("lbPodium").innerHTML = rows.slice(0, 3).map((r, idx) => `
     <div class="pod-card ${idx === 0 ? "pod-1" : ""}">
       <div style="font-size:13px;font-weight:800;color:var(--gold)">${medals[idx]}</div>
       <div style="font-size:18px;font-weight:800;margin:6px 0 2px">${esc(r.name)}</div>
-      <div style="font-size:14px;font-weight:700;color:var(--mute)">Score: ${esc(r.total)}</div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--mute)">${esc(hdrs[hdrs.length - 1] || "Score")}: ${esc(r.total)}</div>
     </div>
   `).join("");
 
+  document.getElementById("lbTableHead").innerHTML = `<tr>${hdrs.map(h => `<th>${esc(h)}</th>`).join("")}</tr>`;
   document.getElementById("lbTableBody").innerHTML = rows.length
-    ? rows.map(r => `
-        <tr>
-          <td><b>#${esc(r.rank)}</b></td>
-          <td><b>${esc(r.name)}</b></td>
-          <td>${esc(r.c1)}</td>
-          <td>${esc(r.c2)}</td>
-          <td>${esc(r.c3)}</td>
-          <td><span class="pill p-gold">${esc(r.total)}</span></td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="6" style="text-align:center;color:var(--mute);padding:20px">No leaderboard entries synced yet.</td></tr>`;
+    ? rows.map(r => `<tr><td><b>#${esc(r.rank)}</b></td><td><b>${esc(r.name)}</b></td>${r.vals.map((v, i) => `<td>${i === r.vals.length - 1 ? `<span class="pill p-gold">${esc(v)}</span>` : esc(v)}</td>`).join("")}</tr>`).join("")
+    : `<tr><td colspan="${hdrs.length}" style="text-align:center;color:var(--mute);padding:20px">No leaderboard entries yet.</td></tr>`;
 }
 
 /* =========================================================
-   MODULE 7: HELP & SUPPORT DESK
+   MODULE 8: SUPPORT TICKETS (MODAL BASED)
    ========================================================= */
 async function loadTicketsModule() {
   try {
@@ -1403,29 +1746,22 @@ async function loadTicketsModule() {
     if (!data.success) return;
     const box = document.getElementById("ticketsListContainer");
     const list = data.tickets || [];
-    if (!list.length) {
-      box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No support tickets raised yet.</p>`;
-      return;
-    }
-    box.innerHTML = list.map(t => {
-      const cls = t.status === "Resolved" ? "p-ok" : "p-warn";
-      const replyBtn = data.isAdmin
-        ? `<div style="margin-top:8px"><button type="button" class="btn-sm btn-ok" onclick="replyTicket('${esc(t.ticketId)}')">Reply / Resolve Ticket</button></div>`
-        : "";
-      return `
-        <div class="list-item">
-          <div class="li-top">
-            <b>${esc(t.ticketId)} · ${esc(t.category)}</b>
-            <span class="pill ${cls}">${esc(t.status)}</span>
-          </div>
-          <div style="font-size:12px;color:var(--mute)">By: ${esc(t.name)} (${esc(t.fboId)}) · ${esc(t.createdAt)}</div>
-          <div style="font-size:14px;font-weight:700;margin-top:4px">${esc(t.subject)}</div>
-          <div style="font-size:13px;margin-top:2px">${esc(t.description)}</div>
-          ${t.adminReply ? `<div style="font-size:12.5px;color:var(--ok);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)"><b>Admin Resolution:</b> ${esc(t.adminReply)}</div>` : ""}
-          ${replyBtn}
-        </div>
-      `;
-    }).join("");
+    box.innerHTML = list.length
+      ? list.map(t => {
+          const cls = t.status === "Resolved" ? "p-ok" : "p-warn";
+          const replyBtn = data.isAdmin ? `<div style="margin-top:8px"><button type="button" class="btn-sm btn-ok" onclick="replyTicket('${esc(t.ticketId)}')">Reply / Resolve Ticket</button></div>` : "";
+          return `
+            <div class="list-item">
+              <div class="li-top"><b>${esc(t.ticketId)} · ${esc(t.category)}</b><span class="pill ${cls}">${esc(t.status)}</span></div>
+              <div style="font-size:12px;color:var(--mute)">By: ${esc(t.name)} (${esc(t.fboId)}) · ${esc(t.createdAt)}</div>
+              <div style="font-size:14px;font-weight:700;margin-top:4px">${esc(t.subject)}</div>
+              <div style="font-size:13px;margin-top:2px">${esc(t.description)}</div>
+              ${t.adminReply ? `<div style="font-size:12.5px;color:var(--ok);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)"><b>Admin Resolution:</b> ${esc(t.adminReply)}</div>` : ""}
+              ${replyBtn}
+            </div>
+          `;
+        }).join("")
+      : `<p style="font-size:13px;color:var(--mute)">No support tickets raised yet.</p>`;
   } catch (e) {}
 }
 
@@ -1443,23 +1779,22 @@ document.getElementById("createTktBtn").onclick = async () => {
     if (data.success) {
       document.getElementById("tktSubInp").value = "";
       document.getElementById("tktDescInp").value = "";
+      closeModal("ticketModal");
       loadTicketsModule();
     }
-  } finally {
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 };
 
-window.replyTicket = async function (ticketId) {
-  const reply = prompt(`Enter resolution reply for ${ticketId}:`);
-  if (reply === null) return;
-  const data = await apiCall({ action: "REPLY_TICKET", ticketId, status: "Resolved", reply });
-  showToast(data.message);
-  if (data.success) loadTicketsModule();
+window.replyTicket = function (ticketId) {
+  openAdminPrompt(`Resolve Ticket (${ticketId})`, "Enter resolution message for the executive:", async reply => {
+    const data = await apiCall({ action: "REPLY_TICKET", ticketId, status: "Resolved", reply });
+    showToast(data.message);
+    if (data.success) loadTicketsModule();
+  });
 };
 
 /* =========================================================
-   MODULE 8: PIN UPDATE & SINGLE-DEVICE HEARTBEAT
+   MODULE 9: PIN UPDATE & HEARTBEAT
    ========================================================= */
 document.getElementById("savePinBtn").onclick = async () => {
   const oldPin = document.getElementById("oldPinInp").value.trim();
@@ -1470,38 +1805,34 @@ document.getElementById("savePinBtn").onclick = async () => {
   try {
     const data = await apiCall({ action: "CHANGE_PIN", oldPin, newPin });
     showToast(data.message);
-    if (data.success) {
-      document.getElementById("oldPinInp").value = "";
-      document.getElementById("newPinInp").value = "";
-    }
-  } finally {
-    btn.disabled = false;
-  }
+    if (data.success) { document.getElementById("oldPinInp").value = ""; document.getElementById("newPinInp").value = ""; }
+  } finally { btn.disabled = false; }
 };
 
 function startHeartbeat() {
   clearInterval(heartbeatTimer);
+  clearInterval(liveLoginTimer);
   heartbeatTimer = setInterval(async () => {
     if (!currentUser || !sessionToken) return;
     try {
-      const res = await fetch(TEAM_API_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "HEARTBEAT", fboId: currentUser.fboId, sessionToken })
-      });
+      const res = await fetch(TEAM_API_URL, { method: "POST", body: JSON.stringify({ action: "HEARTBEAT", fboId: currentUser.fboId, sessionToken }) });
       const data = await res.json();
       if (data && data.valid === false) forceLogout("Logged in on another device. This session was closed.");
+      else if (data && data.liveLogin) renderLiveLoginBar(data.liveLogin);
     } catch (e) {}
-  }, 8000);
+  }, 15000);
 }
 
 function forceLogout(msg) {
   clearInterval(heartbeatTimer);
+  clearInterval(acInterval);
   alert(msg);
   window.location.reload();
 }
 
 document.getElementById("logoutBtn").onclick = () => {
   clearInterval(heartbeatTimer);
+  clearInterval(acInterval);
   window.location.reload();
 };
 </script>

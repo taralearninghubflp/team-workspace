@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1635">
+<title>TARA Executive Training Academy</title>
+<link rel="icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js"></script>
+<style>
+:root{
+  --bg:#F4F6FB;--card:#FFFFFF;--navy:#0B1635;--navy-2:#13234E;--gold:#C89D3C;--gold-soft:rgba(200,157,60,.14);
+  --ink:#0F1B33;--mute:#5D6D8A;--line:#E2E8F2;--pri:#1D4ED8;--pri-soft:#EEF2FF;
+  --ok:#16A34A;--ok-soft:rgba(22,163,74,.12);--warn:#D97706;--warn-soft:rgba(217,119,6,.13);--bad:#DC2626;--bad-soft:rgba(220,38,38,.12);
+  --sh:0 2px 6px rgba(11,22,53,.05),0 12px 28px rgba(11,22,53,.06);--r:18px;
+}
+[data-theme=dark]{--bg:#070D1D;--card:#0F1933;--ink:#EAF0FC;--mute:#8FA1C4;--line:#1D2B4D;--pri:#60A5FA;--pri-soft:rgba(96,165,250,.14);--sh:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,textarea{font:inherit;color:inherit}
+
+/* LOGIN */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,var(--navy),var(--navy-2))}
+.auth-card{width:100%;max-width:430px;background:var(--card);border-radius:22px;padding:28px 24px;box-shadow:var(--sh)}
+.auth-card h1{font-size:22px;font-weight:800;margin-bottom:4px}
+.auth-card p{font-size:13.5px;color:var(--mute);margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.inp{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px}
+textarea.inp{height:100px;padding:12px 14px;resize:vertical}
+.btn-pri{width:100%;height:50px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.btn-pri:disabled{opacity:.6;cursor:wait}
+.err{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
+
+/* TOPBAR */
+.app{display:none}
+.app.ready{display:block}
+.topbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.tb-in{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tb-title{font-size:16px;font-weight:800}
+.tb-sub{font-size:12px;color:rgba(255,255,255,.75)}
+.tb-btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
+
+/* LAYOUT */
+.container{max-width:1260px;margin:auto;padding:18px 16px 40px}
+.prog-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:18px;box-shadow:var(--sh)}
+.prog-top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:8px}
+.prog-bar{height:9px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--navy),var(--gold));transition:width .4s ease}
+
+.grid-layout{display:grid;gap:18px}
+@media(min-width:960px){.grid-layout{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
+
+.stage-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.mod-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:8px}
+.stage-card h2{font-size:20px;font-weight:800;margin-bottom:12px}
+
+/* MEDIA VIEWERS */
+.media-box{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#070B16;border:1px solid var(--line);margin-bottom:14px}
+.video-aspect{aspect-ratio:16/9}
+.pdf-aspect{height:480px;background:#1E293B}
+.audio-aspect{padding:26px 18px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center}
+.media-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yshield{position:absolute;inset:0;z-index:2}
+
+.timer-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:14px;font-size:13px;font-weight:700}
+.btn-quiz-open{width:100%;height:50px;border:0;border-radius:13px;background:var(--line);color:var(--mute);font-weight:800;font-size:15px}
+.btn-quiz-open.ready{background:var(--ok);color:#fff;cursor:pointer}
+
+/* QUIZ & REFLECTION PANEL */
+.quiz-box{display:none;margin-top:18px;padding-top:18px;border-top:2px dashed var(--line)}
+.quiz-box.show{display:block}
+.q-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.q-title{font-size:14.5px;font-weight:800;margin-bottom:10px}
+.opt-lbl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);margin-bottom:7px;cursor:pointer;font-size:13.5px;font-weight:600}
+.opt-lbl:hover{border-color:var(--gold)}
+.opt-lbl input{accent-color:var(--navy);width:16px;height:16px}
+
+/* SIDEBAR CURRICULUM */
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.m-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);text-align:left;margin-bottom:9px;cursor:pointer}
+.m-item.cur{border-color:var(--navy);background:var(--pri-soft)}
+.m-item.done{border-color:rgba(22,163,74,.45)}
+.m-item.locked{opacity:.52;cursor:not-allowed}
+.m-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);flex:none}
+.m-item.done .m-num{background:var(--ok);color:#fff;border-color:var(--ok)}
+.m-item.cur .m-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* PRESENCE MODAL */
+.pc-modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(6,12,28,.9);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.pc-modal.open{display:flex}
+.pc-btn{height:50px;padding:0 32px;border:0;border-radius:13px;background:var(--gold);color:#0B1635;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
+
+/* COMPLETION CERTIFICATE & REPORT BANNER */
+.done-banner{display:none;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:26px 22px;text-align:center;margin-bottom:18px;border:1.5px solid var(--gold)}
+.done-banner.show{display:block}
+.pdf-link-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:12px;background:var(--gold);color:#0B1635;font-weight:800;text-decoration:none;margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="auth-wrap" id="authWrap">
+  <div class="auth-card">
+    <h1>TARA Training Academy</h1>
+    <p>Sign in with your FBO ID, Email, or Mobile and PIN to start your structured modules.</p>
+    <div class="field">
+      <label>FBO ID / Email / Mobile</label>
+      <input type="text" id="cLoginId" class="inp" placeholder="TTS-2511-95944">
+    </div>
+    <div class="field">
+      <label>Access PIN</label>
+      <input type="password" id="cLoginPin" class="inp" placeholder="Enter PIN">
+    </div>
+    <button type="button" class="btn-pri" id="cLoginBtn">Start Training</button>
+    <div class="err" id="cLoginErr"></div>
+  </div>
+</div>
+
+<!-- PRESENCE CHECK MODAL -->
+<div class="pc-modal" id="pcModal">
+  <div style="font-size:48px">👋</div>
+  <h2 style="font-size:22px;margin:8px 0">Attention Check: Still Watching?</h2>
+  <p style="font-size:14px;color:#CBD5E1;max-width:340px">Tap below within <b id="pcSec">20</b> seconds to confirm presence. Missing this check restarts the module.</p>
+  <button type="button" class="pc-btn" id="pcConfirmBtn">Yes, I am Active!</button>
+</div>
+
+<!-- MAIN WORKSPACE -->
+<div class="app" id="appWrap">
+  <header class="topbar">
+    <div class="tb-in">
+      <div>
+        <div class="tb-title" id="courseHeaderTitle">TARA Executive Training Academy</div>
+        <div class="tb-sub" id="courseUserSub">Candidate</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="tb-btn" id="cThemeBtn">🌓 Theme</button>
+        <button type="button" class="tb-btn" onclick="location.reload()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="done-banner" id="allDoneBanner">
+      <div style="font-size:42px">🏆</div>
+      <h2 style="font-size:22px;font-weight:800;margin:6px 0">All Training Modules Completed!</h2>
+      <p style="font-size:14px;color:#E2E8F0;max-width:520px;margin:auto">Your quiz scores and learning reflections have been compiled into an official PDF report and emailed to you and the TARA review team.</p>
+      <a id="downloadReportLink" href="#" target="_blank" rel="noopener" class="pdf-link-btn">📄 View / Download Official PDF Report</a>
+    </div>
+
+    <div class="prog-card">
+      <div class="prog-top">
+        <span id="progLabel">Course Progress: 0 of 0 Modules Completed</span>
+        <span id="progPctLabel">0%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="grid-layout">
+      <!-- LEFT STAGE -->
+      <div class="stage-card">
+        <span class="mod-badge" id="modTypeBadge">MODULE 1 · VIDEO</span>
+        <h2 id="modTitle">Loading Module…</h2>
+
+        <div class="media-box video-aspect" id="mediaContainer"></div>
+
+        <div class="timer-strip">
+          <span id="watchStatusText">● Strict Anti-Skip Mode Active</span>
+          <span id="watchCountdownText">00:00 / 00:00</span>
+        </div>
+
+        <button type="button" class="btn-quiz-open" id="openQuizBtn" disabled>Complete Module Watch/Read Time to Unlock Quiz</button>
+
+        <!-- QUIZ & REFLECTION FORM -->
+        <div class="quiz-box" id="quizBox">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:4px">Module Assessment & Learning Reflection</h3>
+          <p style="font-size:13px;color:var(--mute);margin-bottom:14px">Answer all questions and write what you learned to unlock the next module.</p>
+
+          <div id="quizQuestionsList"></div>
+
+          <div class="field" style="margin-top:14px">
+            <label id="reflectionLabel">Is module se aapne kya sikha? (Mandatory)</label>
+            <textarea id="reflectionInput" class="inp" placeholder="Write your key learnings in your own words..."></textarea>
+          </div>
+
+          <button type="button" class="btn-pri" id="submitQuizBtn">Submit Quiz & Unlock Next Module ➔</button>
+          <div class="err" id="quizErrBox"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT CURRICULUM SIDEBAR -->
+      <aside class="side-card">
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:12px">Course Modules (Sequential)</h3>
+        <div id="curriculumList"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+// REPLACE WITH YOUR DEPLOYED WEB APP URL
+const COURSE_API_URL = "https://script.google.com/macros/s/AKfycbyGwPqXz9sdjZpuIRkl3Lum0hAfaB91p09-gVyfRiqJGYZ5bmsx8HUr21UX4PbZTso/exec";
+
+let cUser = null;
+let cConfig = {};
+let cModules = [];
+let completedIds = [];
+let activeMod = null;
+
+let watchedSec = 0;
+let requiredSec = 60;
+let watchInterval = null;
+let mediaFinished = false;
+let ytPlayer = null;
+let bunnyPlayer = null;
+let bunnyPlaying = false;
+
+// Presence Check State
+let pcTargetSec = 0;
+let pcTriggered = false;
+let pcDeadline = 0;
+let pcTimer = null;
+
+document.getElementById("cThemeBtn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+};
+
+document.getElementById("cLoginBtn").onclick = async () => {
+  const identifier = document.getElementById("cLoginId").value.trim();
+  const pin = document.getElementById("cLoginPin").value.trim();
+  const err = document.getElementById("cLoginErr");
+  const btn = document.getElementById("cLoginBtn");
+
+  if (!identifier || !pin) {
+    err.textContent = "Please enter FBO ID/Email/Mobile and PIN.";
+    err.style.display = "block";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Verifying…";
+  err.style.display = "none";
+
+  try {
+    const res = await fetch(COURSE_API_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "COURSE_LOGIN", identifier, pin })
+    });
+    const data = await res.json();
+    if (!data.success) {
+      err.textContent = data.message || "Login failed.";
+      err.style.display = "block";
+      return;
+    }
+
+    cUser = data.user;
+    cConfig = data.config || {};
+    cModules = data.modules || [];
+    completedIds = data.completedIds || [];
+
+    document.getElementById("authWrap").style.display = "none";
+    document.getElementById("appWrap").classList.add("ready");
+    document.getElementById("courseHeaderTitle").textContent = cConfig.COURSE_TITLE || "TARA Training Academy";
+    document.getElementById("courseUserSub").textContent = `${cUser.name} (${cUser.fboId})`;
+
+    if (data.pdfUrl) {
+      showAllDoneBanner(data.pdfUrl);
+    }
+
+    updateOverallProgress();
+    renderCurriculum();
+
+    const firstPending = cModules.find(m => !completedIds.includes(m.id)) || cModules[0];
+    if (firstPending) loadModule(firstPending);
+  } catch (e) {
+    err.textContent = "Connection error.";
+    err.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Start Training";
+  }
+};
+
+function showAllDoneBanner(pdfUrl) {
+  const b = document.getElementById("allDoneBanner");
+  b.classList.add("show");
+  const link = document.getElementById("downloadReportLink");
+  if (pdfUrl) {
+    link.href = pdfUrl;
+    link.style.display = "inline-flex";
+  } else {
+    link.style.display = "none";
+  }
+}
+
+function updateOverallProgress() {
+  const total = cModules.length;
+  const done = cModules.filter(m => completedIds.includes(m.id)).length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progLabel").textContent = `Course Progress: ${done} of ${total} Modules Completed`;
+  document.getElementById("progPctLabel").textContent = `${pct}%`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+}
+
+function renderCurriculum() {
+  const box = document.getElementById("curriculumList");
+  box.innerHTML = "";
+  let unlockNext = true;
+
+  cModules.forEach((m, idx) => {
+    const isDone = completedIds.includes(m.id);
+    const isCur = activeMod && activeMod.id === m.id;
+    const canOpen = isDone || unlockNext;
+    if (!isDone) unlockNext = false;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "m-item" + (isDone ? " done" : "") + (isCur ? " cur" : "") + (!canOpen ? " locked" : "");
+    btn.disabled = !canOpen;
+    btn.innerHTML = `
+      <div class="m-num">${isDone ? "✓" : idx + 1}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.title}</div>
+        <div style="font-size:11.5px;color:var(--mute)">${m.contentType} · ${Math.max(1, Math.round(m.minSeconds / 60))} min</div>
+      </div>
+      <div style="font-size:13px">${isDone ? "✅" : (canOpen ? "▶️" : "🔒")}</div>
+    `;
+    if (canOpen) btn.onclick = () => loadModule(m);
+    box.appendChild(btn);
+  });
+}
+
+function extractDriveId(url) {
+  const m = String(url || "").match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/);
+  return m ? m[1] : null;
+}
+
+function extractYtId(url) {
+  const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+function loadModule(mod) {
+  activeMod = mod;
+  clearInterval(watchInterval);
+  closePresenceCheck();
+
+  watchedSec = 0;
+  requiredSec = Number(mod.minSeconds || 60);
+  mediaFinished = mod.contentType === "PDF"; // PDFs unlock upon timer completion
+  pcTriggered = false;
+  pcTargetSec = Math.max(15, Math.floor(requiredSec * 0.55));
+  ytPlayer = null;
+  bunnyPlayer = null;
+  bunnyPlaying = false;
+
+  const isAlreadyDone = completedIds.includes(mod.id);
+  document.getElementById("modTypeBadge").textContent = `MODULE ${mod.order} · ${mod.contentType}`;
+  document.getElementById("modTitle").textContent = mod.title;
+  document.getElementById("quizBox").classList.remove("show");
+  document.getElementById("quizErrBox").style.display = "none";
+  document.getElementById("reflectionInput").value = "";
+
+  const openQuizBtn = document.getElementById("openQuizBtn");
+  if (isAlreadyDone) {
+    openQuizBtn.disabled = false;
+    openQuizBtn.classList.add("ready");
+    openQuizBtn.textContent = "Module Completed · Review Quiz / Reflection";
+  } else {
+    openQuizBtn.disabled = true;
+    openQuizBtn.classList.remove("ready");
+    openQuizBtn.textContent = "Complete Watch/Read Time to Unlock Quiz";
+  }
+
+  renderCurriculum();
+  mountModuleMedia(mod);
+  startModuleTimer();
+}
+
+function mountModuleMedia(mod) {
+  const box = document.getElementById("mediaContainer");
+  box.className = "media-box";
+  box.innerHTML = "";
+
+  if (mod.contentType === "PDF") {
+    box.classList.add("pdf-aspect");
+    const driveId = extractDriveId(mod.mediaSource);
+    const pdfUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : mod.mediaSource;
+    box.innerHTML = `<iframe src="${pdfUrl}" allow="autoplay"></iframe>`;
+    return;
+  }
+
+  if (mod.contentType === "AUDIO") {
+    box.classList.add("audio-aspect");
+    const driveId = extractDriveId(mod.mediaSource);
+    if (driveId) {
+      box.innerHTML = `
+        <div style="font-size:36px;margin-bottom:8px">🎧</div>
+        <div style="font-weight:800;margin-bottom:12px">Audio Training Session — Listen Carefully</div>
+        <iframe src="https://drive.google.com/file/d/${driveId}/preview" style="position:relative;width:100%;height:80px;border-radius:10px"></iframe>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="font-size:36px;margin-bottom:8px">🎧</div>
+        <audio id="htmlAudioEl" controls controlsList="nodownload noplaybackrate" style="width:100%">
+          <source src="${mod.mediaSource}">
+        </audio>
+      `;
+      const aud = document.getElementById("htmlAudioEl");
+      aud.onended = () => { mediaFinished = true; };
+    }
+    return;
+  }
+
+  // VIDEO MODE (YouTube or Bunny Stream via VIDEO_API_URL)
+  box.classList.add("video-aspect");
+  const ytId = extractYtId(mod.mediaSource);
+  if (ytId) {
+    box.innerHTML = `<div id="ytFrame"></div><div class="yshield"></div>`;
+    mountYouTubeStrict(ytId);
+    return;
+  }
+
+  if (mod.mediaSource.includes("<iframe")) {
+    box.innerHTML = mod.mediaSource;
+    attachBunnyPlayer(box.querySelector("iframe"));
+    return;
+  }
+
+  // Fetch Bunny embed from VIDEO_API_URL using key (e.g. mod_1)
+  if (cConfig.VIDEO_API_URL) {
+    box.innerHTML = `<div style="color:#fff;padding:40px;text-align:center">Loading secure video stream…</div>`;
+    fetch(cConfig.VIDEO_API_URL)
+      .then(r => r.json())
+      .then(map => {
+        const html = map[mod.mediaSource];
+        if (!html) {
+          box.innerHTML = `<div style="color:#fff;padding:40px;text-align:center">Video source not found.</div>`;
+          return;
+        }
+        box.innerHTML = html;
+        attachBunnyPlayer(box.querySelector("iframe"));
+      });
+  }
+}
+
+function mountYouTubeStrict(videoId) {
+  const init = () => {
+    ytPlayer = new YT.Player("ytFrame", {
+      videoId: videoId,
+      width: "100%",
+      height: "100%",
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+      events: {
+        onReady: e => e.target.playVideo(),
+        onStateChange: e => { if (e.data === 0) mediaFinished = true; }
+      }
+    });
+  };
+  if (window.YT && YT.Player) init();
+  else {
+    window.onYouTubeIframeAPIReady = init;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }
+}
+
+function attachBunnyPlayer(iframe) {
+  if (!iframe || !window.playerjs) return;
+  const p = new playerjs.Player(iframe);
+  bunnyPlayer = p;
+  p.on("ready", () => p.play());
+  p.on("play", () => { bunnyPlaying = true; });
+  p.on("pause", () => { bunnyPlaying = false; });
+  p.on("ended", () => { bunnyPlaying = false; mediaFinished = true; });
+}
+
+function isMediaActivelyRunning() {
+  if (document.hidden) return false;
+  if (!activeMod) return false;
+  if (activeMod.contentType === "PDF") return true;
+  if (activeMod.contentType === "AUDIO") {
+    const aud = document.getElementById("htmlAudioEl");
+    return aud ? !aud.paused : true;
+  }
+  if (ytPlayer && ytPlayer.getPlayerState) return ytPlayer.getPlayerState() === 1;
+  if (bunnyPlayer) return bunnyPlaying;
+  return true;
+}
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function startModuleTimer() {
+  watchInterval = setInterval(() => {
+    if (!activeMod || pcTimer) return;
+
+    const active = isMediaActivelyRunning();
+    if (active) {
+      watchedSec++;
+      if (!pcTriggered && watchedSec >= pcTargetSec && watchedSec < requiredSec && !completedIds.includes(activeMod.id)) {
+        triggerPresenceCheck();
+      }
+    }
+
+    document.getElementById("watchCountdownText").textContent = `${fmtTime(watchedSec)} / ${fmtTime(requiredSec)}`;
+    document.getElementById("watchStatusText").textContent = active
+      ? "● Active & Tracking Progress"
+      : "⏸ Paused (Stay on this tab & keep media playing)";
+
+    if (watchedSec >= requiredSec && (mediaFinished || activeMod.contentType !== "VIDEO" || watchedSec >= requiredSec)) {
+      const btn = document.getElementById("openQuizBtn");
+      btn.disabled = false;
+      btn.classList.add("ready");
+      btn.textContent = "Module Completed! Take Quiz & Submit Learning ➔";
+    }
+  }, 1000);
+}
+
+/* PRESENCE CHECK */
+function triggerPresenceCheck() {
+  pcTriggered = true;
+  pcDeadline = Date.now() + 20000;
+  if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+  if (bunnyPlayer) bunnyPlayer.pause();
+
+  document.getElementById("pcModal").classList.add("open");
+  pcTimer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((pcDeadline - Date.now()) / 1000));
+    document.getElementById("pcSec").textContent = left;
+    if (left <= 0) {
+      closePresenceCheck();
+      alert("Presence check missed! Module timer restarted.");
+      loadModule(activeMod);
+    }
+  }, 300);
+}
+
+function closePresenceCheck() {
+  clearInterval(pcTimer);
+  pcTimer = null;
+  document.getElementById("pcModal").classList.remove("open");
+}
+
+document.getElementById("pcConfirmBtn").onclick = () => {
+  closePresenceCheck();
+  if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
+  if (bunnyPlayer) bunnyPlayer.play();
+};
+
+/* QUIZ RENDER & SUBMISSION */
+document.getElementById("openQuizBtn").onclick = () => {
+  const qBox = document.getElementById("quizBox");
+  qBox.classList.add("show");
+  document.getElementById("reflectionLabel").textContent = activeMod.reflectionPrompt || "Is module se aapne kya sikha?";
+
+  const qList = document.getElementById("quizQuestionsList");
+  const qs = activeMod.questions || [];
+  if (!qs.length) {
+    qList.innerHTML = `<p style="font-size:13px;color:var(--mute)">No MCQ questions configured for this module. Fill your learning summary below.</p>`;
+  } else {
+    qList.innerHTML = qs.map(q => `
+      <div class="q-card">
+        <div class="q-title">Q${q.qNo}. ${q.question}</div>
+        ${["A","B","C","D"].filter(k => q.options[k]).map(k => `
+          <label class="opt-lbl">
+            <input type="radio" name="q_${q.qNo}" value="${k}">
+            <span><b>${k})</b> ${q.options[k]}</span>
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  qBox.scrollIntoView({ behavior: "smooth" });
+};
+
+document.getElementById("submitQuizBtn").onclick = async () => {
+  const qs = activeMod.questions || [];
+  const quizAnswers = {};
+  for (let i = 0; i < qs.length; i++) {
+    const sel = document.querySelector(`input[name="q_${qs[i].qNo}"]:checked`);
+    if (!sel) {
+      alert(`Please select an answer for Question ${qs[i].qNo}.`);
+      return;
+    }
+    quizAnswers[qs[i].qNo] = sel.value;
+  }
+
+  const reflection = document.getElementById("reflectionInput").value.trim();
+  if (reflection.length < 10) {
+    alert("Please write at least 1-2 lines about what you learned in this module.");
+    return;
+  }
+
+  const btn = document.getElementById("submitQuizBtn");
+  const errBox = document.getElementById("quizErrBox");
+  btn.disabled = true;
+  btn.textContent = "Grading & Saving Progress…";
+  errBox.style.display = "none";
+
+  try {
+    const res = await fetch(COURSE_API_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "SUBMIT_MODULE",
+        fboId: cUser.fboId,
+        name: cUser.name,
+        email: cUser.email,
+        moduleId: activeMod.id,
+        quizAnswers: quizAnswers,
+        reflection: reflection
+      })
+    });
+    const data = await res.json();
+
+    if (!data.success) {
+      errBox.textContent = data.message || "Submission failed.";
+      errBox.style.display = "block";
+      return;
+    }
+
+    completedIds = data.completedIds || completedIds;
+    updateOverallProgress();
+    renderCurriculum();
+
+    if (data.allDone) {
+      clearInterval(watchInterval);
+      showAllDoneBanner(data.pdfUrl);
+      alert(data.message);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      alert(data.message);
+      const nextMod = cModules.find(m => !completedIds.includes(m.id));
+      if (nextMod) loadModule(nextMod);
+    }
+  } catch (e) {
+    errBox.textContent = "Network error while submitting quiz.";
+    errBox.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Quiz & Unlock Next Module ➔";
+  }
+};
+</script>
+</body>
+</html>

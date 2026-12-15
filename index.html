@@ -309,6 +309,19 @@ tr:last-child td{border-bottom:0}
 .ms-done{background:var(--ok-soft);color:var(--ok)}.ms-cur{background:var(--navy);color:#fff}
 .ms-open{background:var(--gold-soft);color:#9A6B12}[data-theme=dark] .ms-open{color:var(--gold)}
 .ms-lock{background:rgba(100,116,139,.14);color:var(--mute)}
+
+/* v4: back button, fullscreen landscape, responsive */
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
+.back-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;border:1.5px solid rgba(200,157,60,.6);background:rgba(200,157,60,.16);color:#fff}
+.back-btn:active{transform:scale(.93)}
+.exit-fs-float{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));min-height:44px;font-size:13px}
+.media-box:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;border-radius:0;border:0}
+.media-box:-webkit-full-screen{aspect-ratio:auto;width:100vw;height:100vh;border-radius:0;border:0}
+@media(orientation:portrait){.media-box.pseudo-fs{inset:auto!important;top:0!important;left:100vw!important;left:100dvw!important;width:100vh!important;width:100dvh!important;height:100vw!important;height:100dvw!important;transform-origin:0 0;transform:rotate(90deg)}}
+.hub-grid,.kpi-grid,.funnel-grid{min-width:0}
+@media(min-width:600px) and (max-width:959px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.tb-title{font-size:13.5px}.llb-m b{font-size:12.5px}.stepper{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:480px) and (orientation:landscape){.auth-hero{padding:16px 22px 56px}.modal-card{max-height:94dvh}}
 </style>
 </head>
 <body>
@@ -353,7 +366,7 @@ tr:last-child td{border-bottom:0}
     <header class="topbar">
       <div class="tb-inner">
         <div class="tb-left">
-          <button type="button" class="back-btn" id="backToHubBtn">← Back</button>
+          <button type="button" class="back-btn" id="backToHubBtn" aria-label="Back to modules"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
           <div class="tb-logo" id="tbLogoBox"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
           <div>
             <div class="tb-title" id="tbMainTitle">TARA Executive Workspace</div>
@@ -386,7 +399,6 @@ tr:last-child td{border-bottom:0}
         <div class="llb-bar"><div class="llb-track"><div class="llb-fill" id="llFill"></div></div><span class="llb-pct" id="llPct">0%</span></div>
       </div>
     </div>
-    <nav class="qs" id="quickSwitch" aria-label="Switch module"></nav>
   </div>
 
   <!-- HUB HOME -->
@@ -428,8 +440,8 @@ tr:last-child td{border-bottom:0}
         <div class="card" id="acadDoneBanner" style="display:none;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-color:var(--gold);text-align:center">
           <div style="font-size:36px">🏆</div>
           <h3 style="font-size:20px;font-weight:800;margin:4px 0">All Training Modules Completed!</h3>
-          <p style="font-size:13.5px;color:#E2E8F0;margin-bottom:12px">Your official PDF transcript has been emailed to you and the TARA leadership team.</p>
-          <a id="acadPdfLink" href="#" target="_blank" rel="noopener" class="btn-gold" style="text-decoration:none">📄 View / Download Official PDF Report</a>
+          <p id="acadDoneMsg" style="font-size:13.5px;color:#E2E8F0;margin-bottom:12px">Your completion is recorded and shared with the TARA admin team.</p>
+          <a id="acadPdfLink" href="#" target="_blank" rel="noopener" class="btn-gold" style="text-decoration:none;display:none">📄 Open PDF report (admin)</a>
         </div>
 
         <div class="acad-grid">
@@ -547,7 +559,7 @@ tr:last-child td{border-bottom:0}
         <div class="sec-head">
           <div>
             <h2>My Daily Tasks & Active Pipeline</h2>
-            <p>Only active leads are shown ("Not Interested" leads are automatically excluded)</p>
+            <p>Only active leads. Rejected and Not Interested leads are removed.</p>
           </div>
           <select id="adminPipeSelect" class="sel-box" style="display:none"></select>
         </div>
@@ -859,6 +871,7 @@ let cachedLbData = {}, activeLbTab = "overall";
 let pendingAdminCallback = null;
 
 let acConfig = {}, acModules = [], acCompleted = [], acResponses = {}, acActiveMod = null;
+let acEnded = false, acEndBased = false;
 let acWatched = 0, acRequired = 60, acInterval = null, ytPlayer = null, bunnyPlayer = null, bunnyPlaying = false;
 let pcTargetSec = 0, pcTriggered = false, pcDeadline = 0, pcTimer = null;
 
@@ -945,6 +958,7 @@ async function apiCall(payload) {
 /* LIVE LOGIN BAR */
 function renderLiveLoginBar(live) {
   if (!live) return;
+  if (!isAdminUser()) { document.getElementById("teamLiveBtn").style.display = "none"; document.getElementById("teamLiveBody").innerHTML = ""; }
   document.getElementById("llIn").textContent = live.loginTime || "--:--";
   document.getElementById("llNet").textContent = live.netLogin || "00:00:00";
   document.getElementById("llTarget").textContent = live.targetLabel || "07:00:00";
@@ -953,7 +967,7 @@ function renderLiveLoginBar(live) {
   document.getElementById("llPct").textContent = (live.progressPct || 0) + "%";
   document.getElementById("llBadge").textContent = live.badge || "Not Logged In";
 
-  if (currentUser && currentUser.isAdmin && Array.isArray(live.teamLive)) {
+  if (currentUser && isAdminUser() && Array.isArray(live.teamLive)) {
     document.getElementById("teamLiveBtn").style.display = "inline-block";
     document.getElementById("teamLiveCount").textContent = live.teamLive.length;
     document.getElementById("teamLiveBody").innerHTML = live.teamLive.length
@@ -1059,7 +1073,7 @@ function initWorkspace(teamRoster, liveLogin) {
   document.getElementById("profEmail").textContent = currentUser.email || "-";
   document.getElementById("profPhone").textContent = currentUser.phone || "-";
 
-  if (currentUser.isAdmin && teamRoster.length > 0) {
+  if (isAdminUser() && teamRoster.length > 0) {
     const optsHtml = teamRoster.map(m =>
       `<option value="${esc(m.fboId)}" ${m.fboId === currentUser.fboId ? "selected" : ""}>${esc(m.name)} (${esc(m.fboId)})</option>`
     ).join("");
@@ -1111,15 +1125,7 @@ function renderHubCards() {
     card.onclick = () => openModule(mod.key, true);
     grid.appendChild(card);
   });
-  const qs = document.getElementById("quickSwitch");
-  qs.innerHTML = "";
-  activeModules.forEach(mod => {
-    const b = document.createElement("button");
-    b.type = "button"; b.dataset.key = mod.key;
-    b.textContent = `${mod.icon || ""} ${mod.title}`;
-    b.onclick = () => openModule(mod.key, true);
-    qs.appendChild(b);
-  });
+
 }
 
 function openModule(key, pushHistory) {
@@ -1146,7 +1152,6 @@ function openModule(key, pushHistory) {
     else if (key === "support") loadTicketsModule();
   }
   window.scrollTo({ top: 0, behavior: "instant" });
-  syncQuickSwitch(key);
   if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
 }
 
@@ -1163,9 +1168,29 @@ function stopAcademyMedia() {
   const box = document.getElementById("acadMediaBox");
   if (box) box.innerHTML = "";
 }
+function isAdminUser() { return !!currentUser && (currentUser.isAdmin === true || String(currentUser.isAdmin).toLowerCase() === "true"); }
+function showAcadDone(allDone, pdfUrl) {
+  if (!allDone) return;
+  document.getElementById("acadDoneBanner").style.display = "block";
+  const link = document.getElementById("acadPdfLink");
+  const ok = isAdminUser() && pdfUrl && String(pdfUrl).startsWith("http");
+  if (ok) link.href = pdfUrl;
+  link.style.display = ok ? "inline-flex" : "none";
+}
+function unlockAcadQuiz() {
+  const q = document.getElementById("acadOpenQuizBtn");
+  q.disabled = false; q.classList.add("ready");
+  q.textContent = "Finished! Take quiz & submit learning ➔";
+  document.getElementById("acadStatusTxt").textContent = "✓ Finished";
+}
+function acMarkEnded() {
+  if (!acActiveMod || acEnded) return;
+  let dur = 0; try { dur = ytPlayer && ytPlayer.getDuration ? ytPlayer.getDuration() : 0; } catch (e) {}
+  if (dur && acWatched < dur * 0.7) { showToast("Please watch the full video to unlock the quiz."); return; }
+  acEnded = true; unlockAcadQuiz();
+}
 function showHubHome(pushHistory) {
   stopAcademyMedia();
-  syncQuickSwitch(null);
   document.getElementById("moduleStage").classList.remove("active");
   document.getElementById("hubHome").style.display = "block";
   document.getElementById("backToHubBtn").classList.remove("show");
@@ -1178,6 +1203,7 @@ function showHubHome(pushHistory) {
 document.getElementById("backToHubBtn").onclick = () => showHubHome(true);
 window.addEventListener("popstate", e => {
   if (!currentUser) return;
+  if (acIsFs()) { exitAcadFullscreen(); try { history.pushState({ module: "academy" }, "", "#academy"); } catch (x) {} return; }
   if (e.state && e.state.module) openModule(e.state.module, false);
   else showHubHome(false);
 });
@@ -1185,17 +1211,26 @@ window.addEventListener("popstate", e => {
 /* =========================================================
    MODULE 2: INTEGRATED TRAINING ACADEMY
    ========================================================= */
+function acIsFs() {
+  const b = document.getElementById("acadMediaBox");
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || (b && b.classList.contains("pseudo-fs")));
+}
+function lockLandscape() { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }
+function unlockOrient() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} }
 function enterAcadFullscreen() {
   const box = document.getElementById("acadMediaBox");
-  if (box.requestFullscreen) box.requestFullscreen().catch(() => box.classList.add("pseudo-fs"));
-  else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
-  else box.classList.add("pseudo-fs");
+  const fallback = () => box.classList.add("pseudo-fs");
+  if (box.requestFullscreen) box.requestFullscreen().then(lockLandscape).catch(fallback);
+  else if (box.webkitRequestFullscreen) { try { box.webkitRequestFullscreen(); lockLandscape(); } catch (e) { fallback(); } }
+  else fallback();
 }
 function exitAcadFullscreen() {
   const box = document.getElementById("acadMediaBox");
   if (box) box.classList.remove("pseudo-fs");
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  unlockOrient();
 }
+["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) unlockOrient(); }));
 document.getElementById("acadFsBtn").onclick = () => {
   const box = document.getElementById("acadMediaBox");
   if (document.fullscreenElement || box.classList.contains("pseudo-fs")) exitAcadFullscreen();
@@ -1215,10 +1250,7 @@ async function loadAcademyModule() {
     updateAcadProgress();
     renderAcadSidebar();
 
-    if (data.pdfUrl && data.pdfUrl.startsWith("http")) {
-      document.getElementById("acadDoneBanner").style.display = "block";
-      document.getElementById("acadPdfLink").href = data.pdfUrl;
-    }
+    showAcadDone(acModules.length > 0 && acModules.every(m => acCompleted.includes(m.id)), data.pdfUrl);
 
     const firstPending = acModules.find(m => !acCompleted.includes(m.id)) || acModules[0];
     if (firstPending) loadAcadLesson(firstPending);
@@ -1278,6 +1310,7 @@ function loadAcadLesson(mod) {
   ytPlayer = null;
   bunnyPlayer = null;
   bunnyPlaying = false;
+  acEnded = false; acEndBased = false;
 
   const isDone = acCompleted.includes(mod.id);
   document.getElementById("acadModBadge").textContent = `MODULE ${mod.order} · ${mod.contentType}`;
@@ -1308,6 +1341,7 @@ function loadAcadLesson(mod) {
 
   renderAcadSidebar();
   mountAcadMedia(mod);
+  if (!isDone) qBtn.textContent = acEndBased ? "Watch until the end to unlock the quiz" : `Read for ${Math.max(1, Math.round(acRequired / 60))} min to unlock the quiz`;
 
   acInterval = setInterval(() => {
     if (!acActiveMod || pcTimer) return;
@@ -1319,22 +1353,21 @@ function loadAcadLesson(mod) {
       const aud = document.getElementById("acadHtmlAudio");
       if (aud) active = !aud.paused;
     }
-
+    const fmt = x => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+    let dur = acRequired;
+    if (acEndBased && ytPlayer && ytPlayer.getDuration) { try { dur = Math.floor(ytPlayer.getDuration() || 0) || acRequired; } catch (e) {} }
     if (active) {
       acWatched++;
-      if (!pcTriggered && acWatched >= pcTargetSec && acWatched < acRequired && !acCompleted.includes(mod.id)) {
-        triggerPresenceCheck();
-      }
+      pcTargetSec = Math.max(20, Math.floor(dur * 0.5));
+      if (!pcTriggered && !acEnded && acWatched >= pcTargetSec && (acEndBased || acWatched < acRequired) && !acCompleted.includes(mod.id)) triggerPresenceCheck();
     }
-    const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-    document.getElementById("acadTimerTxt").textContent = `${fmt(acWatched)} / ${fmt(acRequired)}`;
-    document.getElementById("acadStatusTxt").textContent = active ? "● Active & Tracking Progress" : "⏸ Paused (Tap media or stay on this tab)";
-
-    if (acWatched >= acRequired) {
-      qBtn.disabled = false;
-      qBtn.classList.add("ready");
-      qBtn.textContent = "Module Completed! Take Quiz & Submit Learning ➔";
+    let txt = `${fmt(acWatched)} / ${fmt(acRequired)}`;
+    if (acEndBased) {
+      try { txt = (ytPlayer && ytPlayer.getCurrentTime && dur) ? `${fmt(ytPlayer.getCurrentTime())} / ${fmt(dur)}` : `${fmt(acWatched)} watched`; } catch (e) {}
     }
+    document.getElementById("acadTimerTxt").textContent = txt;
+    if (!acEnded) document.getElementById("acadStatusTxt").textContent = active ? "● Playing · progress tracked" : "⏸ Paused (tap media, stay on this tab)";
+    if (!acEndBased && acWatched >= acRequired) unlockAcadQuiz();
   }, 1000);
 }
 
@@ -1359,11 +1392,14 @@ function mountAcadMedia(mod) {
     } else {
       box.insertAdjacentHTML("beforeend", `<div style="font-size:32px;margin-bottom:6px">🎧</div><audio id="acadHtmlAudio" controls controlsList="nodownload noplaybackrate" style="width:100%"><source src="${esc(mod.mediaSource)}"></audio>`);
     }
+    const aud = document.getElementById("acadHtmlAudio");
+    if (aud) { acEndBased = true; aud.addEventListener("ended", acMarkEnded); }
     return;
   }
 
   box.classList.add("video-aspect");
   if (ytId) {
+    acEndBased = true;
     box.insertAdjacentHTML("beforeend", `<div id="acadYtFrame"></div><div class="yshield"></div>`);
     const playOverlay = document.createElement("button");
     playOverlay.type = "button";
@@ -1378,7 +1414,7 @@ function mountAcadMedia(mod) {
         playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
         events: {
           onReady: e => { e.target.playVideo(); setTimeout(() => { if (e.target && e.target.getPlayerState && e.target.getPlayerState() !== 1) playOverlay.style.display = "block"; }, 1200); },
-          onStateChange: e => { if (e.data === 1) playOverlay.style.display = "none"; }
+          onStateChange: e => { if (e.data === 1) playOverlay.style.display = "none"; if (e.data === 0) acMarkEnded(); }
         }
       });
     };
@@ -1395,6 +1431,8 @@ function mountAcadMedia(mod) {
       bunnyPlayer.on("ready", () => bunnyPlayer.play());
       bunnyPlayer.on("play", () => { bunnyPlaying = true; });
       bunnyPlayer.on("pause", () => { bunnyPlaying = false; });
+      bunnyPlayer.on("ended", acMarkEnded);
+      acEndBased = true;
     }
   }
 }
@@ -1470,8 +1508,7 @@ document.getElementById("acadSubmitQuizBtn").onclick = async () => {
 
     if (data.allDone) {
       clearInterval(acInterval);
-      document.getElementById("acadDoneBanner").style.display = "block";
-      if (data.pdfUrl && data.pdfUrl.startsWith("http")) document.getElementById("acadPdfLink").href = data.pdfUrl;
+      showAcadDone(true, data.pdfUrl);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       const nextMod = acModules.find(m => !acCompleted.includes(m.id));
@@ -1495,7 +1532,7 @@ async function loadAttendanceModule() {
   const grid = document.getElementById("calendarGrid");
   grid.innerHTML = Array(35).fill('<div class="sk" style="height:54px"></div>').join("");
 
-  const targetFboId = currentUser.isAdmin ? document.getElementById("adminAttSelect").value : currentUser.fboId;
+  const targetFboId = isAdminUser() ? document.getElementById("adminAttSelect").value : currentUser.fboId;
   try {
     const data = await apiCall({ action: "GET_ATTENDANCE", targetFboId, year: calYear, month: calMonth });
     if (!data.success) return;
@@ -1581,6 +1618,7 @@ document.getElementById("submitLeaveBtn").onclick = async () => {
 };
 
 function renderLeaveRequests(leaves) {
+  if (!isAdminUser()) leaves = (leaves || []).filter(l => String(l.fboId) === String(currentUser.fboId));
   const box = document.getElementById("leaveRequestsList");
   if (!leaves.length) {
     box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No leave requests recorded.</p>`;
@@ -1588,7 +1626,7 @@ function renderLeaveRequests(leaves) {
   }
   box.innerHTML = leaves.map(l => {
     const cls = l.status === "Approved" ? "p-ok" : (l.status === "Rejected" ? "p-bad" : "p-warn");
-    const adminBtns = (currentUser.isAdmin && l.status === "Pending")
+    const adminBtns = (isAdminUser() && l.status === "Pending")
       ? `<div style="display:flex;gap:8px;margin-top:8px">
            <button type="button" class="btn-sm btn-ok" onclick="decideLeave('${esc(l.ticketId)}','Approved')">Approve</button>
            <button type="button" class="btn-sm btn-bad" onclick="decideLeave('${esc(l.ticketId)}','Rejected')">Reject</button>
@@ -1617,8 +1655,12 @@ window.decideLeave = function (ticketId, decision) {
 /* =========================================================
    MODULE 4: TASKS & ACTIVE-ONLY CANDIDATE PIPELINE
    ========================================================= */
+const DEAD_LEAD = /not\s*interested|reject|not\s*selected|declin|dropped|\bdead\b/i;
+function isActiveLead(c) {
+  return !DEAD_LEAD.test([c.currentStage, c.result, c.latestRemark, c.assessment, c.onboarding, c.closing].join(" | "));
+}
 async function loadTasksPipelineModule() {
-  const targetFboId = currentUser.isAdmin ? document.getElementById("adminPipeSelect").value : currentUser.fboId;
+  const targetFboId = isAdminUser() ? document.getElementById("adminPipeSelect").value : currentUser.fboId;
   document.getElementById("pipelineCardsList").innerHTML = skelCards(3);
   try {
     const data = await apiCall({ action: "GET_TASKS_PIPELINE", targetFboId });
@@ -1631,9 +1673,10 @@ async function loadTasksPipelineModule() {
     document.getElementById("tkAftD1").textContent = t.afterD1Pending || 0;
     document.getElementById("tkPreD2").textContent = t.preD2Pending || 0;
     document.getElementById("tkClose").textContent = t.closingPending || 0;
-    document.getElementById("hiddenNiBadge").textContent = `${(data.candidates || []).length} Active · ${data.hiddenNotInterestedCount || 0} Not-Interested Hidden`;
-
-    cachedPipeList = data.candidates || [];
+    const all = data.candidates || [];
+    cachedPipeList = all.filter(isActiveLead);
+    const hid = (data.hiddenNotInterestedCount || 0) + (all.length - cachedPipeList.length);
+    document.getElementById("hiddenNiBadge").textContent = `${cachedPipeList.length} Active · ${hid} Hidden`;
     renderPipelineList();
   } catch (e) {}
 }
@@ -1696,7 +1739,7 @@ async function loadFormsModule(searchQuery) {
     document.getElementById("cnt-onboarding").textContent = cachedFormsData.onboarding.length;
     document.getElementById("cnt-rejection").textContent = cachedFormsData.rejection.length;
     renderMyFormsTable();
-    if (searchQuery && searchQuery.trim().length >= 2) renderGlobalSearchMatches(data.globalMatches || [], data.isAdmin);
+    if (searchQuery && searchQuery.trim().length >= 2) renderGlobalSearchMatches(data.globalMatches || [], isAdminUser() && data.isAdmin);
   } catch (e) {}
 }
 
@@ -1735,7 +1778,7 @@ function renderGlobalSearchMatches(matches, isAdmin) {
    MODULE 6: PERFORMANCE, WEEKLY/MONTHLY/TOTAL SESSIONS & FLAGS
    ========================================================= */
 async function loadPerformanceModule() {
-  const targetFboId = currentUser.isAdmin ? document.getElementById("adminPerfSelect").value : currentUser.fboId;
+  const targetFboId = isAdminUser() ? document.getElementById("adminPerfSelect").value : currentUser.fboId;
   try {
     const data = await apiCall({ action: "GET_PERFORMANCE", targetFboId });
     if (!data.success) return;
@@ -1766,7 +1809,7 @@ async function loadPerformanceModule() {
       ? rems.map(r => `<div class="list-item"><b style="color:var(--pri);font-size:13px">${esc(r.area)}</b><div style="font-size:13px;margin-top:2px">${esc(r.advice)}</div></div>`).join("")
       : `<p style="font-size:13px;color:var(--mute)">No skill leak remarks for this period.</p>`;
 
-    if (data.isAdmin && Array.isArray(data.adminTeamMatrix)) {
+    if (isAdminUser() && data.isAdmin && Array.isArray(data.adminTeamMatrix)) {
       document.getElementById("adminMatrixBody").innerHTML = data.adminTeamMatrix.map(m =>
         `<tr><td>${esc(m.date)}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.totalCalls)}</td><td>${esc(m.assAllotted)}</td><td>${esc(m.assCompleted)}</td><td>${esc(m.assSelected)}</td><td><b>${esc(m.onboardings)}</b></td><td><span class="pill ${m.attendance === "P" ? "p-ok" : "p-bad"}">${esc(m.attendance)}</span></td><td>${esc(m.lateLogin)}</td></tr>`
       ).join("");
@@ -1860,11 +1903,11 @@ async function loadTicketsModule() {
     const data = await apiCall({ action: "GET_TICKETS" });
     if (!data.success) return;
     const box = document.getElementById("ticketsListContainer");
-    const list = data.tickets || [];
+    const list = (data.tickets || []).filter(t => isAdminUser() || String(t.fboId) === String(currentUser.fboId));
     box.innerHTML = list.length
       ? list.map(t => {
           const cls = t.status === "Resolved" ? "p-ok" : "p-warn";
-          const replyBtn = data.isAdmin ? `<div style="margin-top:8px"><button type="button" class="btn-sm btn-ok" onclick="replyTicket('${esc(t.ticketId)}')">Reply / Resolve Ticket</button></div>` : "";
+          const replyBtn = isAdminUser() && data.isAdmin ? `<div style="margin-top:8px"><button type="button" class="btn-sm btn-ok" onclick="replyTicket('${esc(t.ticketId)}')">Reply / Resolve Ticket</button></div>` : "";
           return `
             <div class="list-item">
               <div class="li-top"><b>${esc(t.ticketId)} · ${esc(t.category)}</b><span class="pill ${cls}">${esc(t.status)}</span></div>
@@ -1966,15 +2009,6 @@ document.getElementById("logoutBtn").onclick = () => { stopAllTimers(); window.l
   if (wrap && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", wrap.offsetHeight + "px")).observe(wrap);
   document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); });
 })();
-function syncQuickSwitch(key) {
-  const nav = document.getElementById("quickSwitch");
-  nav.classList.toggle("show", !!key);
-  nav.querySelectorAll("button").forEach(b => {
-    const on = b.dataset.key === key;
-    b.classList.toggle("on", on);
-    if (on) b.scrollIntoView({ inline: "center", block: "nearest" });
-  });
-}
 </script>
 </body>
 </html>

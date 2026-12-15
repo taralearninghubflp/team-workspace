@@ -237,10 +237,34 @@ tr:last-child td{border-bottom:0}
   .split-2{grid-template-columns:1fr 1fr}.acad-grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
 }
 @media(max-width:480px){.cal-hrs{display:none}.cal-cell{min-height:54px;padding:5px 4px;align-items:center}.stepper{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== v2 POLISH ===== */
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:8px}
+.inp:focus{box-shadow:0 0 0 4px var(--gold-soft)}
+button{transition:transform .12s ease,filter .15s ease,background .15s ease}
+button:active:not(:disabled){transform:scale(.98)}
+.btn-login:hover:not(:disabled){filter:brightness(1.15)}
+.auth-hero h1{font-size:clamp(28px,4.2vw,42px);letter-spacing:-.02em}
+.auth-feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.auth-feats span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#E2E8F0}
+.remember{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 12px;cursor:pointer}
+.remember input{width:17px;height:17px;accent-color:var(--navy)}
+.auth-foot{margin-top:16px;text-align:center;font-size:12px;color:var(--mute)}
+.boot{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);font-weight:700;color:var(--mute)}
+.boot i{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:900px){
+  .auth-screen{flex-direction:row}
+  .auth-hero{flex:1.1;display:flex;align-items:center;padding:60px 64px}
+  .auth-hero-inner{margin:0;max-width:560px}
+  .auth-card{margin:auto;align-self:center;flex:none;width:440px;padding:34px 30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<div class="boot" id="bootScreen"><i></i>Restoring your session…</div>
 <!-- LOGIN VIEW -->
 <div class="auth-screen" id="authScreen">
   <section class="auth-hero">
@@ -249,8 +273,9 @@ tr:last-child td{border-bottom:0}
         <img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA" onerror="this.style.display='none'">
         <span>TARA TALENT SOLUTIONS</span>
       </div>
-      <h1>Executive <em>Team Workspace</em></h1>
-      <p>Unified portal for Live Login Status, Daily Learning, Training Academy, Attendance & 48h Leave, Active Pipeline, Sessions Funnel, Flags, and Leaderboards.</p>
+      <h1>Your work day, <em>one workspace</em></h1>
+      <p>Attendance, leave, pipeline, performance, training and leaderboards for the TARA team.</p>
+      <div class="auth-feats"><span>Live login tracking</span><span>48h leave</span><span>Pipeline</span><span>Training academy</span><span>Leaderboards</span></div>
     </div>
   </section>
 
@@ -269,8 +294,10 @@ tr:last-child td{border-bottom:0}
         <button type="button" class="pin-toggle" id="pinToggleBtn">Show</button>
       </div>
     </div>
-    <button type="button" class="btn-login" id="loginSubmitBtn">Sign In to Workspace</button>
+    <label class="remember"><input type="checkbox" id="rememberId" checked> Remember my ID on this device</label>
+    <button type="button" class="btn-login" id="loginSubmitBtn">Sign in</button>
     <div class="err-box" id="loginError" role="alert"></div>
+    <p class="auth-foot">Forgot your PIN? Ask your admin to reset it in Team_Access.</p>
   </main>
 </div>
 
@@ -848,12 +875,22 @@ document.getElementById("adminActConfirmBtn").onclick = async () => {
   }
 };
 
+async function postApi(body, ms = 25000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const res = await fetch(TEAM_API_URL, { method: "POST", body: JSON.stringify(body), signal: ctl.signal });
+    return await res.json();
+  } finally { clearTimeout(t); }
+}
+const SESSION_KEY = "tara_team_session";
+function saveSession() { try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ fboId: currentUser.fboId, sessionToken })); } catch (e) {} }
+function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} }
+
 async function apiCall(payload) {
-  const res = await fetch(TEAM_API_URL, {
-    method: "POST",
-    body: JSON.stringify({ ...payload, fboId: currentUser.fboId, sessionToken })
-  });
-  const data = await res.json();
+  let data;
+  try { data = await postApi({ ...payload, fboId: currentUser.fboId, sessionToken }); }
+  catch (e) { showToast("Connection problem. Check your internet and try again."); throw e; }
   if (data && data.unauthorized) {
     forceLogout("Session expired or active on another device.");
     throw new Error("Unauthorized");
@@ -913,15 +950,15 @@ async function submitTeamLogin() {
   }
 
   btn.disabled = true;
-  btn.textContent = "Verifying Access…";
+  btn.textContent = "Signing in…";
   errEl.style.display = "none";
 
   try {
-    const res = await fetch(TEAM_API_URL, {
-      method: "POST",
-      body: JSON.stringify({ action: "LOGIN", identifier, pin })
-    });
-    const data = await res.json();
+    const data = await postApi({ action: "LOGIN", identifier, pin });
+    try {
+      if (document.getElementById("rememberId").checked) localStorage.setItem("tara_last_id", identifier);
+      else localStorage.removeItem("tara_last_id");
+    } catch (e) {}
     if (!data.success) {
       errEl.textContent = data.message || "Authentication failed.";
       errEl.style.display = "block";
@@ -944,13 +981,14 @@ async function submitTeamLogin() {
           { key: "profile", title: "My Profile", icon: "👤" }
         ];
 
+    saveSession();
     initWorkspace(data.teamRoster || [], data.liveLogin);
   } catch (err) {
-    errEl.textContent = "Network error connecting to TARA server.";
+    errEl.textContent = err.name === "AbortError" ? "The server took too long to respond. Please try again." : "Could not reach the TARA server. Check your internet and try again.";
     errEl.style.display = "block";
   } finally {
     btn.disabled = false;
-    btn.textContent = "Sign In to Workspace";
+    btn.textContent = "Sign in";
   }
 }
 
@@ -1815,8 +1853,7 @@ function startHeartbeat() {
   heartbeatTimer = setInterval(async () => {
     if (!currentUser || !sessionToken) return;
     try {
-      const res = await fetch(TEAM_API_URL, { method: "POST", body: JSON.stringify({ action: "HEARTBEAT", fboId: currentUser.fboId, sessionToken }) });
-      const data = await res.json();
+      const data = await postApi({ action: "HEARTBEAT", fboId: currentUser.fboId, sessionToken }, 15000);
       if (data && data.valid === false) forceLogout("Logged in on another device. This session was closed.");
       else if (data && data.liveLogin) renderLiveLoginBar(data.liveLogin);
     } catch (e) {}
@@ -1826,15 +1863,41 @@ function startHeartbeat() {
 function forceLogout(msg) {
   clearInterval(heartbeatTimer);
   clearInterval(acInterval);
-  alert(msg);
+  clearSession();
+  try { sessionStorage.setItem("tara_flash", msg); } catch (e) {}
   window.location.reload();
 }
 
 document.getElementById("logoutBtn").onclick = () => {
+  clearSession();
   clearInterval(heartbeatTimer);
   clearInterval(acInterval);
   window.location.reload();
 };
+
+/* BOOT: restore session after refresh, prefill remembered ID */
+(async function boot() {
+  const boot = document.getElementById("bootScreen");
+  const hide = () => { boot.style.display = "none"; };
+  try {
+    const last = localStorage.getItem("tara_last_id");
+    if (last) document.getElementById("loginId").value = last;
+    const flash = sessionStorage.getItem("tara_flash");
+    if (flash) {
+      sessionStorage.removeItem("tara_flash");
+      const e = document.getElementById("loginError"); e.textContent = flash; e.style.display = "block";
+    }
+    const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+    if (!saved) return hide();
+    const data = await postApi({ action: "RESTORE", fboId: saved.fboId, sessionToken: saved.sessionToken }, 15000);
+    if (data && data.success) {
+      currentUser = data.user; sessionToken = saved.sessionToken;
+      activeModules = data.modules || [];
+      initWorkspace(data.teamRoster || [], data.liveLogin);
+    } else clearSession();
+  } catch (e) { clearSession(); }
+  hide();
+})();
 </script>
 </body>
 </html>

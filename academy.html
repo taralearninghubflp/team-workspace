@@ -25,27 +25,35 @@ button,input,textarea{font:inherit;color:inherit}
 /* LOGIN */
 .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,var(--navy),var(--navy-2))}
 .auth-card{width:100%;max-width:430px;background:var(--card);border-radius:22px;padding:28px 24px;box-shadow:var(--sh)}
+.brand-row{display:inline-flex;align-items:center;gap:9px;background:var(--gold-soft);padding:5px 12px 5px 6px;border-radius:99px;margin-bottom:14px}
+.brand-row img{width:24px;height:24px;border-radius:6px;background:#fff;padding:2px}
+.brand-row span{font-size:11.5px;font-weight:800;color:#9A6B12}
+[data-theme=dark] .brand-row span{color:var(--gold)}
 .auth-card h1{font-size:22px;font-weight:800;margin-bottom:4px}
 .auth-card p{font-size:13.5px;color:var(--mute);margin-bottom:18px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
 .inp{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px}
 textarea.inp{height:100px;padding:12px 14px;resize:vertical}
-.btn-pri{width:100%;height:50px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.btn-pri{width:100%;height:50px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s}
+.btn-pri:active{transform:scale(.99)}
 .btn-pri:disabled{opacity:.6;cursor:wait}
-.err{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
+.err{display:none;margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
 
 /* TOPBAR */
 .app{display:none}
 .app.ready{display:block}
 .topbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
-.tb-in{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.tb-title{font-size:16px;font-weight:800}
+.tb-in{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tb-left{display:flex;align-items:center;gap:10px}
+.tb-logo{width:36px;height:36px;border-radius:9px;background:#fff;padding:3px;flex:none}
+.tb-logo img{width:100%;height:100%;object-fit:contain}
+.tb-title{font-size:15.5px;font-weight:800}
 .tb-sub{font-size:12px;color:rgba(255,255,255,.75)}
 .tb-btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
 
 /* LAYOUT */
-.container{max-width:1260px;margin:auto;padding:18px 16px 40px}
+.container{max-width:1280px;margin:auto;padding:18px 16px 44px}
 .prog-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:18px;box-shadow:var(--sh)}
 .prog-top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:8px}
 .prog-bar{height:9px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
@@ -55,20 +63,30 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
 @media(min-width:960px){.grid-layout{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
 
 .stage-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
-.mod-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:8px}
-.stage-card h2{font-size:20px;font-weight:800;margin-bottom:12px}
+.stage-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.mod-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--gold-soft);color:#9A6B12;margin-bottom:6px}
+[data-theme=dark] .mod-badge{color:var(--gold)}
+.stage-card h2{font-size:20px;font-weight:800}
 
-/* MEDIA VIEWERS */
+.fs-btn{height:38px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.fs-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+
+/* MEDIA VIEWERS + FULLSCREEN SUPPORT */
 .media-box{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#070B16;border:1px solid var(--line);margin-bottom:14px}
 .video-aspect{aspect-ratio:16/9}
-.pdf-aspect{height:480px;background:#1E293B}
-.audio-aspect{padding:26px 18px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center}
+.pdf-aspect{height:500px;background:#1E293B}
+.audio-aspect{padding:28px 18px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center}
 .media-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yshield{position:absolute;inset:0;z-index:2}
 
+/* CSS PSEUDO-FULLSCREEN FALLBACK (FOR IPHONE SAFARI) */
+.media-box.pseudo-fs{position:fixed!important;inset:0!important;z-index:3000!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important}
+.exit-fs-float{display:none;position:fixed;top:14px;right:14px;z-index:3010;height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(11,22,53,.88);color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+.media-box.pseudo-fs .exit-fs-float,.media-box:fullscreen .exit-fs-float{display:inline-flex;align-items:center;gap:6px}
+
 .timer-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:14px;font-size:13px;font-weight:700}
 .btn-quiz-open{width:100%;height:50px;border:0;border-radius:13px;background:var(--line);color:var(--mute);font-weight:800;font-size:15px}
-.btn-quiz-open.ready{background:var(--ok);color:#fff;cursor:pointer}
+.btn-quiz-open.ready{background:var(--ok);color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(22,163,74,.25)}
 
 /* QUIZ & REFLECTION PANEL */
 .quiz-box{display:none;margin-top:18px;padding-top:18px;border-top:2px dashed var(--line)}
@@ -78,6 +96,10 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
 .opt-lbl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);margin-bottom:7px;cursor:pointer;font-size:13.5px;font-weight:600}
 .opt-lbl:hover{border-color:var(--gold)}
 .opt-lbl input{accent-color:var(--navy);width:16px;height:16px}
+
+/* SAVED SUMMARY CARD (FOR COMPLETED MODULES) */
+.saved-summary{display:none;background:var(--ok-soft);border:1px solid rgba(22,163,74,.35);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:13.5px}
+.saved-summary.show{display:block}
 
 /* SIDEBAR CURRICULUM */
 .side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
@@ -90,12 +112,12 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
 .m-item.cur .m-num{background:var(--navy);color:#fff;border-color:var(--navy)}
 
 /* PRESENCE MODAL */
-.pc-modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(6,12,28,.9);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.pc-modal{display:none;position:fixed;inset:0;z-index:4000;background:rgba(6,12,28,.92);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .pc-modal.open{display:flex}
 .pc-btn{height:50px;padding:0 32px;border:0;border-radius:13px;background:var(--gold);color:#0B1635;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
 
-/* COMPLETION CERTIFICATE & REPORT BANNER */
-.done-banner{display:none;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:26px 22px;text-align:center;margin-bottom:18px;border:1.5px solid var(--gold)}
+/* COMPLETION REPORT BANNER */
+.done-banner{display:none;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:26px 22px;text-align:center;margin-bottom:18px;border:1.5px solid var(--gold);box-shadow:var(--sh)}
 .done-banner.show{display:block}
 .pdf-link-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:12px;background:var(--gold);color:#0B1635;font-weight:800;text-decoration:none;margin-top:14px}
 </style>
@@ -105,15 +127,19 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
 <!-- LOGIN -->
 <div class="auth-wrap" id="authWrap">
   <div class="auth-card">
-    <h1>TARA Training Academy</h1>
+    <div class="brand-row">
+      <img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA" onerror="this.style.display='none'">
+      <span>TARA TALENT SOLUTIONS</span>
+    </div>
+    <h1>Executive Training Academy</h1>
     <p>Sign in with your FBO ID, Email, or Mobile and PIN to start your structured modules.</p>
     <div class="field">
       <label>FBO ID / Email / Mobile</label>
-      <input type="text" id="cLoginId" class="inp" placeholder="TTS-2511-95944">
+      <input type="text" id="cLoginId" class="inp" placeholder="TTS-2511-95944" autocomplete="username">
     </div>
     <div class="field">
       <label>Access PIN</label>
-      <input type="password" id="cLoginPin" class="inp" placeholder="Enter PIN">
+      <input type="password" id="cLoginPin" class="inp" placeholder="Enter PIN" autocomplete="current-password">
     </div>
     <button type="button" class="btn-pri" id="cLoginBtn">Start Training</button>
     <div class="err" id="cLoginErr"></div>
@@ -132,9 +158,12 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
 <div class="app" id="appWrap">
   <header class="topbar">
     <div class="tb-in">
-      <div>
-        <div class="tb-title" id="courseHeaderTitle">TARA Executive Training Academy</div>
-        <div class="tb-sub" id="courseUserSub">Candidate</div>
+      <div class="tb-left">
+        <div class="tb-logo"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
+        <div>
+          <div class="tb-title" id="courseHeaderTitle">TARA Executive Training Academy</div>
+          <div class="tb-sub" id="courseUserSub">Candidate</div>
+        </div>
       </div>
       <div style="display:flex;gap:8px">
         <button type="button" class="tb-btn" id="cThemeBtn">🌓 Theme</button>
@@ -147,7 +176,7 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
     <div class="done-banner" id="allDoneBanner">
       <div style="font-size:42px">🏆</div>
       <h2 style="font-size:22px;font-weight:800;margin:6px 0">All Training Modules Completed!</h2>
-      <p style="font-size:14px;color:#E2E8F0;max-width:520px;margin:auto">Your quiz scores and learning reflections have been compiled into an official PDF report and emailed to you and the TARA review team.</p>
+      <p style="font-size:14px;color:#E2E8F0;max-width:540px;margin:auto">Your quiz scores and learning reflections have been compiled into an official PDF report and emailed to you and the TARA review team.</p>
       <a id="downloadReportLink" href="#" target="_blank" rel="noopener" class="pdf-link-btn">📄 View / Download Official PDF Report</a>
     </div>
 
@@ -162,8 +191,13 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
     <div class="grid-layout">
       <!-- LEFT STAGE -->
       <div class="stage-card">
-        <span class="mod-badge" id="modTypeBadge">MODULE 1 · VIDEO</span>
-        <h2 id="modTitle">Loading Module…</h2>
+        <div class="stage-head">
+          <div>
+            <span class="mod-badge" id="modTypeBadge">MODULE 1 · VIDEO</span>
+            <h2 id="modTitle">Loading Module…</h2>
+          </div>
+          <button type="button" class="fs-btn" id="toggleFsBtn">⛶ Full Screen</button>
+        </div>
 
         <div class="media-box video-aspect" id="mediaContainer"></div>
 
@@ -172,18 +206,20 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
           <span id="watchCountdownText">00:00 / 00:00</span>
         </div>
 
+        <div class="saved-summary" id="savedSummaryBox"></div>
+
         <button type="button" class="btn-quiz-open" id="openQuizBtn" disabled>Complete Module Watch/Read Time to Unlock Quiz</button>
 
         <!-- QUIZ & REFLECTION FORM -->
         <div class="quiz-box" id="quizBox">
           <h3 style="font-size:17px;font-weight:800;margin-bottom:4px">Module Assessment & Learning Reflection</h3>
-          <p style="font-size:13px;color:var(--mute);margin-bottom:14px">Answer all questions and write what you learned to unlock the next module.</p>
+          <p style="font-size:13px;color:var(--mute);margin-bottom:14px">Answer all questions and write your key takeaways to unlock the next module.</p>
 
           <div id="quizQuestionsList"></div>
 
           <div class="field" style="margin-top:14px">
-            <label id="reflectionLabel">Is module se aapne kya sikha? (Mandatory)</label>
-            <textarea id="reflectionInput" class="inp" placeholder="Write your key learnings in your own words..."></textarea>
+            <label id="reflectionLabel">Is module se aapne kya sikha? (Mandatory — Min 3 words)</label>
+            <textarea id="reflectionInput" class="inp" placeholder="Write at least 1-2 meaningful sentences about what you learned..."></textarea>
           </div>
 
           <button type="button" class="btn-pri" id="submitQuizBtn">Submit Quiz & Unlock Next Module ➔</button>
@@ -193,7 +229,7 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
 
       <!-- RIGHT CURRICULUM SIDEBAR -->
       <aside class="side-card">
-        <h3 style="font-size:15px;font-weight:800;margin-bottom:12px">Course Modules (Sequential)</h3>
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:12px">Course Curriculum (Sequential)</h3>
         <div id="curriculumList"></div>
       </aside>
     </div>
@@ -201,13 +237,13 @@ textarea.inp{height:100px;padding:12px 14px;resize:vertical}
 </div>
 
 <script>
-// REPLACE WITH YOUR DEPLOYED COURSE ENGINE WEB APP URL
 const COURSE_API_URL = "https://script.google.com/macros/s/AKfycbyGwPqXz9sdjZpuIRkl3Lum0hAfaB91p09-gVyfRiqJGYZ5bmsx8HUr21UX4PbZTso/exec";
 
 let cUser = null;
 let cConfig = {};
 let cModules = [];
 let completedIds = [];
+let savedResponses = {};
 let activeMod = null;
 
 let watchedSec = 0;
@@ -228,6 +264,41 @@ document.getElementById("cThemeBtn").onclick = () => {
   const cur = document.documentElement.getAttribute("data-theme");
   document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
 };
+
+/* TRUE FULL SCREEN + PSEUDO FULLSCREEN FALLBACK */
+function enterMediaFullscreen() {
+  const box = document.getElementById("mediaContainer");
+  if (box.requestFullscreen) {
+    box.requestFullscreen().catch(() => box.classList.add("pseudo-fs"));
+  } else if (box.webkitRequestFullscreen) {
+    box.webkitRequestFullscreen();
+  } else {
+    box.classList.add("pseudo-fs");
+  }
+}
+
+function exitMediaFullscreen() {
+  const box = document.getElementById("mediaContainer");
+  box.classList.remove("pseudo-fs");
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+document.getElementById("toggleFsBtn").onclick = () => {
+  const box = document.getElementById("mediaContainer");
+  if (document.fullscreenElement || box.classList.contains("pseudo-fs")) {
+    exitMediaFullscreen();
+  } else {
+    enterMediaFullscreen();
+  }
+};
+
+["cLoginId", "cLoginPin"].forEach(id => {
+  document.getElementById(id).addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("cLoginBtn").click();
+  });
+});
 
 document.getElementById("cLoginBtn").onclick = async () => {
   const identifier = document.getElementById("cLoginId").value.trim();
@@ -261,14 +332,17 @@ document.getElementById("cLoginBtn").onclick = async () => {
     cConfig = data.config || {};
     cModules = data.modules || [];
     completedIds = data.completedIds || [];
+    savedResponses = data.responses || {};
 
     document.getElementById("authWrap").style.display = "none";
     document.getElementById("appWrap").classList.add("ready");
     document.getElementById("courseHeaderTitle").textContent = cConfig.COURSE_TITLE || "TARA Training Academy";
     document.getElementById("courseUserSub").textContent = `${cUser.name} (${cUser.fboId})`;
 
-    if (data.pdfUrl) {
+    if (data.pdfUrl && data.pdfUrl.startsWith("http")) {
       showAllDoneBanner(data.pdfUrl);
+    } else if (data.finalStatus === "COMPLETED") {
+      showAllDoneBanner("");
     }
 
     updateOverallProgress();
@@ -277,7 +351,7 @@ document.getElementById("cLoginBtn").onclick = async () => {
     const firstPending = cModules.find(m => !completedIds.includes(m.id)) || cModules[0];
     if (firstPending) loadModule(firstPending);
   } catch (e) {
-    err.textContent = "Connection error.";
+    err.textContent = "Connection error. Check internet or deployment.";
     err.style.display = "block";
   } finally {
     btn.disabled = false;
@@ -289,7 +363,7 @@ function showAllDoneBanner(pdfUrl) {
   const b = document.getElementById("allDoneBanner");
   b.classList.add("show");
   const link = document.getElementById("downloadReportLink");
-  if (pdfUrl) {
+  if (pdfUrl && pdfUrl.startsWith("http")) {
     link.href = pdfUrl;
     link.style.display = "inline-flex";
   } else {
@@ -348,6 +422,7 @@ function loadModule(mod) {
   activeMod = mod;
   clearInterval(watchInterval);
   closePresenceCheck();
+  exitMediaFullscreen();
 
   watchedSec = 0;
   requiredSec = Number(mod.minSeconds || 60);
@@ -365,11 +440,20 @@ function loadModule(mod) {
   document.getElementById("quizErrBox").style.display = "none";
   document.getElementById("reflectionInput").value = "";
 
+  const sumBox = document.getElementById("savedSummaryBox");
+  if (isAlreadyDone && savedResponses[mod.id]) {
+    const r = savedResponses[mod.id];
+    sumBox.innerHTML = `✅ <b>Completed (${r.scorePct}% Quiz Score)</b> · Submitted on ${r.submittedAt}<br><span style="color:var(--mute)">Your Note: "${r.reflection}"</span>`;
+    sumBox.classList.add("show");
+  } else {
+    sumBox.classList.remove("show");
+  }
+
   const openQuizBtn = document.getElementById("openQuizBtn");
   if (isAlreadyDone) {
     openQuizBtn.disabled = false;
     openQuizBtn.classList.add("ready");
-    openQuizBtn.textContent = "Module Completed · Review Quiz / Reflection";
+    openQuizBtn.textContent = "Module Completed · Retake or Update Reflection";
   } else {
     openQuizBtn.disabled = true;
     openQuizBtn.classList.remove("ready");
@@ -384,13 +468,13 @@ function loadModule(mod) {
 function mountModuleMedia(mod) {
   const box = document.getElementById("mediaContainer");
   box.className = "media-box";
-  box.innerHTML = "";
+  box.innerHTML = `<button type="button" class="exit-fs-float" onclick="exitMediaFullscreen()">✕ Exit Full Screen</button>`;
 
   if (mod.contentType === "PDF") {
     box.classList.add("pdf-aspect");
     const driveId = extractDriveId(mod.mediaSource);
     const pdfUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : mod.mediaSource;
-    box.innerHTML = `<iframe src="${pdfUrl}" allow="autoplay"></iframe>`;
+    box.insertAdjacentHTML("beforeend", `<iframe src="${pdfUrl}" allow="autoplay"></iframe>`);
     return;
   }
 
@@ -398,50 +482,46 @@ function mountModuleMedia(mod) {
     box.classList.add("audio-aspect");
     const driveId = extractDriveId(mod.mediaSource);
     if (driveId) {
-      box.innerHTML = `
+      box.insertAdjacentHTML("beforeend", `
         <div style="font-size:36px;margin-bottom:8px">🎧</div>
         <div style="font-weight:800;margin-bottom:12px">Audio Training Session — Listen Carefully</div>
         <iframe src="https://drive.google.com/file/d/${driveId}/preview" style="position:relative;width:100%;height:80px;border-radius:10px"></iframe>
-      `;
+      `);
     } else {
-      box.innerHTML = `
+      box.insertAdjacentHTML("beforeend", `
         <div style="font-size:36px;margin-bottom:8px">🎧</div>
         <audio id="htmlAudioEl" controls controlsList="nodownload noplaybackrate" style="width:100%">
           <source src="${mod.mediaSource}">
         </audio>
-      `;
+      `);
       const aud = document.getElementById("htmlAudioEl");
       aud.onended = () => { mediaFinished = true; };
     }
     return;
   }
 
-  // VIDEO MODE (YouTube Live/Watch/Shorts or Bunny Stream)
   box.classList.add("video-aspect");
   const ytId = extractYtId(mod.mediaSource);
   if (ytId) {
-    box.innerHTML = `<div id="ytFrame"></div><div class="yshield"></div>`;
+    box.insertAdjacentHTML("beforeend", `<div id="ytFrame"></div><div class="yshield"></div>`);
     mountYouTubeStrict(ytId);
     return;
   }
 
   if (mod.mediaSource.includes("<iframe")) {
-    box.innerHTML = mod.mediaSource;
+    box.insertAdjacentHTML("beforeend", mod.mediaSource);
     attachBunnyPlayer(box.querySelector("iframe"));
     return;
   }
 
   if (cConfig.VIDEO_API_URL) {
-    box.innerHTML = `<div style="color:#fff;padding:40px;text-align:center">Loading secure video stream…</div>`;
+    box.insertAdjacentHTML("beforeend", `<div style="color:#fff;padding:40px;text-align:center">Loading secure video stream…</div>`);
     fetch(cConfig.VIDEO_API_URL)
       .then(r => r.json())
       .then(map => {
         const html = map[mod.mediaSource];
-        if (!html) {
-          box.innerHTML = `<div style="color:#fff;padding:40px;text-align:center">Video source not found.</div>`;
-          return;
-        }
-        box.innerHTML = html;
+        if (!html) return;
+        box.innerHTML = `<button type="button" class="exit-fs-float" onclick="exitMediaFullscreen()">✕ Exit Full Screen</button>` + html;
         attachBunnyPlayer(box.querySelector("iframe"));
       });
   }
@@ -559,6 +639,7 @@ function startModuleTimer() {
 function triggerPresenceCheck() {
   pcTriggered = true;
   pcDeadline = Date.now() + 20000;
+  exitMediaFullscreen();
   if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
   if (bunnyPlayer) bunnyPlayer.pause();
 
@@ -588,6 +669,7 @@ document.getElementById("pcConfirmBtn").onclick = () => {
 
 /* QUIZ RENDER & SUBMISSION */
 document.getElementById("openQuizBtn").onclick = () => {
+  exitMediaFullscreen();
   const qBox = document.getElementById("quizBox");
   qBox.classList.add("show");
   document.getElementById("reflectionLabel").textContent = activeMod.reflectionPrompt || "Is module se aapne kya sikha?";
@@ -626,15 +708,16 @@ document.getElementById("submitQuizBtn").onclick = async () => {
   }
 
   const reflection = document.getElementById("reflectionInput").value.trim();
-  if (reflection.length < 10) {
-    alert("Please write at least 1-2 lines about what you learned in this module.");
+  const wordCount = reflection.split(/\s+/).filter(Boolean).length;
+  if (reflection.length < 15 || wordCount < 3) {
+    alert("Please write at least 3 meaningful words (1-2 lines) about what you learned in this module.");
     return;
   }
 
   const btn = document.getElementById("submitQuizBtn");
   const errBox = document.getElementById("quizErrBox");
   btn.disabled = true;
-  btn.textContent = "Grading & Saving Progress…";
+  btn.textContent = "Grading & Generating Report…";
   errBox.style.display = "none";
 
   try {
@@ -659,6 +742,7 @@ document.getElementById("submitQuizBtn").onclick = async () => {
     }
 
     completedIds = data.completedIds || completedIds;
+    savedResponses = data.responses || savedResponses;
     updateOverallProgress();
     renderCurriculum();
 

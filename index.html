@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1635">
+<meta name="color-scheme" content="light dark">
 <title>TARA Executive Workspace · Enterprise Portal</title>
 <link rel="icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
@@ -238,33 +239,62 @@ tr:last-child td{border-bottom:0}
 }
 @media(max-width:480px){.cal-hrs{display:none}.cal-cell{min-height:54px;padding:5px 4px;align-items:center}.stepper{grid-template-columns:repeat(3,1fr)}}
 
-/* ===== v2 POLISH ===== */
-:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:8px}
-.inp:focus{box-shadow:0 0 0 4px var(--gold-soft)}
-button{transition:transform .12s ease,filter .15s ease,background .15s ease}
-button:active:not(:disabled){transform:scale(.98)}
-.btn-login:hover:not(:disabled){filter:brightness(1.15)}
-.auth-hero h1{font-size:clamp(28px,4.2vw,42px);letter-spacing:-.02em}
-.auth-feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.auth-feats span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#E2E8F0}
-.remember{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 12px;cursor:pointer}
-.remember input{width:17px;height:17px;accent-color:var(--navy)}
-.auth-foot{margin-top:16px;text-align:center;font-size:12px;color:var(--mute)}
-.boot{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);font-weight:700;color:var(--mute)}
-.boot i{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(min-width:900px){
-  .auth-screen{flex-direction:row}
-  .auth-hero{flex:1.1;display:flex;align-items:center;padding:60px 64px}
-  .auth-hero-inner{margin:0;max-width:560px}
-  .auth-card{margin:auto;align-self:center;flex:none;width:440px;padding:34px 30px}
-}
+/* ===== v2 UPGRADE LAYER ===== */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn-pri,.btn-gold,.btn-ghost,.stab,.icon-btn,.logout-btn,.back-btn,.modal-close,.llb-mini-btn,.sel-box,.month-nav button{min-height:44px}
+.icon-btn{min-width:44px}.btn-sm{min-height:36px;padding:0 14px}
+.inp,.btn-login{min-height:48px}
+/* skeleton + empty */
+.sk{border-radius:12px;background:linear-gradient(90deg,var(--line) 25%,var(--bg) 50%,var(--line) 75%);background-size:200% 100%;animation:shim 1.3s infinite linear}
+@keyframes shim{to{background-position:-200% 0}}
+.empty{text-align:center;padding:26px 14px;color:var(--mute);font-size:13.5px;font-weight:600}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+/* login */
+.auth-hero h1{letter-spacing:-.02em}
+.auth-tag{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--gold)}
+.remember{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 14px;min-height:44px;cursor:pointer}
+.remember input{width:20px;height:20px;accent-color:var(--navy)}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:8px;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.btn-login{display:flex;align-items:center;justify-content:center}
+/* live strip */
+.live-login-bar{background:#0E1E46}
+.llb-inner{display:grid;gap:7px;padding:8px 14px 9px}
+.llb-row{display:flex;align-items:center;gap:8px}
+.llb-spacer{flex:1}
+.llb-grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
+.llb-m{background:rgba(255,255,255,.07);border-radius:10px;padding:5px 9px;min-width:0}
+.llb-m small{display:block;font-size:10.5px;color:rgba(255,255,255,.65);font-weight:600}
+.llb-m b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.llb-m em{font-style:normal;color:rgba(255,255,255,.6);font-weight:600}
+.llb-bar{display:flex;align-items:center;gap:9px}
+.llb-track{flex:1;width:auto;height:6px}
+.llb-mini-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px}
+#refreshLiveBtn{min-width:40px}
+@media(min-width:768px){.llb-inner{display:flex;align-items:center;gap:18px}.llb-row{order:2}.llb-grid{order:1;grid-template-columns:repeat(3,auto)}.llb-bar{order:3;flex:1;min-width:160px}.llb-spacer{display:none}}
+/* quick switcher */
+.qs{display:none;gap:8px;overflow-x:auto;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none}
+.qs.show{display:flex}.qs::-webkit-scrollbar{display:none}
+.qs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.qs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* tables: sticky first column */
+.tbl-wrap{-webkit-overflow-scrolling:touch}
+.tbl-wrap td:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line)}
+.tbl-wrap th:first-child{position:sticky;left:0;z-index:2}
+/* mobile sheets + LMS height */
+#pane-lms.active{height:calc(100dvh - var(--hdr,108px))}
+.media-box.pseudo-fs{height:100dvh!important}
+@media(max-width:600px){
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal-card{max-width:none!important;border-radius:22px 22px 0 0;max-height:88dvh;padding-bottom:calc(22px + var(--safe-b))}
+  .toast{left:16px;right:16px;text-align:center;bottom:calc(76px + var(--safe-b))}
+  .pdf-aspect{height:62dvh}.sec-head h2{font-size:18px}
+}
 </style>
 </head>
 <body>
 
-<div class="boot" id="bootScreen"><i></i>Restoring your session…</div>
 <!-- LOGIN VIEW -->
 <div class="auth-screen" id="authScreen">
   <section class="auth-hero">
@@ -273,19 +303,18 @@ button:active:not(:disabled){transform:scale(.98)}
         <img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA" onerror="this.style.display='none'">
         <span>TARA TALENT SOLUTIONS</span>
       </div>
-      <h1>Your work day, <em>one workspace</em></h1>
-      <p>Attendance, leave, pipeline, performance, training and leaderboards for the TARA team.</p>
-      <div class="auth-feats"><span>Live login tracking</span><span>48h leave</span><span>Pipeline</span><span>Training academy</span><span>Leaderboards</span></div>
+      <h1>TARA Executive <em>Workspace</em></h1>
+      <p>Your login hours, training, leaves, leads and rankings in one place.</p><span class="auth-tag">Work Like a Job. Earn Like a Business.</span>
     </div>
   </section>
 
   <main class="auth-card">
-    <h2>Team Sign In</h2>
-    <p class="sub">Enter your FBO ID, registered Email, or Mobile number.</p>
+    <h2>Sign in</h2>
+    <p class="sub">Use your FBO ID, registered email or mobile number.</p>
     <div class="sec-badge"><i></i> Single-Device Protected Access</div>
     <div class="field">
       <label for="loginId">FBO ID / Email / Mobile</label>
-      <input type="text" id="loginId" class="inp" placeholder="TTS-2511-95944 or mobile/email" autocomplete="username" autocapitalize="none">
+      <input type="text" id="loginId" class="inp" inputmode="email" placeholder="TTS-2511-95944 or mobile/email" autocomplete="username" autocapitalize="none">
     </div>
     <div class="field">
       <label for="loginPin">Access PIN</label>
@@ -297,7 +326,6 @@ button:active:not(:disabled){transform:scale(.98)}
     <label class="remember"><input type="checkbox" id="rememberId" checked> Remember my ID on this device</label>
     <button type="button" class="btn-login" id="loginSubmitBtn">Sign in</button>
     <div class="err-box" id="loginError" role="alert"></div>
-    <p class="auth-foot">Forgot your PIN? Ask your admin to reset it in Team_Access.</p>
   </main>
 </div>
 
@@ -322,28 +350,25 @@ button:active:not(:disabled){transform:scale(.98)}
       </div>
     </header>
 
-    <!-- ALWAYS-VISIBLE LIVE LOGIN VISUAL BAR -->
+    <!-- ALWAYS-VISIBLE LIVE LOGIN STRIP -->
     <div class="live-login-bar" id="liveLoginBar">
       <div class="llb-inner">
-        <div class="llb-left">
+        <div class="llb-row">
           <span class="live-dot-pill"><i></i> LIVE LOGIN</span>
-          <div class="llb-metrics">
-            <span class="llb-m">In: <b id="llIn">--:--</b></span>
-            <span class="llb-m">Net: <b id="llNet">00:00:00</b> / <span id="llTarget">07:00:00</span></span>
-            <span class="llb-m">Break: <b id="llBreak">00:00:00</b></span>
-          </div>
-        </div>
-        <div class="llb-right">
-          <div style="display:flex;align-items:center;gap:7px">
-            <div class="llb-track"><div class="llb-fill" id="llFill"></div></div>
-            <span class="llb-pct" id="llPct">0%</span>
-          </div>
           <span class="llb-badge" id="llBadge">Checking…</span>
-          <button type="button" class="llb-mini-btn" id="teamLiveBtn" style="display:none">👥 Team Live (<span id="teamLiveCount">0</span>)</button>
-          <button type="button" class="llb-mini-btn" id="refreshLiveBtn" title="Refresh Live Login">↻</button>
+          <span class="llb-spacer"></span>
+          <button type="button" class="llb-mini-btn" id="teamLiveBtn" style="display:none">👥 Team <span id="teamLiveCount">0</span></button>
+          <button type="button" class="llb-mini-btn" id="refreshLiveBtn" title="Refresh live login" aria-label="Refresh live login">↻</button>
         </div>
+        <div class="llb-grid">
+          <div class="llb-m"><small>Login time</small><b id="llIn">--:--</b></div>
+          <div class="llb-m"><small>Net hours / target</small><b><span id="llNet">00:00:00</span><em> / <span id="llTarget">07:00:00</span></em></b></div>
+          <div class="llb-m"><small>Break</small><b id="llBreak">00:00:00</b></div>
+        </div>
+        <div class="llb-bar"><div class="llb-track"><div class="llb-fill" id="llFill"></div></div><span class="llb-pct" id="llPct">0%</span></div>
       </div>
     </div>
+    <nav class="qs" id="quickSwitch" aria-label="Switch module"></nav>
   </div>
 
   <!-- HUB HOME -->
@@ -679,7 +704,7 @@ button:active:not(:disabled){transform:scale(.98)}
         </div>
         <div class="card">
           <h3 style="font-size:16px;font-weight:800;margin-bottom:12px" id="tktListHeading">My Support Tickets</h3>
-          <div id="ticketsListContainer"><p style="font-size:13px;color:var(--mute)">Loading tickets…</p></div>
+          <div id="ticketsListContainer"><div class="sk" style="height:84px"></div></div>
         </div>
       </section>
 
@@ -838,7 +863,7 @@ function showToast(msg) {
   el._t = setTimeout(() => { el.style.display = "none"; }, 3800);
 }
 function esc(s) {
-  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
 function openModal(id) { document.getElementById(id).classList.add("open"); }
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -875,22 +900,23 @@ document.getElementById("adminActConfirmBtn").onclick = async () => {
   }
 };
 
-async function postApi(body, ms = 25000) {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), ms);
-  try {
-    const res = await fetch(TEAM_API_URL, { method: "POST", body: JSON.stringify(body), signal: ctl.signal });
-    return await res.json();
-  } finally { clearTimeout(t); }
-}
-const SESSION_KEY = "tara_team_session";
-function saveSession() { try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ fboId: currentUser.fboId, sessionToken })); } catch (e) {} }
-function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} }
-
+function skelCards(n, h) { return Array.from({ length: n }, () => `<div class="sk" style="height:${h || 96}px;margin-bottom:10px"></div>`).join(""); }
+function emptyState(title, hint) { return `<div class="empty"><b>${esc(title)}</b>${esc(hint || "")}</div>`; }
 async function apiCall(payload) {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), 30000);
   let data;
-  try { data = await postApi({ ...payload, fboId: currentUser.fboId, sessionToken }); }
-  catch (e) { showToast("Connection problem. Check your internet and try again."); throw e; }
+  try {
+    const res = await fetch(TEAM_API_URL, {
+      method: "POST",
+      signal: ctl.signal,
+      body: JSON.stringify({ ...payload, fboId: currentUser.fboId, sessionToken })
+    });
+    data = await res.json();
+  } catch (e) {
+    showToast("Could not reach the server. Check your connection and try again.");
+    throw e;
+  } finally { clearTimeout(to); }
   if (data && data.unauthorized) {
     forceLogout("Session expired or active on another device.");
     throw new Error("Unauthorized");
@@ -950,21 +976,25 @@ async function submitTeamLogin() {
   }
 
   btn.disabled = true;
-  btn.textContent = "Signing in…";
+  btn.innerHTML = '<span class="spin"></span>Verifying…';
   errEl.style.display = "none";
 
   try {
-    const data = await postApi({ action: "LOGIN", identifier, pin });
-    try {
-      if (document.getElementById("rememberId").checked) localStorage.setItem("tara_last_id", identifier);
-      else localStorage.removeItem("tara_last_id");
-    } catch (e) {}
+    const res = await fetch(TEAM_API_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "LOGIN", identifier, pin })
+    });
+    const data = await res.json();
     if (!data.success) {
       errEl.textContent = data.message || "Authentication failed.";
       errEl.style.display = "block";
       return;
     }
 
+    try {
+      if (document.getElementById("rememberId").checked) localStorage.setItem("tara_last_id", identifier);
+      else localStorage.removeItem("tara_last_id");
+    } catch (e) {}
     currentUser = data.user;
     sessionToken = data.sessionToken;
     activeModules = (Array.isArray(data.modules) && data.modules.length > 0)
@@ -981,10 +1011,9 @@ async function submitTeamLogin() {
           { key: "profile", title: "My Profile", icon: "👤" }
         ];
 
-    saveSession();
     initWorkspace(data.teamRoster || [], data.liveLogin);
   } catch (err) {
-    errEl.textContent = err.name === "AbortError" ? "The server took too long to respond. Please try again." : "Could not reach the TARA server. Check your internet and try again.";
+    errEl.textContent = "Network error connecting to TARA server.";
     errEl.style.display = "block";
   } finally {
     btn.disabled = false;
@@ -1064,6 +1093,15 @@ function renderHubCards() {
     card.onclick = () => openModule(mod.key, true);
     grid.appendChild(card);
   });
+  const qs = document.getElementById("quickSwitch");
+  qs.innerHTML = "";
+  activeModules.forEach(mod => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.key = mod.key;
+    b.textContent = `${mod.icon || ""} ${mod.title}`;
+    b.onclick = () => openModule(mod.key, true);
+    qs.appendChild(b);
+  });
 }
 
 function openModule(key, pushHistory) {
@@ -1089,6 +1127,7 @@ function openModule(key, pushHistory) {
     else if (key === "support") loadTicketsModule();
   }
   window.scrollTo({ top: 0, behavior: "instant" });
+  syncQuickSwitch(key);
   if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
 }
 
@@ -1096,6 +1135,7 @@ function showHubHome(pushHistory) {
   clearInterval(acInterval);
   closePresenceCheck();
   exitAcadFullscreen();
+  syncQuickSwitch(null);
   document.getElementById("moduleStage").classList.remove("active");
   document.getElementById("hubHome").style.display = "block";
   document.getElementById("backToHubBtn").classList.remove("show");
@@ -1199,6 +1239,7 @@ function loadAcadLesson(mod) {
   acRequired = Number(mod.minSeconds || 60);
   pcTriggered = false;
   pcTargetSec = Math.max(15, Math.floor(acRequired * 0.55));
+  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
   ytPlayer = null;
   bunnyPlayer = null;
   bunnyPlaying = false;
@@ -1311,7 +1352,7 @@ function mountAcadMedia(mod) {
     return;
   }
 
-  if (mod.mediaSource.includes("<iframe")) {
+  if (String(mod.mediaSource || "").includes("<iframe")) {
     box.insertAdjacentHTML("beforeend", mod.mediaSource);
     const ifr = box.querySelector("iframe");
     if (ifr && window.playerjs) {
@@ -1417,7 +1458,7 @@ document.getElementById("nextMonthBtn").onclick = () => { calMonth++; if (calMon
 async function loadAttendanceModule() {
   document.getElementById("monthLabel").textContent = `${MONTH_NAMES[calMonth - 1]} ${calYear}`;
   const grid = document.getElementById("calendarGrid");
-  grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--mute);font-weight:700">Loading attendance…</div>`;
+  grid.innerHTML = Array(35).fill('<div class="sk" style="height:54px"></div>').join("");
 
   const targetFboId = currentUser.isAdmin ? document.getElementById("adminAttSelect").value : currentUser.fboId;
   try {
@@ -1543,7 +1584,7 @@ window.decideLeave = function (ticketId, decision) {
    ========================================================= */
 async function loadTasksPipelineModule() {
   const targetFboId = currentUser.isAdmin ? document.getElementById("adminPipeSelect").value : currentUser.fboId;
-  document.getElementById("pipelineCardsList").innerHTML = `<p style="color:var(--mute);font-weight:700">Loading active leads…</p>`;
+  document.getElementById("pipelineCardsList").innerHTML = skelCards(3);
   try {
     const data = await apiCall({ action: "GET_TASKS_PIPELINE", targetFboId });
     if (!data.success) return;
@@ -1555,7 +1596,7 @@ async function loadTasksPipelineModule() {
     document.getElementById("tkAftD1").textContent = t.afterD1Pending || 0;
     document.getElementById("tkPreD2").textContent = t.preD2Pending || 0;
     document.getElementById("tkClose").textContent = t.closingPending || 0;
-    document.getElementById("hiddenNiBadge").textContent = `${data.candidates.length} Active · ${data.hiddenNotInterestedCount || 0} Not-Interested Hidden`;
+    document.getElementById("hiddenNiBadge").textContent = `${(data.candidates || []).length} Active · ${data.hiddenNotInterestedCount || 0} Not-Interested Hidden`;
 
     cachedPipeList = data.candidates || [];
     renderPipelineList();
@@ -1585,7 +1626,7 @@ function renderPipelineList() {
   document.getElementById("pipeCount").textContent = filtered.length;
   const box = document.getElementById("pipelineCardsList");
   if (!filtered.length) {
-    box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No active leads matching filter.</p>`;
+    box.innerHTML = emptyState("No active leads here", "Try another stage or clear the search.");
     return;
   }
   box.innerHTML = filtered.slice(0, 90).map(c => `
@@ -1652,7 +1693,7 @@ function renderGlobalSearchMatches(matches, isAdmin) {
   const box = document.getElementById("globalSearchResults");
   box.innerHTML = matches.length
     ? `<div class="tbl-wrap"><table><thead><tr><th>Stage</th><th>Timestamp</th><th>Applicant Name</th><th>Submitted By</th><th>Contact (${isAdmin ? "Full" : "Masked"})</th><th>Email (${isAdmin ? "Full" : "Masked"})</th></tr></thead><tbody>${matches.map(m => `<tr><td><span class="pill p-info">${esc(m.stage)}</span></td><td>${esc(m.timestamp)}</td><td><b>${esc(m.applicantName)}</b></td><td><span class="pill p-gold">${esc(m.submittedBy)}</span></td><td>${esc(m.phone)}</td><td>${esc(m.email)}</td></tr>`).join("")}</tbody></table></div>`
-    : `<p style="font-size:13px;color:var(--mute)">No matching applicant found across company logs.</p>`;
+    : emptyState("No matching applicant", "Check the spelling or try fewer letters.");
 }
 
 /* =========================================================
@@ -1779,6 +1820,7 @@ function renderLeaderboardView() {
    MODULE 8: SUPPORT TICKETS (MODAL BASED)
    ========================================================= */
 async function loadTicketsModule() {
+  document.getElementById("ticketsListContainer").innerHTML = skelCards(3, 84);
   try {
     const data = await apiCall({ action: "GET_TICKETS" });
     if (!data.success) return;
@@ -1799,7 +1841,7 @@ async function loadTicketsModule() {
             </div>
           `;
         }).join("")
-      : `<p style="font-size:13px;color:var(--mute)">No support tickets raised yet.</p>`;
+      : emptyState("No tickets yet", "Tap Raise Support Ticket if something looks wrong.");
   } catch (e) {}
 }
 
@@ -1853,51 +1895,51 @@ function startHeartbeat() {
   heartbeatTimer = setInterval(async () => {
     if (!currentUser || !sessionToken) return;
     try {
-      const data = await postApi({ action: "HEARTBEAT", fboId: currentUser.fboId, sessionToken }, 15000);
+      const res = await fetch(TEAM_API_URL, { method: "POST", body: JSON.stringify({ action: "HEARTBEAT", fboId: currentUser.fboId, sessionToken }) });
+      const data = await res.json();
       if (data && data.valid === false) forceLogout("Logged in on another device. This session was closed.");
       else if (data && data.liveLogin) renderLiveLoginBar(data.liveLogin);
     } catch (e) {}
   }, 15000);
 }
 
+function stopAllTimers() {
+  clearInterval(heartbeatTimer); clearInterval(liveLoginTimer); clearInterval(acInterval); clearInterval(pcTimer);
+  try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
+}
 function forceLogout(msg) {
-  clearInterval(heartbeatTimer);
-  clearInterval(acInterval);
-  clearSession();
-  try { sessionStorage.setItem("tara_flash", msg); } catch (e) {}
+  stopAllTimers();
+  try { sessionStorage.setItem("tara_logout_msg", msg); } catch (e) {}
   window.location.reload();
 }
 
-document.getElementById("logoutBtn").onclick = () => {
-  clearSession();
-  clearInterval(heartbeatTimer);
-  clearInterval(acInterval);
-  window.location.reload();
-};
+document.getElementById("logoutBtn").onclick = () => { stopAllTimers(); window.location.reload(); };
 
-/* BOOT: restore session after refresh, prefill remembered ID */
-(async function boot() {
-  const boot = document.getElementById("bootScreen");
-  const hide = () => { boot.style.display = "none"; };
+/* v2: remembered ID, logout notice, header height, Esc closes modals */
+(function () {
   try {
-    const last = localStorage.getItem("tara_last_id");
-    if (last) document.getElementById("loginId").value = last;
-    const flash = sessionStorage.getItem("tara_flash");
-    if (flash) {
-      sessionStorage.removeItem("tara_flash");
-      const e = document.getElementById("loginError"); e.textContent = flash; e.style.display = "block";
+    const saved = localStorage.getItem("tara_last_id");
+    if (saved) document.getElementById("loginId").value = saved;
+    const msg = sessionStorage.getItem("tara_logout_msg");
+    if (msg) {
+      sessionStorage.removeItem("tara_logout_msg");
+      const el = document.getElementById("loginError");
+      el.textContent = msg; el.style.display = "block";
     }
-    const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-    if (!saved) return hide();
-    const data = await postApi({ action: "RESTORE", fboId: saved.fboId, sessionToken: saved.sessionToken }, 15000);
-    if (data && data.success) {
-      currentUser = data.user; sessionToken = saved.sessionToken;
-      activeModules = data.modules || [];
-      initWorkspace(data.teamRoster || [], data.liveLogin);
-    } else clearSession();
-  } catch (e) { clearSession(); }
-  hide();
+  } catch (e) {}
+  const wrap = document.querySelector(".sticky-header-wrap");
+  if (wrap && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", wrap.offsetHeight + "px")).observe(wrap);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); });
 })();
+function syncQuickSwitch(key) {
+  const nav = document.getElementById("quickSwitch");
+  nav.classList.toggle("show", !!key);
+  nav.querySelectorAll("button").forEach(b => {
+    const on = b.dataset.key === key;
+    b.classList.toggle("on", on);
+    if (on) b.scrollIntoView({ inline: "center", block: "nearest" });
+  });
+}
 </script>
 </body>
 </html>

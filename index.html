@@ -475,6 +475,8 @@ tr.today-divider td{background:var(--gold-soft)!important;padding:7px 11px;font-
 [data-theme=dark] tr.today-divider td{color:var(--gold)}
 tr.today-divider td span{position:sticky;left:11px}
 tr.row-today td{background:color-mix(in srgb,var(--gold) 18%,var(--card))}
+.fcount.hot{box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+tr.row-today td{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
 </style>
 </head>
 <body>
@@ -807,21 +809,9 @@ tr.row-today td{background:color-mix(in srgb,var(--gold) 18%,var(--card))}
           <button type="button" class="stab" data-ftab="onboarding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><span>Onboarding</span><span class="fcount" id="today-onboarding">0</span></button>
           <button type="button" class="stab" data-ftab="rejection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span>Rejections</span><span class="fcount bad" id="today-rejection">0</span></button>
         </div>
-        <div class="fc-legend" aria-label="Badge guide">
-          <span><i class="fcount">80</i> Total forms</span>
-          <span><i class="fcount hot">80<b class="fplus">+1</b></i> New form came today (shown highlighted at the bottom of the list)</span>
-        </div>
+        
 
         <div class="card">
-          <!-- HIGHLIGHTED TODAY vs TOTAL STRIP + TOGGLE -->
-          <div class="form-summary-strip hi" id="formSummaryStrip">
-            <div>
-              <div style="font-size:14.5px;font-weight:800" id="formStripHeadline">Details · 0 today</div>
-              <div style="font-size:12px;color:var(--mute);font-weight:600" id="formStripSub">All your forms in one list. Today's forms are highlighted at the bottom.</div>
-            </div>
-            <div class="strip-stats"><span class="ss-box"><small>Total</small><b id="scopeTotalCnt">0</b></span><span class="ss-box today" id="ssToday"><small>Today</small><b id="scopeTodayCnt">0</b></span></div>
-          </div>
-
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Timestamp</th><th>Applicant Name</th><th>Contact Number</th><th>Email ID</th><th>Submitted By</th></tr></thead>
@@ -1098,7 +1088,7 @@ let heartbeatTimer = null;
 
 let cachedFormsData = { details: [], assessment: [], onboarding: [], rejection: [] };
 let cachedFormTodayCounts = { details: 0, assessment: 0, onboarding: 0, rejection: 0 };
-let activeFormTab = "details";
+let activeFormTab = "details", formsAutoFocus = false;
 
 let cachedPipeList = [], activePipeStage = "";
 let cachedFunnels = { weekly: {}, monthly: {}, total: {} }, activeFunnelPeriod = "weekly";
@@ -1532,7 +1522,7 @@ function openModule(key, pushHistory) {
     if (key === "academy") loadAcademyModule();
     else if (key === "attendance") loadAttendanceModule();
     else if (key === "tasks") loadTasksPipelineModule();
-    else if (key === "forms") loadFormsModule("");
+    else if (key === "forms") { formsAutoFocus = true; loadFormsModule(""); }
     else if (key === "performance") loadPerformanceModule();
     else if (key === "leaderboard") loadLeaderboardModule();
     else if (key === "support") loadTicketsModule();
@@ -2146,7 +2136,14 @@ async function loadFormsModule(searchQuery) {
     cachedFormTodayCounts = data.todayCounts || { details: 0, assessment: 0, onboarding: 0, rejection: 0 };
 
     updateFormChips();
-
+    if (formsAutoFocus && !(searchQuery && searchQuery.trim())) {
+      formsAutoFocus = false;
+      const hit = ["details", "assessment", "onboarding", "rejection"].find(k => (Number(cachedFormTodayCounts[k]) || 0) > 0);
+      if (hit) {
+        activeFormTab = hit;
+        document.querySelectorAll("#formSubTabs .stab").forEach(b => b.classList.toggle("active", b.dataset.ftab === hit));
+      }
+    }
     renderMyFormsTable();
     if (searchQuery && searchQuery.trim().length >= 2) {
       renderGlobalSearchMatches(data.globalMatches || [], isAdminUser() && data.isAdmin);
@@ -2171,36 +2168,18 @@ function updateFormChips() {
     const el = document.getElementById("today-" + k); if (!el) return;
     const total = (cachedFormsData[k] || []).length;
     const today = cachedFormTodayCounts[k] != null ? Number(cachedFormTodayCounts[k]) || 0 : 0;
-    el.innerHTML = today > 0 ? `${total}<b class="fplus">+${today}</b>` : String(total);
+    el.textContent = today > 0 ? String(today) : String(total);
     el.classList.toggle("hot", today > 0);
-    el.title = `Total: ${total} · Today: ${today}`;
+    el.title = today > 0 ? `${today} today · ${total} total` : `${total} total`;
   });
 }
 function renderMyFormsTable() {
   const allRows = cachedFormsData[activeFormTab] || [];
-  const oldRows = allRows.filter(r => !r.isToday);
-  const todayRows = allRows.filter(r => r.isToday);
-  const tCount = cachedFormTodayCounts[activeFormTab] != null ? Number(cachedFormTodayCounts[activeFormTab]) || todayRows.length : todayRows.length;
-
-  document.getElementById("scopeTotalCnt").textContent = allRows.length;
-  document.getElementById("scopeTodayCnt").textContent = tCount;
-  document.getElementById("ssToday").classList.toggle("hot", tCount > 0);
+  const rows = allRows.filter(r => !r.isToday).concat(allRows.filter(r => r.isToday));
   updateFormChips();
-
-  const strip = document.getElementById("formSummaryStrip");
-  strip.className = "form-summary-strip" + (tCount > 0 ? (activeFormTab === "rejection" ? " rej" : " hi") : "");
-  document.getElementById("formStripHeadline").textContent = `${FORM_TAB_LABELS[activeFormTab]} · ${allRows.length} total`;
-  document.getElementById("formStripSub").textContent = tCount > 0
-    ? `${tCount} new ${tCount === 1 ? "form" : "forms"} today, highlighted at the bottom of the list.`
-    : "No form today yet. All your forms are listed below.";
-
-  const rowHtml = r => {
-    const badgeCls = activeFormTab === "rejection" ? "p-bad" : (r.isToday ? "p-gold" : "p-ok");
-    return `<tr class="${r.isToday ? "row-today" : ""}"><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill ${badgeCls}">${esc(r.employee)}${r.isToday ? " · NEW TODAY" : ""}</span></td></tr>`;
-  };
-  let html = oldRows.map(rowHtml).join("");
-  if (todayRows.length) html += `<tr class="today-divider"><td colspan="5"><span>Today's forms (${todayRows.length})</span></td></tr>` + todayRows.map(rowHtml).join("");
-  document.getElementById("myFormsTableBody").innerHTML = html || `<tr><td colspan="5" class="empty-cell">No records found under your name.</td></tr>`;
+  document.getElementById("myFormsTableBody").innerHTML = rows.length
+    ? rows.map(r => `<tr class="${r.isToday ? "row-today" : ""}"><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill ${activeFormTab === "rejection" ? "p-bad" : "p-ok"}">${esc(r.employee)}</span></td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty-cell">No forms found.</td></tr>`;
 }
 
 const searchInp = document.getElementById("globalSearchInp");

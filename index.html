@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js"></script>
 <style>
 :root{
@@ -341,6 +341,49 @@ tr:last-child td{border-bottom:0}
   .modal-card{max-width:none!important;border-radius:22px 22px 0 0;padding-bottom:calc(22px + var(--safe-b))}
   .toast{left:14px;right:14px;text-align:center}
 }
+
+/* ===== NEXT-GEN THEME ===== */
+:root{--cy:#22D3EE;--vi:#8B5CF6;--holo:linear-gradient(110deg,#22D3EE,#8B5CF6 40%,#E9B949 70%,#22D3EE)}
+[data-theme=dark]{--bg:#050816;--card:rgba(17,26,54,.72);--line:rgba(148,170,255,.16)}
+h1,h2,h3,.tb-title,.hc-title,#hubWelcomeName{font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 20%,rgba(34,211,238,.17),transparent 70%),radial-gradient(40% 40% at 85% 25%,rgba(139,92,246,.2),transparent 70%),radial-gradient(45% 35% at 55% 90%,rgba(233,185,73,.12),transparent 70%);animation:aurora 18s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(120,150,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.08) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+@keyframes aurora{to{transform:translate3d(5%,-4%,0) scale(1.08)}}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.auth-screen{background:transparent}
+.auth-card,.card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.auth-card{animation:rise .6s ease both}
+.topbar{background:rgba(9,16,40,.82);backdrop-filter:blur(18px)}
+.sticky-header-wrap::after{content:"";display:block;height:2px;background:var(--holo);background-size:300% 100%;animation:flow 8s linear infinite}
+.hub-welcome{position:relative;overflow:hidden;padding:30px 26px;border-radius:26px;border:1px solid transparent;background:linear-gradient(120deg,#0B1435,#172257) padding-box,var(--holo) border-box;background-size:auto,300% 100%;animation:flow 10s linear infinite}
+.hub-welcome>*{position:relative;z-index:1}
+#hubWelcomeName{font-size:clamp(22px,4vw,34px)}
+.hub-welcome::after{content:"";position:absolute;right:-50px;top:50%;width:220px;height:220px;margin-top:-110px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 17px,rgba(34,211,238,.28) 18px 19px),conic-gradient(from 0deg,transparent 65%,rgba(139,92,246,.6));animation:rot 9s linear infinite}
+.hub-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .55s ease backwards}
+.hub-card:nth-child(2){animation-delay:.05s}.hub-card:nth-child(3){animation-delay:.1s}.hub-card:nth-child(n+4){animation-delay:.15s}.hub-card:nth-child(n+7){animation-delay:.22s}
+.hub-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.18),transparent 70%)}
+.hub-card:not(.restricted):hover,.hub-card:not(.restricted):focus-visible{transform:translateY(-5px);border-color:var(--cy);box-shadow:0 18px 40px rgba(34,211,238,.16)}
+.hub-card:hover::before{opacity:1}
+.hc-icon{border-radius:16px;box-shadow:inset 0 0 0 1px var(--line),0 0 24px rgba(139,92,246,.28)}
+.btn-login,.btn-pri{background:linear-gradient(110deg,#2563EB,#7C3AED,#2563EB);background-size:300% 100%;color:#fff;transition:background-position .6s,transform .15s}
+.btn-login:hover,.btn-pri:hover{background-position:100% 0}
+button:active{transform:scale(.97)}
+.ld-fill{background:var(--holo);background-size:300% 100%;animation:flow 4s linear infinite}
+.modal-backdrop{backdrop-filter:blur(10px)}
+.modal-card{background:linear-gradient(var(--card),var(--card)),var(--bg);animation:rise .3s ease both}
+th{background:#111C46}
+.tbl-wrap{border-radius:14px}
+.team-live td{font-variant-numeric:tabular-nums;padding:13px 11px}
+.team-live td:last-child{white-space:normal}
+@media(max-width:699px){
+ .team-live thead{display:none}
+ .team-live table,.team-live tbody,.team-live tr,.team-live td{display:block;width:100%}
+ .team-live tr{border-bottom:1px solid var(--line);padding:8px 0}
+ .team-live td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 12px;white-space:normal;text-align:right}
+ .team-live td[data-label]::before{content:attr(data-label);color:var(--mute);text-align:left}
+}
+@media(prefers-reduced-motion:reduce){body::before,.hub-welcome::after,.sticky-header-wrap::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -898,7 +941,7 @@ tr:last-child td{border-bottom:0}
 
 <!-- MODAL 4: TEAM LIVE LOGIN (CLEAN SINGLE HEADER) -->
 <div class="modal-backdrop" id="teamLiveModal">
-  <div class="modal-card" style="max-width:620px">
+  <div class="modal-card team-live" style="max-width:780px">
     <div class="modal-top">
       <h3>Live Team Login (Today)</h3>
       <button type="button" class="modal-close" onclick="closeModal('teamLiveModal')">✕</button>
@@ -979,8 +1022,8 @@ const PC_SECS = 20;
 let pcTargetSec = 0, pcTriggered = false, pcDeadline = 0, pcTimer = null;
 
 (function () {
-  let t = "light";
-  try { t = localStorage.getItem("tara_team_theme") || "light"; } catch (e) {}
+  let t = "dark";
+  try { t = localStorage.getItem("tara_team_theme") || "dark"; } catch (e) {}
   document.documentElement.setAttribute("data-theme", t);
 })();
 document.getElementById("themeBtn").onclick = () => {
@@ -1051,24 +1094,30 @@ document.addEventListener("click", e => {
   }
 });
 
+const isHeaderRow = r => /^\W*(executive|executive name|name|member name)$/i.test(String((r && r.name) || "").trim());
+const statusClass = b => /absent|insufficient|not logged/i.test(b) ? "p-bad" : /present|complete|active|full|on ?time|working/i.test(b) ? "p-ok" : "p-gold";
+
 function renderLiveLoginBar(live) {
   if (!live) return;
-  const shortNet = (live.netLogin && live.netLogin !== "00:00:00") ? live.netLogin.slice(0, 5) + "h" : "Live";
+  const team = Array.isArray(live.teamLive) ? live.teamLive.filter(t => !isHeaderRow(t)) : null;
+  const hm = String(live.netLogin || "").split(":").map(Number);
+  const shortNet = (hm[0] || hm[1]) ? `${hm[0]}h ${hm[1]||0}m` : "Live";
   document.getElementById("livePillText").textContent = shortNet;
   document.getElementById("llIn").textContent = live.loginTime || "--:--";
   document.getElementById("llNet").textContent = live.netLogin || "00:00:00";
   document.getElementById("llTarget").textContent = live.targetLabel || "07:00:00";
   document.getElementById("llBreak").textContent = live.totalBreak || "00:00:00";
-  document.getElementById("llFill").style.width = (live.progressPct || 0) + "%";
-  document.getElementById("llPct").textContent = (live.progressPct || 0) + "%";
+  document.getElementById("llFill").style.width = Math.min(100, Number(live.progressPct) || 0) + "%";
+  document.getElementById("llPct").textContent = Math.min(100, Number(live.progressPct) || 0) + "%";
   document.getElementById("llBadge").textContent = live.badge || "Not Logged In";
 
-  if (isAdminUser() && Array.isArray(live.teamLive)) {
+  if (isAdminUser() && team) {
     document.getElementById("teamLiveBtn").style.display = "inline-block";
-    document.getElementById("teamLiveCount").textContent = live.teamLive.length;
-    document.getElementById("teamLiveBody").innerHTML = live.teamLive.length
-      ? live.teamLive.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.loginTime)}</td><td><b>${esc(t.netLogin)}</b></td><td>${esc(t.totalBreak)}</td><td><span class="pill p-gold">${esc(t.badge)}</span></td></tr>`).join("")
-      : `<tr><td colspan="5" style="text-align:center;padding:16px">No active logins recorded today.</td></tr>`;
+    document.getElementById("teamLiveCount").textContent = team.length;
+    const cell = (label, html) => `<td data-label="${label}">${html}</td>`;
+    document.getElementById("teamLiveBody").innerHTML = team.length
+      ? team.map(t => "<tr>" + cell("Executive", `<b>${esc(t.name)}</b>`) + cell("Login time", esc(t.loginTime)) + cell("Net login", `<b>${esc(t.netLogin)}</b>`) + cell("Total break", esc(t.totalBreak)) + cell("Status", `<span class="pill ${statusClass(t.badge)}">${esc(t.badge)}</span>`) + "</tr>").join("")
+      : `<tr><td colspan="5" style="text-align:center;padding:16px">No one has logged in today.</td></tr>`;
   } else {
     document.getElementById("teamLiveBtn").style.display = "none";
   }
@@ -1259,6 +1308,7 @@ async function tryAutoRestoreSession() {
 }
 
 function initWorkspace(teamRoster, liveLogin) {
+  teamRoster = teamRoster.filter(m => !isHeaderRow(m));
   document.getElementById("authScreen").style.display = "none";
   document.getElementById("appShell").classList.add("ready");
 
@@ -2083,7 +2133,7 @@ async function loadPerformanceModule() {
     const data = await apiCall({ action: "GET_PERFORMANCE", targetFboId });
     if (!data.success) return;
 
-    cachedTeamTodayExec = Array.isArray(data.teamTodayExec) ? data.teamTodayExec : [];
+    cachedTeamTodayExec = Array.isArray(data.teamTodayExec) ? data.teamTodayExec.filter(r => !isHeaderRow(r)) : [];
     document.getElementById("openTeamTodayBtn").style.display = data.canViewTeamToday ? "inline-flex" : "none";
 
     const te = data.todayExec || {};
@@ -2253,6 +2303,15 @@ document.getElementById("logoutBtn").onclick = () => { clearInterval(heartbeatTi
   document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); });
   tryAutoRestoreSession();
 })();
+</script>
+<script>
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest && e.target.closest(".hub-card");
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", e.clientX - r.left + "px");
+  c.style.setProperty("--my", e.clientY - r.top + "px");
+});
 </script>
 </body>
 </html>

@@ -35,7 +35,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* AUTO-RESTORE SPLASH */
 .boot-splash{position:fixed;inset:0;z-index:1200;background:var(--navy);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 .boot-splash.show{display:flex}
 .boot-spinner{width:34px;height:34px;border:3px solid rgba(255,255,255,.22);border-top-color:var(--gold);border-radius:50%;animation:rot .75s linear infinite}
@@ -61,10 +60,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .field{margin-bottom:14px}
 .field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
 .field-wrap{position:relative}
-.inp{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px}
+.inp{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 13px;font-size:14.5px}
+select.inp{padding-right:28px}
 textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .inp:focus{outline:none;border-color:var(--gold)}
-.pin-toggle{position:absolute;right:8px;top:6px;height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--pri);font-size:12.5px;font-weight:700;cursor:pointer}
+.pin-toggle{position:absolute;right:8px;top:5px;height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--pri);font-size:12.5px;font-weight:700;cursor:pointer}
 .remember{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 14px;min-height:40px;cursor:pointer}
 .remember input{width:18px;height:18px;accent-color:var(--navy)}
 .btn-login{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -73,7 +73,7 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 @keyframes rot{to{transform:rotate(360deg)}}
 .err-box{display:none;margin-top:12px;padding:10px 13px;border-radius:11px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
 
-/* TOPBAR + COLLAPSIBLE LIVE LOGIN DRAWER */
+/* TOPBAR + LIVE LOGIN DRAWER */
 .app{display:none;min-height:100vh;flex-direction:column}
 .app.ready{display:flex}
 .sticky-header-wrap{position:sticky;top:0;z-index:60;box-shadow:0 4px 16px rgba(11,22,53,.1)}
@@ -113,7 +113,7 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .llb-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(200,157,60,.2);border:1px solid rgba(200,157,60,.5);color:#FDE68A}
 .llb-mini-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
 
-/* HUB HOME (ALL TABS VISIBLE; RESTRICTED TABS IN CLEAN LIGHT/MUTED STATE) */
+/* HUB HOME */
 .hub-wrap{max-width:1240px;width:100%;margin:auto;padding:20px 16px calc(36px + var(--safe-b))}
 .hub-welcome{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:var(--sh);border:1px solid rgba(200,157,60,.28)}
 .hub-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--gold);background:rgba(200,157,60,.14);padding:4px 11px;border-radius:99px;margin-bottom:7px}
@@ -131,22 +131,34 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .hc-desc{font-size:12px;color:var(--mute);line-height:1.35}
 .hc-arrow{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
 
-/* LIGHT / MUTED STYLING FOR TABS WITHOUT ACCESS */
 .hub-card.restricted{background:color-mix(in srgb,var(--card) 58%,var(--bg));border:1.5px dashed var(--line);box-shadow:none;opacity:.58;cursor:not-allowed}
 .hub-card.restricted .hc-icon{background:var(--bg);color:var(--mute);border:1px solid var(--line);filter:grayscale(1)}
 .hub-card.restricted .hc-badge{background:rgba(100,116,139,.12);color:var(--mute)}
 .hub-card.restricted .hc-title{color:var(--mute);font-weight:700}
 .hub-card.restricted .hc-arrow{background:transparent;border-style:dashed;color:var(--mute);font-size:12px}
 
-/* INDIVIDUAL MODULE STAGE */
+/* STAGE & COMPONENTS */
 .module-stage{display:none;flex:1;flex-direction:column;width:100%}
 .module-stage.active{display:flex}
-.stage-container{max-width:1280px;width:100%;margin:auto;padding:16px 14px calc(38px + var(--safe-b));flex:1}
+.stage-container{max-width:1320px;width:100%;margin:auto;padding:16px 14px calc(38px + var(--safe-b));flex:1}
 .view-pane{display:none}.view-pane.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .sec-head h2{font-size:19px;font-weight:800}
 .sec-head p{font-size:12.5px;color:var(--mute)}
+
+/* TODAY LIVE EXEC BANNER */
+.today-exec-card{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border:1.5px solid rgba(200,157,60,.45);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.tec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tec-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.tec-box small{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.72);text-transform:uppercase}
+.tec-box b{font-size:19px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.tec-box.gold b{color:#FDE68A}
+
+/* APMX FILTER BAR */
+.filter-bar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.filter-bar label{display:block;font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;margin-bottom:4px}
 
 .sub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .stab{min-height:40px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer}
@@ -170,17 +182,15 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .modal-top h3{font-size:17px;font-weight:800}
 .modal-close{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
 
-/* TRAINING ACADEMY */
+/* ACADEMY */
 .acad-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,var(--teal-soft),var(--card) 65%);border:1px solid var(--line);border-left:5px solid var(--teal);margin-bottom:12px}
 .acad-banner h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .acad-banner p{font-size:12.5px;color:var(--mute)}
 .acad-pill{font-size:12px;font-weight:800;padding:6px 13px;border-radius:99px;background:var(--teal);color:#fff;white-space:nowrap}
-
 .acad-prog-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:12px}
 .acad-prog-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:7px}
 .acad-prog-track{height:8px;border-radius:99px;background:var(--teal-soft);overflow:hidden}
 .acad-prog-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#22D3EE);transition:width .5s ease}
-
 .acad-layout{display:grid;gap:14px}
 .video-card{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 16px 40px -14px rgba(0,0,0,.4)}
 .video-card.pdf-mode{aspect-ratio:auto;height:68dvh;min-height:420px;background:#1E293B}
@@ -190,28 +200,23 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .video-card.audio-mode #acadMediaMount{position:relative}
 .video-card:fullscreen,.video-card:-webkit-full-screen{border-radius:0;aspect-ratio:auto;height:100vh}
 .video-card.pseudo{position:fixed;inset:0;z-index:1500;border-radius:0;aspect-ratio:auto;height:100dvh;margin:0}
-
 .video-hud{position:absolute;top:10px;left:10px;z-index:5;font-size:11px;font-weight:800;color:#fff;background:var(--teal);padding:5px 11px;border-radius:99px;pointer-events:none;letter-spacing:.03em}
 .fs-btn{position:absolute;right:10px;top:10px;z-index:30;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:18px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .yshield{position:absolute;inset:0;z-index:2}
 .tap-play{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;border:0;border-radius:99px;padding:13px 24px;background:#fff;color:#0F1B33;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .tap-play.show{display:block}
 .unmute-hint{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;border:0;border-radius:99px;padding:9px 16px;background:#fff;color:#0F1B33;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-
 .acad-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .acad-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .acad-stat small{display:block;font-size:11px;color:var(--mute);font-weight:700}
 .acad-stat b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
-
 .btn-acad-main{position:sticky;bottom:calc(10px + var(--safe-b));z-index:20;width:100%;margin-top:12px;height:54px;border:0;border-radius:14px;background:var(--line);color:var(--mute);font-weight:800;font-size:15px;padding:0 16px;box-shadow:0 8px 22px rgba(15,27,51,.14)}
 .btn-acad-main.ready{background:var(--teal);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(15,118,110,.35)}
-
 .quiz-box{display:none;margin-top:16px;background:var(--card);border:1.5px solid var(--teal);border-radius:16px;padding:16px}
 .quiz-box.show{display:block}
 .q-card{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px}
 .opt-lbl{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);margin-bottom:6px;cursor:pointer;font-size:13.5px;font-weight:600}
 .opt-lbl:hover{border-color:var(--teal)}
-
 .acad-side{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .acad-side-head{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;background:var(--teal-soft);border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
 .acad-side-head small{color:var(--teal);font-weight:800}
@@ -240,13 +245,12 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 @keyframes pcwv{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-12deg)}50%{transform:rotate(8deg)}}
 .pc-go{height:50px;padding:0 32px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
 
-/* OTHER MODULES GRIDS */
+/* GRIDS & TABLES */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 .kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .kpi-lbl{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase}
 .kpi-val{font-size:20px;font-weight:800;margin-top:2px}
 .kpi-sub{font-size:11px;color:var(--mute);margin-top:2px}
-
 .funnel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .f-step{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px}
 .f-step.highlight{border-color:rgba(200,157,60,.55);background:linear-gradient(135deg,var(--card),var(--gold-soft))}
@@ -285,9 +289,9 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .st-box span{display:block;font-size:12.5px;margin-top:2px}
 
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
-th{background:var(--navy);color:#fff;padding:10px 12px;font-weight:700;white-space:nowrap}
-td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}
+th{background:var(--navy);color:#fff;padding:10px 11px;font-weight:700;white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:last-child td{border-bottom:0}
 .tbl-wrap td:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line)}
 .tbl-wrap th:first-child{position:sticky;left:0;z-index:2}
@@ -301,6 +305,7 @@ tr:last-child td{border-bottom:0}
 @keyframes shim{to{background-position:-200% 0}}
 .toast{position:fixed;right:14px;bottom:calc(20px + var(--safe-b));z-index:4500;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
 
+@media(min-width:640px){.tec-grid{grid-template-columns:repeat(4,1fr)}.filter-bar{grid-template-columns:1fr 1fr auto;align-items:end}}
 @media(min-width:768px){.hub-grid{grid-template-columns:repeat(2,1fr)}.podium{grid-template-columns:repeat(3,1fr)}.funnel-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:960px){
   .auth-screen{flex-direction:row}.auth-hero{flex:1.05;display:flex;align-items:center;padding:56px}.auth-hero h1{font-size:38px}.auth-card{margin:auto 56px;flex:.95}
@@ -320,7 +325,6 @@ tr:last-child td{border-bottom:0}
 </head>
 <body>
 
-<!-- AUTO-RESTORE SPLASH -->
 <div class="boot-splash" id="bootSplash">
   <div class="boot-spinner"></div>
   <div style="font-size:15px;font-weight:800">Restoring TARA Workspace…</div>
@@ -494,7 +498,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- ATTENDANCE, STRIKES & BUTTON-TRIGGERED LEAVE -->
+      <!-- ATTENDANCE, STRIKES & LEAVE -->
       <section class="view-pane" id="pane-attendance">
         <div class="sec-head">
           <div>
@@ -648,14 +652,41 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- PERFORMANCE, SESSIONS FUNNEL & FLAGS -->
+      <!-- PERFORMANCE, TODAY'S LIVE EXECUTION, SESSIONS FUNNEL & FLAGS -->
       <section class="view-pane" id="pane-performance">
         <div class="sec-head">
           <div>
             <h2>Performance, Sessions Funnel & Flags</h2>
-            <p>End-to-end funnel & session tracking (Calls ➔ Details ➔ Assessment ➔ Onboarding ➔ S1 ➔ S2 ➔ S3 ➔ Billing)</p>
+            <p>Today's live execution counts + funnel progression (Calls ➔ Details ➔ Assessment ➔ Onboarding ➔ S1 ➔ S2 ➔ S3 ➔ Billing)</p>
           </div>
-          <select id="adminPerfSelect" class="sel-box" style="display:none"></select>
+          <div class="att-controls">
+            <button type="button" class="btn-gold" id="openTeamTodayBtn">👥 Team Today Count</button>
+            <select id="adminPerfSelect" class="sel-box" style="display:none"></select>
+          </div>
+        </div>
+
+        <!-- TOP: TODAY'S LIVE EXECUTION CARD -->
+        <div class="today-exec-card">
+          <div class="tec-top">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.05em">● TODAY'S LIVE EXECUTION · <span id="tecTargetName">--</span></div>
+              <div style="font-size:16.5px;font-weight:800;margin-top:2px">Priority: <span id="tecPriority">-</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="pill p-gold" id="tecTag">Tag: -</span>
+              <span class="pill p-ok" id="tecAch">0%</span>
+            </div>
+          </div>
+          <div class="tec-grid">
+            <div class="tec-box gold"><small>Calls</small><b id="tecCalls">0</b></div>
+            <div class="tec-box"><small>Details</small><b id="tecDetails">0</b></div>
+            <div class="tec-box"><small>Assessment</small><b id="tecAss">0</b></div>
+            <div class="tec-box"><small>Onboarding</small><b id="tecOnb">0</b></div>
+            <div class="tec-box"><small>Pre D1</small><b id="tecPreD1">0</b></div>
+            <div class="tec-box"><small>After D1</small><b id="tecAftD1">0</b></div>
+            <div class="tec-box"><small>Pre D2</small><b id="tecPreD2">0</b></div>
+            <div class="tec-box gold"><small>Closing / Score</small><b id="tecCloseScore">0 · 0</b></div>
+          </div>
         </div>
 
         <div class="gov-banner" style="border-color:rgba(200,157,60,.45)">
@@ -699,16 +730,42 @@ tr:last-child td{border-bottom:0}
           </div>
         </div>
 
+        <!-- ADMIN-ONLY MERGED APMX + DAILY EXEC REPORTING MATRIX -->
         <div class="card" id="adminMatrixCard" style="display:none">
-          <div class="sec-head" style="margin-bottom:12px">
+          <div class="sec-head" style="margin-bottom:10px">
             <div>
-              <h3 style="font-size:16.5px;font-weight:800">Admin Master Team Reporting Matrix (APMX)</h3>
-              <p>Latest daily calls, assessment conversion, onboardings, and attendance across all executives</p>
+              <h3 style="font-size:16.5px;font-weight:800">Admin Full Reporting Matrix (APMX + Daily Exec Merged)</h3>
+              <p>Filter by Date, select an Executive for all dates, or view all records</p>
+            </div>
+            <span class="pill p-gold" id="apmxRowCount">0 Records</span>
+          </div>
+
+          <div class="filter-bar">
+            <div>
+              <label for="apmxDateFilter">Filter by Date</label>
+              <input type="date" id="apmxDateFilter" class="inp">
+            </div>
+            <div>
+              <label for="apmxExecFilter">Filter by Executive (All Dates)</label>
+              <select id="apmxExecFilter" class="inp">
+                <option value="">All Executives</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn-ghost" id="apmxResetBtn">Reset</button>
             </div>
           </div>
+
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Date</th><th>Executive</th><th>Total Calls</th><th>Ass. Allotted</th><th>Ass. Done</th><th>Selected</th><th>Onboarded</th><th>Att.</th><th>Late Login</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Date</th><th>Executive</th><th>Calls</th><th>Details</th>
+                  <th>Ass. Allotted</th><th>Ass. Done</th><th>Selected</th><th>Onboarded</th>
+                  <th>Pre D1</th><th>After D1</th><th>Pre D2</th><th>Closing</th>
+                  <th>Score</th><th>Ach. %</th><th>Att.</th><th>Late Login</th>
+                </tr>
+              </thead>
               <tbody id="adminMatrixBody"></tbody>
             </table>
           </div>
@@ -738,7 +795,7 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- SUPPORT DESK (SINGLE BUTTON + MODAL) -->
+      <!-- SUPPORT DESK -->
       <section class="view-pane" id="pane-support">
         <div class="sec-head">
           <div><h2>Help & Support Desk</h2><p>Track open issues or raise a new ticket for wrong attribution, leads, or technical support</p></div>
@@ -847,6 +904,27 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
+<!-- MODAL 5: TEAM TODAY'S LIVE EXECUTION COUNT -->
+<div class="modal-backdrop" id="teamTodayModal">
+  <div class="modal-card" style="max-width:780px">
+    <div class="modal-top">
+      <h3>Team Today's Live Execution Count</h3>
+      <button type="button" class="modal-close" onclick="closeModal('teamTodayModal')">✕</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Executive</th><th>Calls</th><th>Details</th><th>Ass.</th><th>Onb.</th>
+            <th>Pre D1</th><th>After D1</th><th>Pre D2</th><th>Closing</th><th>Score</th><th>Ach. %</th>
+          </tr>
+        </thead>
+        <tbody id="teamTodayBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
 <!-- ACADEMY PRESENCE CHECK -->
 <div class="pc-modal" id="pcModal" role="alertdialog" aria-modal="true">
   <div class="pc-ring"><svg viewBox="0 0 120 120"><circle class="pc-rb" cx="60" cy="60" r="52"/><circle class="pc-rf" id="pcRing" cx="60" cy="60" r="52"/></svg><div class="pc-wave">👋</div></div>
@@ -868,7 +946,7 @@ const MODULE_META = {
   attendance: { badge: "Calendar, Strikes & 48h Leave", desc: "Inspect monthly attendance, discipline strikes, and apply 48h advance leave." },
   tasks: { badge: "Priority Queue & Active Leads", desc: "Track daily pending follow-ups and active-only candidate funnel stages." },
   forms: { badge: "4-in-1 Trackers & Lookup", desc: "Details, Assessment, Onboarding, Rejections & anti-cheat masked name search." },
-  performance: { badge: "Sessions Funnel, Flags & Coach", desc: "Weekly/Monthly/Total Calls→S1→S2→S3→Billing tracker, Flags & coaching." },
+  performance: { badge: "Today Exec, Funnel & Flags", desc: "Today's live counts, team today count, Calls→S1→S2→S3→Billing & Flags." },
   leaderboard: { badge: "Rankings & Wall of Fame", desc: "Live standings across Overall, Activity, Revenue, Growth & Winners." },
   support: { badge: "Help & Ticket Desk", desc: "Raise and track support tickets for attribution, leads, attendance, or payouts." },
   profile: { badge: "Identity & Security", desc: "View your FBO ID, shift hours target (4h/7h), mentor, and update PIN." }
@@ -881,6 +959,7 @@ let heartbeatTimer = null;
 let cachedFormsData = { details: [], assessment: [], onboarding: [], rejection: [] }, activeFormTab = "details";
 let cachedPipeList = [], activePipeStage = "";
 let cachedFunnels = { weekly: {}, monthly: {}, total: {} }, activeFunnelPeriod = "weekly";
+let cachedAdminMergedReport = [], cachedTeamTodayExec = [];
 let cachedLbData = {}, activeLbTab = "overall";
 let pendingAdminCallback = null;
 
@@ -983,6 +1062,28 @@ document.getElementById("refreshLiveBtn").onclick = async () => {
   } catch (e) {}
 };
 
+document.getElementById("openTeamTodayBtn").onclick = () => {
+  const tbody = document.getElementById("teamTodayBody");
+  tbody.innerHTML = cachedTeamTodayExec.length
+    ? cachedTeamTodayExec.map(t => `
+        <tr>
+          <td><b>${esc(t.name)}</b></td>
+          <td><b>${esc(t.calls)}</b></td>
+          <td>${esc(t.details)}</td>
+          <td>${esc(t.assessment)}</td>
+          <td>${esc(t.onboarding)}</td>
+          <td>${esc(t.preD1)}</td>
+          <td>${esc(t.afterD1)}</td>
+          <td>${esc(t.preD2)}</td>
+          <td>${esc(t.closing)}</td>
+          <td><b>${esc(t.score)}</b></td>
+          <td><span class="pill p-gold">${esc(t.achievement)}</span></td>
+        </tr>
+      `).join("")
+    : `<tr><td colspan="11" style="text-align:center;padding:18px;color:var(--mute)">No live execution records synced yet.</td></tr>`;
+  openModal("teamTodayModal");
+};
+
 function openLeaveModal() {
   const minDt = new Date(Date.now() + 48 * 60 * 60 * 1000);
   const minStr = `${minDt.getFullYear()}-${String(minDt.getMonth() + 1).padStart(2, "0")}-${String(minDt.getDate()).padStart(2, "0")}`;
@@ -1034,7 +1135,7 @@ async function apiCall(payload) {
   return data;
 }
 
-/* LOGIN & AUTO-RESTORE ON PAGE REFRESH */
+/* LOGIN & AUTO-RESTORE */
 document.getElementById("pinToggleBtn").onclick = function () {
   const inp = document.getElementById("loginPin");
   inp.type = inp.type === "password" ? "text" : "password";
@@ -1143,7 +1244,7 @@ function initWorkspace(teamRoster, liveLogin) {
 
   document.getElementById("tbUserRole").textContent = `${currentUser.role} · ${currentUser.workingType}`;
   document.getElementById("hubWelcomeName").textContent = `Welcome, ${currentUser.name}`;
-  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any enabled module to open.`;
+  document.getElementById("hubWelcomeSub").textContent = `${currentUser.fboId} · ${currentUser.workingType} Shift · Tap any unlocked module to open.`;
 
   renderLiveLoginBar(liveLogin);
 
@@ -1168,6 +1269,12 @@ function initWorkspace(teamRoster, liveLogin) {
     document.getElementById("adminAttSelect").onchange = () => loadAttendanceModule();
     document.getElementById("adminPipeSelect").onchange = () => loadTasksPipelineModule();
     document.getElementById("adminPerfSelect").onchange = () => loadPerformanceModule();
+
+    const execFilter = document.getElementById("apmxExecFilter");
+    execFilter.innerHTML = `<option value="">All Executives</option>` + teamRoster.map(m =>
+      `<option value="${esc(m.name.toLowerCase())}">${esc(m.name)}</option>`
+    ).join("");
+
     document.getElementById("adminMatrixCard").style.display = "block";
     document.getElementById("leaveListHeading").textContent = "All Team Leave Requests (Admin Queue)";
     document.getElementById("tktListHeading").textContent = "All Team Support Tickets (Admin Inbox)";
@@ -1432,16 +1539,9 @@ function loadAcadLesson(mod) {
   hideAcadTapPlay();
   document.getElementById("acadUnmuteBtn").style.display = "none";
 
-  acWatched = 0;
-  acDuration = 0;
-  acMediaEnded = false;
-  acIdleSecs = 0;
-  pcTriggered = false;
-  pcTargetSec = 0;
+  acWatched = 0; acDuration = 0; acMediaEnded = false; acIdleSecs = 0; pcTriggered = false; pcTargetSec = 0;
   try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
-  ytPlayer = null;
-  bunnyPlayer = null;
-  bunnyPlaying = false;
+  ytPlayer = null; bunnyPlayer = null; bunnyPlaying = false;
 
   const isDone = acCompleted.includes(mod.id);
   const type = mod.contentType;
@@ -1494,7 +1594,6 @@ function loadAcadLesson(mod) {
 
   acInterval = setInterval(() => {
     if (!acActiveMod || pcTimer) return;
-
     if (acDuration <= 0) {
       try {
         if (ytPlayer && ytPlayer.getDuration) { const d = ytPlayer.getDuration(); if (d > 0) acDuration = d; }
@@ -1517,16 +1616,10 @@ function loadAcadLesson(mod) {
 
     const active = playing && !document.hidden;
     if (active) {
-      acIdleSecs = 0;
-      hideAcadTapPlay();
-      acWatched++;
-
+      acIdleSecs = 0; hideAcadTapPlay(); acWatched++;
       if (!pcTriggered && !acMediaEnded && !isDone && acDuration >= 25) {
         if (!pcTargetSec) pcTargetSec = Math.max(15, Math.floor(acDuration * 0.5));
-        if (acWatched >= pcTargetSec) {
-          triggerPresenceCheck();
-          return;
-        }
+        if (acWatched >= pcTargetSec) { triggerPresenceCheck(); return; }
       }
     } else if (!document.hidden && !acMediaEnded && type === "VIDEO") {
       const st = ytPlayer && ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
@@ -1548,47 +1641,34 @@ function onAcadMediaEnded() {
     restartAcadMedia();
     return;
   }
-  acMediaEnded = true;
-  hideAcadTapPlay();
+  acMediaEnded = true; hideAcadTapPlay();
   document.getElementById("acadStatusTxt").textContent = "✓ Finished";
   document.getElementById("acadStatusTxt").style.color = "var(--ok)";
   unlockAcadQuizButton("Finished! Take Quiz & Submit Learning ➔");
 }
 
 function restartAcadMedia() {
-  acWatched = 0;
-  acMediaEnded = false;
-  pcTriggered = false;
-  pcTargetSec = 0;
-  hideAcadTapPlay();
+  acWatched = 0; acMediaEnded = false; pcTriggered = false; pcTargetSec = 0; hideAcadTapPlay();
   try {
     if (ytPlayer && ytPlayer.seekTo) { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); }
     else if (bunnyPlayer) { bunnyPlayer.setCurrentTime(0); bunnyPlayer.play(); }
-    else {
-      const aud = document.getElementById("acadHtmlAudio");
-      if (aud) { aud.currentTime = 0; aud.play(); }
-    }
+    else { const aud = document.getElementById("acadHtmlAudio"); if (aud) { aud.currentTime = 0; aud.play(); } }
   } catch (e) {}
 }
 
 document.getElementById("acadTapPlayBtn").onclick = () => {
-  hideAcadTapPlay();
-  acIdleSecs = 0;
+  hideAcadTapPlay(); acIdleSecs = 0;
   try {
     if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
     else if (bunnyPlayer) bunnyPlayer.play();
-    else {
-      const aud = document.getElementById("acadHtmlAudio");
-      if (aud) aud.play();
-    }
+    else { const aud = document.getElementById("acadHtmlAudio"); if (aud) aud.play(); }
   } catch (e) {}
 };
 
 function mountAcadMedia(mod) {
   const card = document.getElementById("acadMediaCard");
   const mount = document.getElementById("acadMediaMount");
-  card.className = "video-card";
-  mount.innerHTML = "";
+  card.className = "video-card"; mount.innerHTML = "";
 
   const driveId = (String(mod.mediaSource || "").match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/) || [])[1];
   const ytId = (String(mod.mediaSource || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
@@ -1603,33 +1683,16 @@ function mountAcadMedia(mod) {
   if (mod.contentType === "AUDIO") {
     card.classList.add("audio-mode");
     const audioSrc = driveId ? `https://drive.google.com/uc?export=open&id=${driveId}` : mod.mediaSource;
-    mount.innerHTML = `
-      <div style="font-size:38px;margin-bottom:8px">🎧</div>
-      <div style="font-weight:800;font-size:15px;margin-bottom:12px">${esc(mod.title)}</div>
-      <audio id="acadHtmlAudio" controls controlsList="nodownload noplaybackrate" preload="metadata" style="width:100%;max-width:460px">
-        <source src="${esc(audioSrc)}">
-      </audio>
-    `;
+    mount.innerHTML = `<div style="font-size:38px;margin-bottom:8px">🎧</div><div style="font-weight:800;font-size:15px;margin-bottom:12px">${esc(mod.title)}</div><audio id="acadHtmlAudio" controls controlsList="nodownload noplaybackrate" preload="metadata" style="width:100%;max-width:460px"><source src="${esc(audioSrc)}"></audio>`;
     const aud = document.getElementById("acadHtmlAudio");
     let maxHeard = 0;
     aud.addEventListener("timeupdate", () => { if (!aud.seeking && aud.currentTime > maxHeard) maxHeard = aud.currentTime; });
     aud.addEventListener("seeking", () => {
       if (!acCompleted.includes(mod.id) && aud.currentTime > maxHeard + 1.5) {
-        aud.currentTime = maxHeard;
-        showToast("Forward skipping is disabled during training.");
+        aud.currentTime = maxHeard; showToast("Forward skipping is disabled during training.");
       }
     });
     aud.addEventListener("ended", onAcadMediaEnded);
-    aud.addEventListener("error", () => {
-      if (driveId) {
-        mount.innerHTML = `
-          <div style="font-size:34px;margin-bottom:6px">🎧</div>
-          <div style="font-weight:800;margin-bottom:10px">Listen to the complete audio track</div>
-          <iframe src="https://drive.google.com/file/d/${driveId}/preview" style="position:relative;width:100%;height:84px;border-radius:10px"></iframe>
-        `;
-        setTimeout(() => { if (acActiveMod && acActiveMod.id === mod.id) onAcadMediaEnded(); }, Math.max(30, Number(mod.minSeconds || 60)) * 1000);
-      }
-    }, true);
     return;
   }
 
@@ -1645,8 +1708,7 @@ function mountAcadMedia(mod) {
             setTimeout(() => {
               try {
                 if (ytPlayer && ytPlayer.getPlayerState() !== 1) {
-                  ytPlayer.mute();
-                  ytPlayer.playVideo();
+                  ytPlayer.mute(); ytPlayer.playVideo();
                   const ub = document.getElementById("acadUnmuteBtn");
                   ub.style.display = "block";
                   ub.onclick = () => { try { ytPlayer.unMute(); } catch (x) {} ub.style.display = "none"; };
@@ -1654,10 +1716,7 @@ function mountAcadMedia(mod) {
               } catch (x) {}
             }, 1800);
           },
-          onStateChange: e => {
-            if (e.data === 1) { hideAcadTapPlay(); acIdleSecs = 0; }
-            if (e.data === 0) onAcadMediaEnded();
-          }
+          onStateChange: e => { if (e.data === 1) { hideAcadTapPlay(); acIdleSecs = 0; } if (e.data === 0) onAcadMediaEnded(); }
         }
       });
     };
@@ -1666,9 +1725,7 @@ function mountAcadMedia(mod) {
       const prev = window.onYouTubeIframeAPIReady;
       window.onYouTubeIframeAPIReady = () => { prev && prev(); initYt(); };
       if (!document.getElementById("ytapi")) {
-        const s = document.createElement("script");
-        s.id = "ytapi"; s.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(s);
+        const s = document.createElement("script"); s.id = "ytapi"; s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
       }
     }
     return;
@@ -1688,25 +1745,18 @@ function mountAcadMedia(mod) {
 }
 
 function triggerPresenceCheck() {
-  pcTriggered = true;
-  pcDeadline = Date.now() + PC_SECS * 1000;
-  exitAcadFullscreen();
+  pcTriggered = true; pcDeadline = Date.now() + PC_SECS * 1000; exitAcadFullscreen();
   try {
     if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
     else if (bunnyPlayer) bunnyPlayer.pause();
     else { const aud = document.getElementById("acadHtmlAudio"); if (aud) aud.pause(); }
   } catch (e) {}
-
   document.getElementById("pcModal").classList.add("open");
   pcTimer = setInterval(() => {
     const left = Math.max(0, Math.ceil((pcDeadline - Date.now()) / 1000));
     document.getElementById("pcSec").textContent = left + "s";
     document.getElementById("pcRing").style.strokeDashoffset = 327 * (1 - left / PC_SECS);
-    if (left <= 0) {
-      closePresenceCheck();
-      showToast("Presence check missed! Lesson restarted from beginning.");
-      restartAcadMedia();
-    }
+    if (left <= 0) { closePresenceCheck(); showToast("Presence check missed! Lesson restarted."); restartAcadMedia(); }
   }, 250);
 }
 function closePresenceCheck() { clearInterval(pcTimer); pcTimer = null; document.getElementById("pcModal").classList.remove("open"); }
@@ -1725,10 +1775,7 @@ document.addEventListener("visibilitychange", () => {
     try {
       if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) { acResumeOnShow = true; ytPlayer.pauseVideo(); }
       else if (bunnyPlayer && bunnyPlaying) { acResumeOnShow = true; bunnyPlayer.pause(); }
-      else {
-        const aud = document.getElementById("acadHtmlAudio");
-        if (aud && !aud.paused) { acResumeOnShow = true; aud.pause(); }
-      }
+      else { const aud = document.getElementById("acadHtmlAudio"); if (aud && !aud.paused) { acResumeOnShow = true; aud.pause(); } }
     } catch (e) {}
   } else if (acResumeOnShow && !pcTimer) {
     acResumeOnShow = false;
@@ -1742,24 +1789,17 @@ document.addEventListener("visibilitychange", () => {
 
 document.getElementById("acadOpenQuizBtn").onclick = () => {
   exitAcadFullscreen();
-  const qBox = document.getElementById("acadQuizBox");
-  qBox.classList.add("show");
+  const qBox = document.getElementById("acadQuizBox"); qBox.classList.add("show");
   document.getElementById("acadRefLabel").textContent = acActiveMod.reflectionPrompt || "Is module se aapne kya sikha?";
   const qs = acActiveMod.questions || [];
   document.getElementById("acadQuestionsList").innerHTML = qs.length
-    ? qs.map(q => `
-        <div class="q-card">
-          <div style="font-size:14px;font-weight:800;margin-bottom:8px">Q${esc(q.qNo)}. ${esc(q.question)}</div>
-          ${["A","B","C","D"].filter(k => q.options[k]).map(k => `<label class="opt-lbl"><input type="radio" name="acq_${esc(q.qNo)}" value="${k}"><span><b>${k})</b> ${esc(q.options[k])}</span></label>`).join("")}
-        </div>
-      `).join("")
+    ? qs.map(q => `<div class="q-card"><div style="font-size:14px;font-weight:800;margin-bottom:8px">Q${esc(q.qNo)}. ${esc(q.question)}</div>${["A","B","C","D"].filter(k => q.options[k]).map(k => `<label class="opt-lbl"><input type="radio" name="acq_${esc(q.qNo)}" value="${k}"><span><b>${k})</b> ${esc(q.options[k])}</span></label>`).join("")}</div>`).join("")
     : `<p style="font-size:13px;color:var(--mute)">Write your key learnings below to complete this module.</p>`;
   qBox.scrollIntoView({ behavior: "smooth" });
 };
 
 document.getElementById("acadSubmitQuizBtn").onclick = async () => {
-  const qs = acActiveMod.questions || [];
-  const quizAnswers = {};
+  const qs = acActiveMod.questions || []; const quizAnswers = {};
   for (let i = 0; i < qs.length; i++) {
     const sel = document.querySelector(`input[name="acq_${qs[i].qNo}"]:checked`);
     if (!sel) return showToast(`Please answer Question ${qs[i].qNo}.`);
@@ -1769,48 +1809,27 @@ document.getElementById("acadSubmitQuizBtn").onclick = async () => {
   if (reflection.length < 15 || reflection.split(/\s+/).filter(Boolean).length < 3 || /(.)\1{4,}/.test(reflection)) {
     return showToast("Please write at least 3 meaningful words about what you learned.");
   }
-
-  const btn = document.getElementById("acadSubmitQuizBtn");
-  const errBox = document.getElementById("acadQuizErr");
-  btn.disabled = true;
-  btn.textContent = "Submitting & Saving…";
-  errBox.style.display = "none";
-
+  const btn = document.getElementById("acadSubmitQuizBtn"); const errBox = document.getElementById("acadQuizErr");
+  btn.disabled = true; btn.textContent = "Submitting & Saving…"; errBox.style.display = "none";
   try {
     const data = await apiCall({ action: "SUBMIT_MODULE", moduleId: acActiveMod.id, quizAnswers, reflection });
-    if (!data.success) {
-      errBox.textContent = data.message || "Submission failed.";
-      errBox.style.display = "block";
-      return;
-    }
-    acCompleted = data.completedIds || acCompleted;
-    acResponses = data.responses || acResponses;
-    updateAcadProgress();
-    renderAcadSidebar();
-    showToast(data.message);
-
+    if (!data.success) { errBox.textContent = data.message || "Submission failed."; errBox.style.display = "block"; return; }
+    acCompleted = data.completedIds || acCompleted; acResponses = data.responses || acResponses;
+    updateAcadProgress(); renderAcadSidebar(); showToast(data.message);
     if (data.allDone) {
-      clearInterval(acInterval);
-      document.getElementById("acadDoneBanner").style.display = "block";
+      clearInterval(acInterval); document.getElementById("acadDoneBanner").style.display = "block";
       if (isAdminUser() && data.pdfUrl && String(data.pdfUrl).startsWith("http")) {
-        const link = document.getElementById("acadPdfLink");
-        link.href = data.pdfUrl;
-        link.style.display = "inline-flex";
+        const link = document.getElementById("acadPdfLink"); link.href = data.pdfUrl; link.style.display = "inline-flex";
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       const nextMod = acModules.find(m => !acCompleted.includes(m.id));
       if (nextMod) loadAcadLesson(nextMod);
     }
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Submit Quiz & Unlock Next Module ➔";
-  }
+  } finally { btn.disabled = false; btn.textContent = "Submit Quiz & Unlock Next Module ➔"; }
 };
 
-/* =========================================================
-   MODULE 3: ATTENDANCE, STRIKES & BUTTON-TRIGGERED LEAVE
-   ========================================================= */
+/* ATTENDANCE */
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 document.getElementById("prevMonthBtn").onclick = () => { calMonth--; if (calMonth < 1) { calMonth = 12; calYear--; } loadAttendanceModule(); };
 document.getElementById("nextMonthBtn").onclick = () => { calMonth++; if (calMonth > 12) { calMonth = 1; calYear++; } loadAttendanceModule(); };
@@ -1819,47 +1838,34 @@ async function loadAttendanceModule() {
   document.getElementById("monthLabel").textContent = `${MONTH_NAMES[calMonth - 1]} ${calYear}`;
   const grid = document.getElementById("calendarGrid");
   grid.innerHTML = Array(35).fill('<div class="sk" style="height:52px"></div>').join("");
-
   const targetFboId = isAdminUser() ? document.getElementById("adminAttSelect").value : currentUser.fboId;
   try {
     const data = await apiCall({ action: "GET_ATTENDANCE", targetFboId, year: calYear, month: calMonth });
     if (!data.success) return;
-
     const reqHrs = String(data.workingType).toLowerCase().includes("part") ? "04:00 hrs/day" : "07:00 hrs/day";
     document.getElementById("attSubtitle").textContent = `Shift Target: ${data.workingType} (${reqHrs}) · Group: ${data.groupName}`;
-
     const st = data.strikeInfo || { strikes: "0", consistentWeeks: "0", status: "Good Standing" };
     document.getElementById("strikeHeadline").textContent = `Attendance Strikes: ${st.strikes} · Consistent Weeks: ${st.consistentWeeks}`;
     const stBadge = document.getElementById("strikeStatusBadge");
-    stBadge.textContent = st.status;
-    stBadge.className = "pill " + (Number(st.strikes) > 0 ? "p-bad" : "p-ok");
-
+    stBadge.textContent = st.status; stBadge.className = "pill " + (Number(st.strikes) > 0 ? "p-bad" : "p-ok");
     document.getElementById("kpiP").textContent = data.summary.P || 0;
     document.getElementById("kpiH").textContent = data.summary.H || 0;
     document.getElementById("kpiA").textContent = data.summary.A || 0;
     document.getElementById("kpiLH").textContent = (data.summary.L || 0) + (data.summary.HD || 0);
     document.getElementById("kpiWO").textContent = data.summary.WO || 0;
     document.getElementById("kpiPct").textContent = (data.attendancePct || 0) + "%";
-
     renderCalendarCells(data.days || []);
     renderLeaveRequests(data.leaves || []);
   } catch (e) {}
 }
 
 function renderCalendarCells(days) {
-  const grid = document.getElementById("calendarGrid");
-  grid.innerHTML = "";
+  const grid = document.getElementById("calendarGrid"); grid.innerHTML = "";
   if (!days.length) return;
-  for (let e = 0; e < days[0].weekday; e++) {
-    const blank = document.createElement("div");
-    blank.className = "cal-cell empty";
-    grid.appendChild(blank);
-  }
+  for (let e = 0; e < days[0].weekday; e++) { const b = document.createElement("div"); b.className = "cal-cell empty"; grid.appendChild(b); }
   let autoSel = null;
   days.forEach(d => {
-    const cell = document.createElement("button");
-    cell.type = "button";
-    cell.className = "cal-cell";
+    const cell = document.createElement("button"); cell.type = "button"; cell.className = "cal-cell";
     const lbl = d.code === "UPCOMING" ? "—" : (d.code === "PENDING" ? "•" : d.code);
     const hrs = (d.netLogin && d.netLogin !== "-" && d.netLogin !== "00:00:00") ? d.netLogin.slice(0, 5) + "h" : "";
     cell.innerHTML = `<span class="cal-day">${d.day}</span><span class="cal-pill st-${d.code}">${lbl}</span><span class="cal-hrs">${hrs}</span>`;
@@ -1876,9 +1882,7 @@ function selectDayDetail(d, cellEl) {
   if (cellEl) cellEl.classList.add("selected");
   document.getElementById("ddDateTitle").textContent = `${d.date} · ${CODE_NAMES[d.code] || d.code}`;
   document.getElementById("ddShiftInfo").textContent = String(d.workingType).toLowerCase().includes("part") ? "Shift Rule: Part-Time (04:00:00 target)" : "Shift Rule: Full-Time (07:00:00 target)";
-  const pill = document.getElementById("ddStatusPill");
-  pill.textContent = d.code;
-  pill.className = `cal-pill st-${d.code}`;
+  const pill = document.getElementById("ddStatusPill"); pill.textContent = d.code; pill.className = `cal-pill st-${d.code}`;
   document.getElementById("ddNetLogin").textContent = d.netLogin || "-";
   document.getElementById("ddTotalLogin").textContent = d.totalLogin || "-";
   document.getElementById("ddBreak").textContent = d.totalBreak || "-";
@@ -1891,47 +1895,25 @@ document.getElementById("submitLeaveBtn").onclick = async () => {
   const leaveType = document.getElementById("leaveTypeInp").value;
   const reason = document.getElementById("leaveReasonInp").value.trim();
   if (!leaveDate || !reason) return showToast("Please select a valid date (48h advance) and enter reason.");
-
-  const btn = document.getElementById("submitLeaveBtn");
-  btn.disabled = true;
+  const btn = document.getElementById("submitLeaveBtn"); btn.disabled = true;
   try {
     const data = await apiCall({ action: "APPLY_LEAVE", leaveDate, leaveType, reason });
     showToast(data.message);
-    if (data.success) {
-      document.getElementById("leaveReasonInp").value = "";
-      closeModal("leaveModal");
-      loadAttendanceModule();
-    }
+    if (data.success) { document.getElementById("leaveReasonInp").value = ""; closeModal("leaveModal"); loadAttendanceModule(); }
   } finally { btn.disabled = false; }
 };
 
 function renderLeaveRequests(leaves) {
   if (!isAdminUser()) leaves = (leaves || []).filter(l => String(l.fboId) === String(currentUser.fboId));
   const box = document.getElementById("leaveRequestsList");
-  if (!leaves.length) {
-    box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No leave requests recorded.</p>`;
-    return;
-  }
+  if (!leaves.length) { box.innerHTML = `<p style="font-size:13px;color:var(--mute)">No leave requests recorded.</p>`; return; }
   box.innerHTML = leaves.map(l => {
     const cls = l.status === "Approved" ? "p-ok" : (l.status === "Rejected" ? "p-bad" : "p-warn");
     const adminBtns = (isAdminUser() && l.status === "Pending")
-      ? `<div style="display:flex;gap:8px;margin-top:8px">
-           <button type="button" class="btn-sm btn-ok" onclick="decideLeave('${esc(l.ticketId)}','Approved')">Approve</button>
-           <button type="button" class="btn-sm btn-bad" onclick="decideLeave('${esc(l.ticketId)}','Rejected')">Reject</button>
-         </div>`
-      : "";
-    return `
-      <div class="list-item">
-        <div class="li-top"><b>${esc(l.name)} · ${esc(l.leaveDate)} (${esc(l.leaveType)})</b><span class="pill ${cls}">${esc(l.status)}</span></div>
-        <div style="font-size:12px;color:var(--mute)">ID: ${esc(l.ticketId)} · Applied: ${esc(l.submittedAt)}</div>
-        <div style="font-size:13px;margin-top:4px">${esc(l.reason)}</div>
-        ${l.adminRemark ? `<div style="font-size:12px;color:var(--pri);margin-top:4px"><b>Admin Note:</b> ${esc(l.adminRemark)}</div>` : ""}
-        ${adminBtns}
-      </div>
-    `;
+      ? `<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn-sm btn-ok" onclick="decideLeave('${esc(l.ticketId)}','Approved')">Approve</button><button type="button" class="btn-sm btn-bad" onclick="decideLeave('${esc(l.ticketId)}','Rejected')">Reject</button></div>` : "";
+    return `<div class="list-item"><div class="li-top"><b>${esc(l.name)} · ${esc(l.leaveDate)} (${esc(l.leaveType)})</b><span class="pill ${cls}">${esc(l.status)}</span></div><div style="font-size:12px;color:var(--mute)">ID: ${esc(l.ticketId)} · Applied: ${esc(l.submittedAt)}</div><div style="font-size:13px;margin-top:4px">${esc(l.reason)}</div>${l.adminRemark ? `<div style="font-size:12px;color:var(--pri);margin-top:4px"><b>Admin Note:</b> ${esc(l.adminRemark)}</div>` : ""}${adminBtns}</div>`;
   }).join("");
 }
-
 window.decideLeave = function (ticketId, decision) {
   openAdminPrompt(`${decision} Leave (${ticketId})`, "Add optional remark for the executive:", async remark => {
     const data = await apiCall({ action: "DECIDE_LEAVE", ticketId, decision, remark });
@@ -1940,13 +1922,9 @@ window.decideLeave = function (ticketId, decision) {
   });
 };
 
-/* =========================================================
-   MODULE 4: TASKS & ACTIVE-ONLY PIPELINE
-   ========================================================= */
+/* TASKS & PIPELINE */
 const DEAD_LEAD = /not\s*interested|reject|not\s*selected|declin|dropped|\bdead\b/i;
-function isActiveLead(c) {
-  return !DEAD_LEAD.test([c.currentStage, c.result, c.latestRemark, c.assessment, c.onboarding, c.closing].join(" | "));
-}
+function isActiveLead(c) { return !DEAD_LEAD.test([c.currentStage, c.result, c.latestRemark, c.assessment, c.onboarding, c.closing].join(" | ")); }
 
 async function loadTasksPipelineModule() {
   const targetFboId = isAdminUser() ? document.getElementById("adminPipeSelect").value : currentUser.fboId;
@@ -1962,7 +1940,6 @@ async function loadTasksPipelineModule() {
     document.getElementById("tkAftD1").textContent = t.afterD1Pending || 0;
     document.getElementById("tkPreD2").textContent = t.preD2Pending || 0;
     document.getElementById("tkClose").textContent = t.closingPending || 0;
-
     const all = data.candidates || [];
     cachedPipeList = all.filter(isActiveLead);
     const hid = (data.hiddenNotInterestedCount || 0) + (all.length - cachedPipeList.length);
@@ -1970,55 +1947,27 @@ async function loadTasksPipelineModule() {
     renderPipelineList();
   } catch (e) {}
 }
-
 document.getElementById("pipeFilterInp").oninput = renderPipelineList;
 document.getElementById("pipeStageChips").onclick = e => {
-  const btn = e.target.closest(".stab");
-  if (!btn) return;
+  const btn = e.target.closest(".stab"); if (!btn) return;
   document.querySelectorAll("#pipeStageChips .stab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  activePipeStage = btn.dataset.pstage || "";
-  renderPipelineList();
+  btn.classList.add("active"); activePipeStage = btn.dataset.pstage || ""; renderPipelineList();
 };
-
 function renderPipelineList() {
   const q = document.getElementById("pipeFilterInp").value.trim().toLowerCase();
   const filtered = cachedPipeList.filter(c => {
-    const st = String(c.currentStage || "").toLowerCase();
-    const nm = String(c.candidateName || "").toLowerCase();
-    const rm = String(c.latestRemark || "").toLowerCase();
+    const st = String(c.currentStage || "").toLowerCase(), nm = String(c.candidateName || "").toLowerCase(), rm = String(c.latestRemark || "").toLowerCase();
     if (activePipeStage && !st.includes(activePipeStage)) return false;
     if (q && !nm.includes(q) && !st.includes(q) && !rm.includes(q)) return false;
     return true;
   });
   document.getElementById("pipeCount").textContent = filtered.length;
   const box = document.getElementById("pipelineCardsList");
-  if (!filtered.length) {
-    box.innerHTML = `<p style="font-size:13px;color:var(--mute);padding:12px 0">No active leads matching filter.</p>`;
-    return;
-  }
-  box.innerHTML = filtered.slice(0, 90).map(c => `
-    <div class="pipe-card">
-      <div class="li-top">
-        <div><b style="font-size:15px">${esc(c.candidateName)}</b> <span style="font-size:12px;color:var(--mute);margin-left:6px">Lead: ${esc(c.leadDate)}</span></div>
-        <span class="pill p-gold">${esc(c.currentStage)}</span>
-      </div>
-      ${c.latestRemark ? `<div style="font-size:12.5px;color:var(--pri);margin-top:3px"><b>Remark:</b> ${esc(c.latestRemark)}</div>` : ""}
-      <div class="stepper">
-        <div class="st-box">Assessment<span>${esc(c.assessment)}</span></div>
-        <div class="st-box">Result<span>${esc(c.result)}</span></div>
-        <div class="st-box">Onboarding<span>${esc(c.onboarding)}</span></div>
-        <div class="st-box">Day 1<span>${esc(c.day1)}</span></div>
-        <div class="st-box">Day 2<span>${esc(c.day2)}</span></div>
-        <div class="st-box">Closing<span>${esc(c.closing)}</span></div>
-      </div>
-    </div>
-  `).join("");
+  if (!filtered.length) { box.innerHTML = `<p style="font-size:13px;color:var(--mute);padding:12px 0">No active leads matching filter.</p>`; return; }
+  box.innerHTML = filtered.slice(0, 90).map(c => `<div class="pipe-card"><div class="li-top"><div><b style="font-size:15px">${esc(c.candidateName)}</b> <span style="font-size:12px;color:var(--mute);margin-left:6px">Lead: ${esc(c.leadDate)}</span></div><span class="pill p-gold">${esc(c.currentStage)}</span></div>${c.latestRemark ? `<div style="font-size:12.5px;color:var(--pri);margin-top:3px"><b>Remark:</b> ${esc(c.latestRemark)}</div>` : ""}<div class="stepper"><div class="st-box">Assessment<span>${esc(c.assessment)}</span></div><div class="st-box">Result<span>${esc(c.result)}</span></div><div class="st-box">Onboarding<span>${esc(c.onboarding)}</span></div><div class="st-box">Day 1<span>${esc(c.day1)}</span></div><div class="st-box">Day 2<span>${esc(c.day2)}</span></div><div class="st-box">Closing<span>${esc(c.closing)}</span></div></div></div>`).join("");
 }
 
-/* =========================================================
-   MODULE 5: FORM TRACKERS & ANTI-CHEAT SEARCH
-   ========================================================= */
+/* FORMS */
 async function loadFormsModule(searchQuery) {
   try {
     const data = await apiCall({ action: "GET_FORMS_SEARCH", searchQuery });
@@ -2032,46 +1981,50 @@ async function loadFormsModule(searchQuery) {
     if (searchQuery && searchQuery.trim().length >= 2) renderGlobalSearchMatches(data.globalMatches || [], isAdminUser() && data.isAdmin);
   } catch (e) {}
 }
-
 document.getElementById("formSubTabs").onclick = e => {
-  const btn = e.target.closest(".stab");
-  if (!btn) return;
+  const btn = e.target.closest(".stab"); if (!btn) return;
   document.querySelectorAll("#formSubTabs .stab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  activeFormTab = btn.dataset.ftab;
-  renderMyFormsTable();
+  btn.classList.add("active"); activeFormTab = btn.dataset.ftab; renderMyFormsTable();
 };
-
 function renderMyFormsTable() {
   const rows = cachedFormsData[activeFormTab] || [];
-  const tbody = document.getElementById("myFormsTableBody");
-  tbody.innerHTML = rows.length
+  document.getElementById("myFormsTableBody").innerHTML = rows.length
     ? rows.map(r => `<tr><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill p-ok">${esc(r.employee)}</span></td></tr>`).join("")
     : `<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:20px">No records found under your name in this category.</td></tr>`;
 }
-
 document.getElementById("globalSearchBtn").onclick = () => {
   const q = document.getElementById("globalSearchInp").value.trim();
   if (q.length < 2) return showToast("Enter at least 2 characters to search.");
   document.getElementById("globalSearchResults").innerHTML = `<p style="font-size:13px;color:var(--mute)">Searching across all company trackers…</p>`;
   loadFormsModule(q);
 };
-
 function renderGlobalSearchMatches(matches, isAdmin) {
-  const box = document.getElementById("globalSearchResults");
-  box.innerHTML = matches.length
+  document.getElementById("globalSearchResults").innerHTML = matches.length
     ? `<div class="tbl-wrap"><table><thead><tr><th>Stage</th><th>Timestamp</th><th>Applicant Name</th><th>Submitted By</th><th>Contact (${isAdmin ? "Full" : "Masked"})</th><th>Email (${isAdmin ? "Full" : "Masked"})</th></tr></thead><tbody>${matches.map(m => `<tr><td><span class="pill p-info">${esc(m.stage)}</span></td><td>${esc(m.timestamp)}</td><td><b>${esc(m.applicantName)}</b></td><td><span class="pill p-gold">${esc(m.submittedBy)}</span></td><td>${esc(m.phone)}</td><td>${esc(m.email)}</td></tr>`).join("")}</tbody></table></div>`
     : `<p style="font-size:13px;color:var(--mute)">No matching applicant found across company logs.</p>`;
 }
 
-/* =========================================================
-   MODULE 6: PERFORMANCE, WEEKLY/MONTHLY/TOTAL SESSIONS & FLAGS
-   ========================================================= */
+/* PERFORMANCE + TODAY'S LIVE EXEC + MERGED ADMIN APMX */
 async function loadPerformanceModule() {
   const targetFboId = isAdminUser() ? document.getElementById("adminPerfSelect").value : currentUser.fboId;
   try {
     const data = await apiCall({ action: "GET_PERFORMANCE", targetFboId });
     if (!data.success) return;
+
+    cachedTeamTodayExec = Array.isArray(data.teamTodayExec) ? data.teamTodayExec : [];
+    const te = data.todayExec || {};
+    document.getElementById("tecTargetName").textContent = `${te.name || data.targetName || ""}`;
+    document.getElementById("tecPriority").textContent = te.priorityTask || "-";
+    document.getElementById("tecTag").textContent = te.tag || "-";
+    document.getElementById("tecAch").textContent = te.achievement || "0%";
+    document.getElementById("tecCalls").textContent = te.calls != null ? te.calls : 0;
+    document.getElementById("tecDetails").textContent = te.details != null ? te.details : 0;
+    document.getElementById("tecAss").textContent = te.assessment != null ? te.assessment : 0;
+    document.getElementById("tecOnb").textContent = te.onboarding != null ? te.onboarding : 0;
+    document.getElementById("tecPreD1").textContent = te.preD1 != null ? te.preD1 : 0;
+    document.getElementById("tecAftD1").textContent = te.afterD1 != null ? te.afterD1 : 0;
+    document.getElementById("tecPreD2").textContent = te.preD2 != null ? te.preD2 : 0;
+    document.getElementById("tecCloseScore").textContent = `${te.closing != null ? te.closing : 0} · ${te.score != null ? te.score : 0}`;
 
     cachedFunnels = data.funnels || { weekly: {}, monthly: {}, total: {} };
     renderSessionsFunnel();
@@ -2086,8 +2039,7 @@ async function loadPerformanceModule() {
     document.getElementById("flagHeadline").textContent = `Performance Flags: 🔴 ${fl.activeFlags} · ${fl.currentStatus} (${fl.governanceAction})`;
     document.getElementById("flagRuleSub").textContent = bd.ruleNote;
     const badge = document.getElementById("flagBandBadge");
-    badge.textContent = `${bd.icon} ${bd.band}`;
-    badge.className = `pill p-${bd.color}`;
+    badge.textContent = `${bd.icon} ${bd.band}`; badge.className = `pill p-${bd.color}`;
 
     const sk = data.skillCoach || {};
     document.getElementById("convPctsList").innerHTML = (sk.conversionPcts || []).map(p =>
@@ -2099,21 +2051,60 @@ async function loadPerformanceModule() {
       ? rems.map(r => `<div class="list-item"><b style="color:var(--pri);font-size:13px">${esc(r.area)}</b><div style="font-size:13px;margin-top:2px">${esc(r.advice)}</div></div>`).join("")
       : `<p style="font-size:13px;color:var(--mute)">No skill leak remarks for this period.</p>`;
 
-    if (isAdminUser() && data.isAdmin && Array.isArray(data.adminTeamMatrix)) {
-      document.getElementById("adminMatrixBody").innerHTML = data.adminTeamMatrix.map(m =>
-        `<tr><td>${esc(m.date)}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.totalCalls)}</td><td>${esc(m.assAllotted)}</td><td>${esc(m.assCompleted)}</td><td>${esc(m.assSelected)}</td><td><b>${esc(m.onboardings)}</b></td><td><span class="pill ${m.attendance === "P" ? "p-ok" : "p-bad"}">${esc(m.attendance)}</span></td><td>${esc(m.lateLogin)}</td></tr>`
-      ).join("");
+    if (isAdminUser() && data.isAdmin) {
+      cachedAdminMergedReport = Array.isArray(data.adminMergedReport) ? data.adminMergedReport : [];
+      renderAdminMergedMatrix();
     }
   } catch (e) {}
 }
 
+document.getElementById("apmxDateFilter").onchange = renderAdminMergedMatrix;
+document.getElementById("apmxExecFilter").onchange = renderAdminMergedMatrix;
+document.getElementById("apmxResetBtn").onclick = () => {
+  document.getElementById("apmxDateFilter").value = "";
+  document.getElementById("apmxExecFilter").value = "";
+  renderAdminMergedMatrix();
+};
+
+function renderAdminMergedMatrix() {
+  const dateVal = document.getElementById("apmxDateFilter").value;
+  const execVal = document.getElementById("apmxExecFilter").value;
+
+  const filtered = cachedAdminMergedReport.filter(r => {
+    if (dateVal && r.isoDate !== dateVal) return false;
+    if (execVal && String(r.name || "").toLowerCase() !== execVal) return false;
+    return true;
+  });
+
+  document.getElementById("apmxRowCount").textContent = `${filtered.length} Records`;
+  document.getElementById("adminMatrixBody").innerHTML = filtered.length
+    ? filtered.slice(0, 200).map(m => `
+        <tr>
+          <td>${esc(m.date)}</td>
+          <td><b>${esc(m.name)}</b></td>
+          <td><b>${esc(m.totalCalls)}</b></td>
+          <td>${esc(m.details)}</td>
+          <td>${esc(m.assAllotted)}</td>
+          <td>${esc(m.assCompleted)}</td>
+          <td>${esc(m.assSelected)}</td>
+          <td><b>${esc(m.onboardings)}</b></td>
+          <td>${esc(m.preD1)}</td>
+          <td>${esc(m.afterD1)}</td>
+          <td>${esc(m.preD2)}</td>
+          <td>${esc(m.closing)}</td>
+          <td><b>${esc(m.score)}</b></td>
+          <td>${esc(m.achievement)}</td>
+          <td><span class="pill ${m.attendance === "P" ? "p-ok" : "p-bad"}">${esc(m.attendance)}</span></td>
+          <td>${esc(m.lateLogin)}</td>
+        </tr>
+      `).join("")
+    : `<tr><td colspan="16" style="text-align:center;color:var(--mute);padding:20px">No matching report rows for the selected filter.</td></tr>`;
+}
+
 document.getElementById("funnelPeriodTabs").onclick = e => {
-  const btn = e.target.closest(".stab");
-  if (!btn) return;
+  const btn = e.target.closest(".stab"); if (!btn) return;
   document.querySelectorAll("#funnelPeriodTabs .stab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  activeFunnelPeriod = btn.dataset.period;
-  renderSessionsFunnel();
+  btn.classList.add("active"); activeFunnelPeriod = btn.dataset.period; renderSessionsFunnel();
 };
 
 function renderSessionsFunnel() {
@@ -2129,64 +2120,38 @@ function renderSessionsFunnel() {
     { lbl: "7. Session 3 (S3)", val: f.s3 || 0, sub: pct(f.s3, f.s2), hi: true },
     { lbl: "8. Billing Done", val: f.billing || 0, sub: pct(f.billing, f.s3), hi: true }
   ];
-  document.getElementById("sessionsFunnelGrid").innerHTML = cards.map(c => `
-    <div class="f-step ${c.hi ? "highlight" : ""}">
-      <div class="f-lbl">${c.lbl}</div>
-      <div class="f-num">${c.val}</div>
-      <div class="f-conv">${c.sub}</div>
-    </div>
-  `).join("");
+  document.getElementById("sessionsFunnelGrid").innerHTML = cards.map(c => `<div class="f-step ${c.hi ? "highlight" : ""}"><div class="f-lbl">${c.lbl}</div><div class="f-num">${c.val}</div><div class="f-conv">${c.sub}</div></div>`).join("");
 }
 
-/* =========================================================
-   MODULE 7: LEADERBOARDS & WALL OF FAME
-   ========================================================= */
+/* LEADERBOARDS */
 async function loadLeaderboardModule() {
   try {
     const data = await apiCall({ action: "GET_LEADERBOARDS" });
     if (!data.success) return;
-    cachedLbData = data;
-    renderLeaderboardView();
-
+    cachedLbData = data; renderLeaderboardView();
     const wins = data.winners || [];
     document.getElementById("wallOfFameGrid").innerHTML = wins.length
       ? wins.map(w => `<div class="kpi-card" style="border-color:rgba(200,157,60,.45)"><div class="kpi-lbl">${esc(w.category)}</div><div class="kpi-val" style="font-size:17px;color:var(--gold)">🏅 ${esc(w.winner)}</div><div class="kpi-sub">${esc(w.score)} · ${esc(w.status)}</div></div>`).join("")
       : `<p style="font-size:13px;color:var(--mute)">Recognition winners will appear after weekly sync.</p>`;
   } catch (e) {}
 }
-
 document.getElementById("lbSubTabs").onclick = e => {
-  const btn = e.target.closest(".stab");
-  if (!btn) return;
+  const btn = e.target.closest(".stab"); if (!btn) return;
   document.querySelectorAll("#lbSubTabs .stab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  activeLbTab = btn.dataset.lbtab;
-  renderLeaderboardView();
+  btn.classList.add("active"); activeLbTab = btn.dataset.lbtab; renderLeaderboardView();
 };
-
 function renderLeaderboardView() {
   const board = cachedLbData[activeLbTab] || { headers: [], rows: [] };
-  const rows = board.rows || [];
-  const hdrs = board.headers || ["Rank", "Name", "Metric 1", "Metric 2", "Total"];
-
+  const rows = board.rows || []; const hdrs = board.headers || ["Rank", "Name", "Metric 1", "Metric 2", "Total"];
   const medals = ["🥇 Rank #1", "🥈 Rank #2", "🥉 Rank #3"];
-  document.getElementById("lbPodium").innerHTML = rows.slice(0, 3).map((r, idx) => `
-    <div class="pod-card ${idx === 0 ? "pod-1" : ""}">
-      <div style="font-size:13px;font-weight:800;color:var(--gold)">${medals[idx]}</div>
-      <div style="font-size:18px;font-weight:800;margin:6px 0 2px">${esc(r.name)}</div>
-      <div style="font-size:13.5px;font-weight:700;color:var(--mute)">${esc(hdrs[hdrs.length - 1] || "Score")}: ${esc(r.total)}</div>
-    </div>
-  `).join("");
-
+  document.getElementById("lbPodium").innerHTML = rows.slice(0, 3).map((r, idx) => `<div class="pod-card ${idx === 0 ? "pod-1" : ""}"><div style="font-size:13px;font-weight:800;color:var(--gold)">${medals[idx]}</div><div style="font-size:18px;font-weight:800;margin:6px 0 2px">${esc(r.name)}</div><div style="font-size:13.5px;font-weight:700;color:var(--mute)">${esc(hdrs[hdrs.length - 1] || "Score")}: ${esc(r.total)}</div></div>`).join("");
   document.getElementById("lbTableHead").innerHTML = `<tr>${hdrs.map(h => `<th>${esc(h)}</th>`).join("")}</tr>`;
   document.getElementById("lbTableBody").innerHTML = rows.length
     ? rows.map(r => `<tr><td><b>#${esc(r.rank)}</b></td><td><b>${esc(r.name)}</b></td>${r.vals.map((v, i) => `<td>${i === r.vals.length - 1 ? `<span class="pill p-gold">${esc(v)}</span>` : esc(v)}</td>`).join("")}</tr>`).join("")
     : `<tr><td colspan="${hdrs.length}" style="text-align:center;color:var(--mute);padding:20px">No leaderboard entries yet.</td></tr>`;
 }
 
-/* =========================================================
-   MODULE 8: SUPPORT TICKETS (SINGLE BUTTON + MODAL)
-   ========================================================= */
+/* SUPPORT */
 async function loadTicketsModule() {
   document.getElementById("ticketsListContainer").innerHTML = skelCards(3, 84);
   try {
@@ -2198,41 +2163,21 @@ async function loadTicketsModule() {
       ? list.map(t => {
           const cls = t.status === "Resolved" ? "p-ok" : "p-warn";
           const replyBtn = isAdminUser() && data.isAdmin ? `<div style="margin-top:8px"><button type="button" class="btn-sm btn-ok" onclick="replyTicket('${esc(t.ticketId)}')">Reply / Resolve Ticket</button></div>` : "";
-          return `
-            <div class="list-item">
-              <div class="li-top"><b>${esc(t.ticketId)} · ${esc(t.category)}</b><span class="pill ${cls}">${esc(t.status)}</span></div>
-              <div style="font-size:12px;color:var(--mute)">By: ${esc(t.name)} (${esc(t.fboId)}) · ${esc(t.createdAt)}</div>
-              <div style="font-size:14px;font-weight:700;margin-top:4px">${esc(t.subject)}</div>
-              <div style="font-size:13px;margin-top:2px">${esc(t.description)}</div>
-              ${t.adminReply ? `<div style="font-size:12.5px;color:var(--ok);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)"><b>Admin Resolution:</b> ${esc(t.adminReply)}</div>` : ""}
-              ${replyBtn}
-            </div>
-          `;
+          return `<div class="list-item"><div class="li-top"><b>${esc(t.ticketId)} · ${esc(t.category)}</b><span class="pill ${cls}">${esc(t.status)}</span></div><div style="font-size:12px;color:var(--mute)">By: ${esc(t.name)} (${esc(t.fboId)}) · ${esc(t.createdAt)}</div><div style="font-size:14px;font-weight:700;margin-top:4px">${esc(t.subject)}</div><div style="font-size:13px;margin-top:2px">${esc(t.description)}</div>${t.adminReply ? `<div style="font-size:12.5px;color:var(--ok);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)"><b>Admin Resolution:</b> ${esc(t.adminReply)}</div>` : ""}${replyBtn}</div>`;
         }).join("")
       : `<p style="font-size:13px;color:var(--mute)">No support tickets raised yet.</p>`;
   } catch (e) {}
 }
-
 document.getElementById("createTktBtn").onclick = async () => {
-  const category = document.getElementById("tktCatInp").value;
-  const subject = document.getElementById("tktSubInp").value.trim();
-  const description = document.getElementById("tktDescInp").value.trim();
+  const category = document.getElementById("tktCatInp").value, subject = document.getElementById("tktSubInp").value.trim(), description = document.getElementById("tktDescInp").value.trim();
   if (!subject || !description) return showToast("Enter subject and description.");
-
-  const btn = document.getElementById("createTktBtn");
-  btn.disabled = true;
+  const btn = document.getElementById("createTktBtn"); btn.disabled = true;
   try {
     const data = await apiCall({ action: "CREATE_TICKET", category, subject, description });
     showToast(data.message);
-    if (data.success) {
-      document.getElementById("tktSubInp").value = "";
-      document.getElementById("tktDescInp").value = "";
-      closeModal("ticketModal");
-      loadTicketsModule();
-    }
+    if (data.success) { document.getElementById("tktSubInp").value = ""; document.getElementById("tktDescInp").value = ""; closeModal("ticketModal"); loadTicketsModule(); }
   } finally { btn.disabled = false; }
 };
-
 window.replyTicket = function (ticketId) {
   openAdminPrompt(`Resolve Ticket (${ticketId})`, "Enter resolution message for the executive:", async reply => {
     const data = await apiCall({ action: "REPLY_TICKET", ticketId, status: "Resolved", reply });
@@ -2241,15 +2186,11 @@ window.replyTicket = function (ticketId) {
   });
 };
 
-/* =========================================================
-   MODULE 9: PIN UPDATE & HEARTBEAT
-   ========================================================= */
+/* PROFILE & HEARTBEAT */
 document.getElementById("savePinBtn").onclick = async () => {
-  const oldPin = document.getElementById("oldPinInp").value.trim();
-  const newPin = document.getElementById("newPinInp").value.trim();
+  const oldPin = document.getElementById("oldPinInp").value.trim(), newPin = document.getElementById("newPinInp").value.trim();
   if (!oldPin || !newPin) return showToast("Enter both current and new PIN.");
-  const btn = document.getElementById("savePinBtn");
-  btn.disabled = true;
+  const btn = document.getElementById("savePinBtn"); btn.disabled = true;
   try {
     const data = await apiCall({ action: "CHANGE_PIN", oldPin, newPin });
     showToast(data.message);
@@ -2269,37 +2210,21 @@ function startHeartbeat() {
     } catch (e) {}
   }, 15000);
 }
-
 function forceLogout(msg) {
-  clearInterval(heartbeatTimer);
-  stopAcademyMedia();
-  clearPersistedSession();
+  clearInterval(heartbeatTimer); stopAcademyMedia(); clearPersistedSession();
   try { sessionStorage.setItem("tara_logout_msg", msg); } catch (e) {}
   window.location.reload();
 }
-
-document.getElementById("logoutBtn").onclick = () => {
-  clearInterval(heartbeatTimer);
-  stopAcademyMedia();
-  clearPersistedSession();
-  window.location.reload();
-};
+document.getElementById("logoutBtn").onclick = () => { clearInterval(heartbeatTimer); stopAcademyMedia(); clearPersistedSession(); window.location.reload(); };
 
 (function () {
   try {
     const saved = localStorage.getItem("tara_last_id");
     if (saved) document.getElementById("loginId").value = saved;
     const msg = sessionStorage.getItem("tara_logout_msg");
-    if (msg) {
-      sessionStorage.removeItem("tara_logout_msg");
-      const el = document.getElementById("loginError");
-      el.textContent = msg;
-      el.style.display = "block";
-    }
+    if (msg) { sessionStorage.removeItem("tara_logout_msg"); const el = document.getElementById("loginError"); el.textContent = msg; el.style.display = "block"; }
   } catch (e) {}
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
-  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); });
   tryAutoRestoreSession();
 })();
 </script>

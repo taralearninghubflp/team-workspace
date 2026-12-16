@@ -61,7 +61,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
 .field-wrap{position:relative}
 .inp{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 13px;font-size:14.5px}
-select.inp{padding-right:28px}
 textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .inp:focus{outline:none;border-color:var(--gold)}
 .pin-toggle{position:absolute;right:8px;top:5px;height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--pri);font-size:12.5px;font-weight:700;cursor:pointer}
@@ -140,7 +139,7 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 /* STAGE & COMPONENTS */
 .module-stage{display:none;flex:1;flex-direction:column;width:100%}
 .module-stage.active{display:flex}
-.stage-container{max-width:1320px;width:100%;margin:auto;padding:16px 14px calc(38px + var(--safe-b));flex:1}
+.stage-container{max-width:1280px;width:100%;margin:auto;padding:16px 14px calc(38px + var(--safe-b));flex:1}
 .view-pane{display:none}.view-pane.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -148,31 +147,52 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .sec-head p{font-size:12.5px;color:var(--mute)}
 
 /* TODAY LIVE EXEC BANNER */
-.today-exec-card{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border:1.5px solid rgba(200,157,60,.45);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
-.tec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.today-exec-card{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border:1.5px solid rgba(200,157,60,.45);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.tec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .tec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .tec-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
 .tec-box small{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.72);text-transform:uppercase}
-.tec-box b{font-size:19px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.tec-box b{font-size:20px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.tec-box.gold{border-color:rgba(200,157,60,.55);background:rgba(200,157,60,.14)}
 .tec-box.gold b{color:#FDE68A}
 
-/* APMX FILTER BAR */
-.filter-bar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
-.filter-bar label{display:block;font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;margin-bottom:4px}
+/* STEP-BY-STEP COACHING REMARKS */
+.coach-item{padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);margin-bottom:9px;background:var(--bg)}
+.coach-item.good{border-color:rgba(22,163,74,.4);background:var(--ok-soft)}
+.coach-item.improve{border-color:rgba(217,119,6,.45);background:var(--warn-soft)}
+.coach-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px}
+.coach-step{font-size:13px;font-weight:800}
+.coach-item.good .coach-step{color:var(--ok)}
+.coach-item.improve .coach-step{color:var(--warn)}
+
+/* FORM TRACKER BADGES & SEARCH CLEAR */
+.search-box-wrap{position:relative;flex:1;min-width:220px}
+.search-clear-btn{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;place-items:center}
+.search-clear-btn.show{display:grid}
+
+.ftab-badge{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:800;margin-left:5px}
+.ftab-today{background:var(--gold);color:#0B1635}
+.ftab-rej-today{background:var(--bad);color:#fff}
+.stab.active .ftab-today{background:#FDE68A;color:#0B1635}
+.stab.active .ftab-rej-today{background:#FCA5A5;color:#7F1D1D}
+
+.form-summary-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:13px;background:var(--bg);border:1.5px solid var(--line);margin-bottom:12px}
+.form-summary-strip.rej{border-color:rgba(220,38,38,.45);background:var(--bad-soft)}
+.form-summary-strip.hi{border-color:rgba(200,157,60,.55);background:var(--gold-soft)}
 
 .sub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.stab{min-height:40px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer}
+.stab{min-height:40px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center}
 .stab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px}
 .p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-bad{background:var(--bad-soft);color:var(--bad)}.p-info{background:var(--info-soft);color:var(--info)}.p-gold{background:var(--gold-soft);color:#9A6B12}
 [data-theme=dark] .p-gold{color:var(--gold)}
 
-.btn-pri{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-pri{min-height:42px;padding:0 16px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn-pri:disabled{opacity:.6;cursor:wait}
-.btn-gold{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#C89D3C,#A87F24);color:#0B1635;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-gold{min-height:42px;padding:0 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#C89D3C,#A87F24);color:#0B1635;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn-sm{min-height:36px;padding:0 14px;border-radius:9px;border:0;font-size:12px;font-weight:700;cursor:pointer}
 .btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}
-.btn-ghost{min-height:40px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer}
+.btn-ghost{min-height:40px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 
 /* MODALS */
 .modal-backdrop{display:none;position:fixed;inset:0;z-index:2500;background:rgba(6,12,28,.74);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
@@ -305,7 +325,7 @@ tr:last-child td{border-bottom:0}
 @keyframes shim{to{background-position:-200% 0}}
 .toast{position:fixed;right:14px;bottom:calc(20px + var(--safe-b));z-index:4500;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--sh);display:none}
 
-@media(min-width:640px){.tec-grid{grid-template-columns:repeat(4,1fr)}.filter-bar{grid-template-columns:1fr 1fr auto;align-items:end}}
+@media(min-width:640px){.tec-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:768px){.hub-grid{grid-template-columns:repeat(2,1fr)}.podium{grid-template-columns:repeat(3,1fr)}.funnel-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:960px){
   .auth-screen{flex-direction:row}.auth-hero{flex:1.05;display:flex;align-items:center;padding:56px}.auth-hero h1{font-size:38px}.auth-card{margin:auto 56px;flex:.95}
@@ -440,7 +460,10 @@ tr:last-child td{border-bottom:0}
             <h2 id="acadTitle">TARA Executive Training Academy</h2>
             <p id="acadSubText">Complete each module in sequence to unlock the next.</p>
           </div>
-          <span class="acad-pill" id="acadProgPill">0 / 0 Done</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="acad-pill" id="acadProgPill">0 / 0 Done</span>
+            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+          </div>
         </div>
 
         <div class="acad-prog-box">
@@ -506,6 +529,7 @@ tr:last-child td{border-bottom:0}
             <p id="attSubtitle">Shift Target: Full-Time (07:00 hrs/day)</p>
           </div>
           <div class="att-controls">
+            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
             <button type="button" class="btn-gold" onclick="openLeaveModal()">+ Apply Leave (48h)</button>
             <select id="adminAttSelect" class="sel-box" style="display:none"></select>
             <div class="month-nav">
@@ -578,7 +602,10 @@ tr:last-child td{border-bottom:0}
             <h2>My Daily Tasks & Active Pipeline</h2>
             <p>Only active leads are shown ("Not Interested" leads are automatically excluded)</p>
           </div>
-          <select id="adminPipeSelect" class="sel-box" style="display:none"></select>
+          <div class="att-controls">
+            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <select id="adminPipeSelect" class="sel-box" style="display:none"></select>
+          </div>
         </div>
 
         <div class="prio-box">
@@ -616,33 +643,50 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- FORM TRACKERS & ANTI-CHEAT SEARCH -->
+      <!-- FORM TRACKERS (TODAY HIGHLIGHTED + TOTAL TOGGLE + AUTO-CLEAR SEARCH) -->
       <section class="view-pane" id="pane-forms">
         <div class="sec-head">
           <div>
             <h2>Form Trackers & Global Name Search</h2>
-            <p>Your submissions across all 4 funnel forms + anti-cheat masked company lookup</p>
+            <p>Highlighted Today's submissions + one-tap All-Time Total view & company lookup</p>
           </div>
+          <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
         </div>
 
         <div class="card" style="border-color:rgba(200,157,60,.45)">
-          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Global Applicant Name Verification (Anti-Cheat Protected)</h3>
-          <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">Verify if an applicant selected another executive by mistake. Contact numbers & emails remain masked for non-admins.</p>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Global Applicant Name Verification</h3>
+          <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">Check if an applicant selected another executive by mistake. Clear the search box anytime to hide results.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <input type="text" id="globalSearchInp" class="inp" style="flex:1;min-width:220px" placeholder="Enter applicant full or partial name (min 2 letters)…">
+            <div class="search-box-wrap">
+              <input type="text" id="globalSearchInp" class="inp" style="padding-right:42px" placeholder="Enter applicant full or partial name…">
+              <button type="button" class="search-clear-btn" id="globalSearchClearBtn" aria-label="Clear search">✕</button>
+            </div>
             <button type="button" class="btn-pri" id="globalSearchBtn">Search All Forms</button>
           </div>
-          <div id="globalSearchResults" style="margin-top:14px"></div>
+          <div id="globalSearchResults" style="margin-top:12px"></div>
         </div>
 
+        <!-- FORM TABS WITH TODAY BADGE -->
         <div class="sub-tabs" id="formSubTabs">
-          <button type="button" class="stab active" data-ftab="details">📋 Details (<span id="cnt-details">0</span>)</button>
-          <button type="button" class="stab" data-ftab="assessment">📊 Assessment (<span id="cnt-assessment">0</span>)</button>
-          <button type="button" class="stab" data-ftab="onboarding">📈 Onboarding (<span id="cnt-onboarding">0</span>)</button>
-          <button type="button" class="stab" data-ftab="rejection">📌 Rejections (<span id="cnt-rejection">0</span>)</button>
+          <button type="button" class="stab active" data-ftab="details">📋 Details <span class="ftab-badge ftab-today" id="today-details">0 Today</span></button>
+          <button type="button" class="stab" data-ftab="assessment">📊 Assessment <span class="ftab-badge ftab-today" id="today-assessment">0 Today</span></button>
+          <button type="button" class="stab" data-ftab="onboarding">📈 Onboarding <span class="ftab-badge ftab-today" id="today-onboarding">0 Today</span></button>
+          <button type="button" class="stab" data-ftab="rejection">📌 Rejections <span class="ftab-badge ftab-rej-today" id="today-rejection">0 Today</span></button>
         </div>
 
         <div class="card">
+          <!-- HIGHLIGHTED TODAY vs TOTAL STRIP + TOGGLE -->
+          <div class="form-summary-strip hi" id="formSummaryStrip">
+            <div>
+              <div style="font-size:14px;font-weight:800" id="formStripHeadline">📋 Details · 0 Today</div>
+              <div style="font-size:12px;color:var(--mute);font-weight:600" id="formStripSub">Showing today's entries · Tap button to switch to All-Time Total</div>
+            </div>
+            <div class="sub-tabs" id="formScopeTabs" style="margin-bottom:0">
+              <button type="button" class="stab active" data-fscope="today" id="btnScopeToday">Today (<span id="scopeTodayCnt">0</span>)</button>
+              <button type="button" class="stab" data-fscope="total" id="btnScopeTotal">All-Time Total (<span id="scopeTotalCnt">0</span>)</button>
+            </div>
+          </div>
+
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Timestamp</th><th>Applicant Name</th><th>Contact Number</th><th>Email ID</th><th>Submitted By</th></tr></thead>
@@ -652,29 +696,30 @@ tr:last-child td{border-bottom:0}
         </div>
       </section>
 
-      <!-- PERFORMANCE, TODAY'S LIVE EXECUTION, SESSIONS FUNNEL & FLAGS -->
+      <!-- PERFORMANCE TAB (CLEAN, VISUAL, EASY TO UNDERSTAND) -->
       <section class="view-pane" id="pane-performance">
         <div class="sec-head">
           <div>
-            <h2>Performance, Sessions Funnel & Flags</h2>
-            <p>Today's live execution counts + funnel progression (Calls ➔ Details ➔ Assessment ➔ Onboarding ➔ S1 ➔ S2 ➔ S3 ➔ Billing)</p>
+            <h2>Performance & Funnel Insights</h2>
+            <p>Live daily execution, team rank, funnel conversion, and step-by-step coaching remarks</p>
           </div>
           <div class="att-controls">
-            <button type="button" class="btn-gold" id="openTeamTodayBtn">👥 Team Today Count</button>
+            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <button type="button" class="btn-gold" id="openTeamTodayBtn" style="display:none">👥 Team Today Count</button>
             <select id="adminPerfSelect" class="sel-box" style="display:none"></select>
           </div>
         </div>
 
-        <!-- TOP: TODAY'S LIVE EXECUTION CARD -->
+        <!-- 1. TODAY'S LIVE EXECUTION HERO CARD (RANK + TAG + 8 METRICS, NO TARGET SCORE) -->
         <div class="today-exec-card">
           <div class="tec-top">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.05em">● TODAY'S LIVE EXECUTION · <span id="tecTargetName">--</span></div>
-              <div style="font-size:16.5px;font-weight:800;margin-top:2px">Priority: <span id="tecPriority">-</span></div>
+              <div style="font-size:17px;font-weight:800;margin-top:2px">Next Priority: <span id="tecPriority">-</span></div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span class="pill p-gold" id="tecTag">Tag: -</span>
-              <span class="pill p-ok" id="tecAch">0%</span>
+              <span class="pill p-gold" id="tecRank">Rank #--</span>
+              <span class="pill p-ok" id="tecTag">Active</span>
             </div>
           </div>
           <div class="tec-grid">
@@ -682,27 +727,29 @@ tr:last-child td{border-bottom:0}
             <div class="tec-box"><small>Details</small><b id="tecDetails">0</b></div>
             <div class="tec-box"><small>Assessment</small><b id="tecAss">0</b></div>
             <div class="tec-box"><small>Onboarding</small><b id="tecOnb">0</b></div>
-            <div class="tec-box"><small>Pre D1</small><b id="tecPreD1">0</b></div>
-            <div class="tec-box"><small>After D1</small><b id="tecAftD1">0</b></div>
-            <div class="tec-box"><small>Pre D2</small><b id="tecPreD2">0</b></div>
-            <div class="tec-box gold"><small>Closing / Score</small><b id="tecCloseScore">0 · 0</b></div>
+            <div class="tec-box"><small>Pre Day 1</small><b id="tecPreD1">0</b></div>
+            <div class="tec-box"><small>After Day 1</small><b id="tecAftD1">0</b></div>
+            <div class="tec-box"><small>Pre Day 2</small><b id="tecPreD2">0</b></div>
+            <div class="tec-box gold"><small>Closing · Live Score</small><b id="tecCloseScore">0 · 0</b></div>
           </div>
         </div>
 
+        <!-- 2. PERFORMANCE QUALITY GOVERNANCE (FLAGS) -->
         <div class="gov-banner" style="border-color:rgba(200,157,60,.45)">
           <div>
-            <div style="font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase">Performance Quality Governance (FLAG System — Separate from Attendance Strikes)</div>
-            <div style="font-size:16px;font-weight:800;margin-top:2px" id="flagHeadline">Performance Flags: 🔴 0 · Active / Normal</div>
+            <div style="font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase">Performance Quality Governance (FLAG System)</div>
+            <div style="font-size:15.5px;font-weight:800;margin-top:2px" id="flagHeadline">Performance Flags: 🔴 0 · Active / Normal</div>
             <div style="font-size:12px;color:var(--mute);margin-top:2px" id="flagRuleSub">Score Band Rules</div>
           </div>
           <span class="pill p-ok" id="flagBandBadge">🟢 Good Performance</span>
         </div>
 
+        <!-- 3. COMPLETE FUNNEL & SESSIONS TRACKER -->
         <div class="card">
           <div class="sec-head" style="margin-bottom:12px">
             <div>
               <h3 style="font-size:17px;font-weight:800">Complete Funnel & Sessions Tracker</h3>
-              <p>Track progression from Calls to Session 1, Session 2, Session 3, and Billing</p>
+              <p>Progression from Calls to Session 1, Session 2, Session 3, and Billing</p>
             </div>
             <div class="sub-tabs" id="funnelPeriodTabs" style="margin-bottom:0">
               <button type="button" class="stab active" data-period="weekly">This Week</button>
@@ -713,62 +760,16 @@ tr:last-child td{border-bottom:0}
           <div class="funnel-grid" id="sessionsFunnelGrid"></div>
         </div>
 
-        <div class="split-2">
-          <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Today's Live Score & Conversion %</h3>
-            <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
-              <div class="kpi-card"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--gold)" id="pfScore">0/40</div></div>
-              <div class="kpi-card"><div class="kpi-lbl">Target %</div><div class="kpi-val" id="pfAch">0%</div></div>
-              <div class="kpi-card"><div class="kpi-lbl">Today Calls</div><div class="kpi-val" id="pfCalls">0</div></div>
-            </div>
-            <div id="convPctsList"></div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Weekly Skill Leak & Coaching Remarks</h3>
-            <div id="skillRemarksContainer"></div>
-          </div>
-        </div>
-
-        <!-- ADMIN-ONLY MERGED APMX + DAILY EXEC REPORTING MATRIX -->
-        <div class="card" id="adminMatrixCard" style="display:none">
-          <div class="sec-head" style="margin-bottom:10px">
+        <!-- 4. STEP-BY-STEP COLOR-CODED COACHING REMARKS -->
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:12px">
             <div>
-              <h3 style="font-size:16.5px;font-weight:800">Admin Full Reporting Matrix (APMX + Daily Exec Merged)</h3>
-              <p>Filter by Date, select an Executive for all dates, or view all records</p>
+              <h3 style="font-size:17px;font-weight:800">Step-by-Step Conversion & Coaching Feedback</h3>
+              <p>Green highlights what is working well; Amber highlights the exact step to improve</p>
             </div>
-            <span class="pill p-gold" id="apmxRowCount">0 Records</span>
+            <span class="pill p-gold" id="coachOverallBadge">Overall: --</span>
           </div>
-
-          <div class="filter-bar">
-            <div>
-              <label for="apmxDateFilter">Filter by Date</label>
-              <input type="date" id="apmxDateFilter" class="inp">
-            </div>
-            <div>
-              <label for="apmxExecFilter">Filter by Executive (All Dates)</label>
-              <select id="apmxExecFilter" class="inp">
-                <option value="">All Executives</option>
-              </select>
-            </div>
-            <div style="display:flex;gap:8px">
-              <button type="button" class="btn-ghost" id="apmxResetBtn">Reset</button>
-            </div>
-          </div>
-
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th><th>Executive</th><th>Calls</th><th>Details</th>
-                  <th>Ass. Allotted</th><th>Ass. Done</th><th>Selected</th><th>Onboarded</th>
-                  <th>Pre D1</th><th>After D1</th><th>Pre D2</th><th>Closing</th>
-                  <th>Score</th><th>Ach. %</th><th>Att.</th><th>Late Login</th>
-                </tr>
-              </thead>
-              <tbody id="adminMatrixBody"></tbody>
-            </table>
-          </div>
+          <div id="skillRemarksContainer"></div>
         </div>
       </section>
 
@@ -776,6 +777,7 @@ tr:last-child td{border-bottom:0}
       <section class="view-pane" id="pane-leaderboard">
         <div class="sec-head">
           <div><h2>Team Leaderboards & Wall of Fame</h2><p>Live rankings across Overall Score, Activity, Revenue, and Growth</p></div>
+          <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
         </div>
         <div class="sub-tabs" id="lbSubTabs">
           <button type="button" class="stab active" data-lbtab="overall">🏆 Overall Master</button>
@@ -799,7 +801,10 @@ tr:last-child td{border-bottom:0}
       <section class="view-pane" id="pane-support">
         <div class="sec-head">
           <div><h2>Help & Support Desk</h2><p>Track open issues or raise a new ticket for wrong attribution, leads, or technical support</p></div>
-          <button type="button" class="btn-gold" onclick="openModal('ticketModal')">+ Raise Support Ticket</button>
+          <div class="att-controls">
+            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <button type="button" class="btn-gold" onclick="openModal('ticketModal')">+ Raise Support Ticket</button>
+          </div>
         </div>
         <div class="card">
           <h3 style="font-size:16px;font-weight:800;margin-bottom:12px" id="tktListHeading">My Support Tickets</h3>
@@ -891,15 +896,15 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- MODAL 4: TEAM LIVE LOGIN (ADMIN ONLY) -->
+<!-- MODAL 4: TEAM LIVE LOGIN (CLEAN SINGLE HEADER) -->
 <div class="modal-backdrop" id="teamLiveModal">
   <div class="modal-card" style="max-width:620px">
     <div class="modal-top">
-      <h3>Live Team Login Overview (Today)</h3>
+      <h3>Live Team Login (Today)</h3>
       <button type="button" class="modal-close" onclick="closeModal('teamLiveModal')">✕</button>
     </div>
     <div class="tbl-wrap">
-      <table><thead><tr><th>Executive</th><th>In Time</th><th>Net Login</th><th>Break</th><th>Status</th></tr></thead><tbody id="teamLiveBody"></tbody></table>
+      <table><thead><tr><th>Executive Name</th><th>Login Time</th><th>Net Login</th><th>Total Break</th><th>Status</th></tr></thead><tbody id="teamLiveBody"></tbody></table>
     </div>
   </div>
 </div>
@@ -915,8 +920,8 @@ tr:last-child td{border-bottom:0}
       <table>
         <thead>
           <tr>
-            <th>Executive</th><th>Calls</th><th>Details</th><th>Ass.</th><th>Onb.</th>
-            <th>Pre D1</th><th>After D1</th><th>Pre D2</th><th>Closing</th><th>Score</th><th>Ach. %</th>
+            <th>Rank</th><th>Executive</th><th>Calls</th><th>Details</th><th>Ass.</th><th>Onb.</th>
+            <th>Pre D1</th><th>After D1</th><th>Pre D2</th><th>Closing</th><th>Score</th>
           </tr>
         </thead>
         <tbody id="teamTodayBody"></tbody>
@@ -945,21 +950,24 @@ const MODULE_META = {
   academy: { badge: "Structured Course & Quiz", desc: "Complete Video, PDF & Audio modules, pass quizzes, and submit learning summary." },
   attendance: { badge: "Calendar, Strikes & 48h Leave", desc: "Inspect monthly attendance, discipline strikes, and apply 48h advance leave." },
   tasks: { badge: "Priority Queue & Active Leads", desc: "Track daily pending follow-ups and active-only candidate funnel stages." },
-  forms: { badge: "4-in-1 Trackers & Lookup", desc: "Details, Assessment, Onboarding, Rejections & anti-cheat masked name search." },
-  performance: { badge: "Today Exec, Funnel & Flags", desc: "Today's live counts, team today count, Calls→S1→S2→S3→Billing & Flags." },
+  forms: { badge: "Today Counts & Lookup", desc: "Highlighted Today's submissions, All-Time Total toggle & applicant lookup." },
+  performance: { badge: "Live Execution & Coaching", desc: "Today's rank & counts, team today count, funnel stages & coaching remarks." },
   leaderboard: { badge: "Rankings & Wall of Fame", desc: "Live standings across Overall, Activity, Revenue, Growth & Winners." },
   support: { badge: "Help & Ticket Desk", desc: "Raise and track support tickets for attribution, leads, attendance, or payouts." },
   profile: { badge: "Identity & Security", desc: "View your FBO ID, shift hours target (4h/7h), mentor, and update PIN." }
 };
 
-let currentUser = null, sessionToken = null, activeModules = [];
+let currentUser = null, sessionToken = null, activeModules = [], currentOpenModuleKey = null;
 let calYear = new Date().getFullYear(), calMonth = new Date().getMonth() + 1;
 let heartbeatTimer = null;
 
-let cachedFormsData = { details: [], assessment: [], onboarding: [], rejection: [] }, activeFormTab = "details";
+let cachedFormsData = { details: [], assessment: [], onboarding: [], rejection: [] };
+let cachedFormTodayCounts = { details: 0, assessment: 0, onboarding: 0, rejection: 0 };
+let activeFormTab = "details", activeFormScope = "today";
+
 let cachedPipeList = [], activePipeStage = "";
 let cachedFunnels = { weekly: {}, monthly: {}, total: {} }, activeFunnelPeriod = "weekly";
-let cachedAdminMergedReport = [], cachedTeamTodayExec = [];
+let cachedTeamTodayExec = [];
 let cachedLbData = {}, activeLbTab = "overall";
 let pendingAdminCallback = null;
 
@@ -997,7 +1005,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = "block";
   clearTimeout(el._t);
-  el._t = setTimeout(() => { el.style.display = "none"; }, 3800);
+  el._t = setTimeout(() => { el.style.display = "none"; }, 3600);
 }
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -1015,6 +1023,18 @@ function closeModal(id) { document.getElementById(id).classList.remove("open"); 
 document.querySelectorAll(".modal-backdrop").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
 });
+
+function refreshCurrentModule() {
+  if (!currentOpenModuleKey) return;
+  showToast("Refreshing latest data…");
+  if (currentOpenModuleKey === "academy") loadAcademyModule();
+  else if (currentOpenModuleKey === "attendance") loadAttendanceModule();
+  else if (currentOpenModuleKey === "tasks") loadTasksPipelineModule();
+  else if (currentOpenModuleKey === "forms") loadFormsModule(document.getElementById("globalSearchInp").value.trim());
+  else if (currentOpenModuleKey === "performance") loadPerformanceModule();
+  else if (currentOpenModuleKey === "leaderboard") loadLeaderboardModule();
+  else if (currentOpenModuleKey === "support") loadTicketsModule();
+}
 
 /* COLLAPSIBLE LIVE LOGIN DRAWER */
 const livePillBtn = document.getElementById("liveTogglePill");
@@ -1067,6 +1087,7 @@ document.getElementById("openTeamTodayBtn").onclick = () => {
   tbody.innerHTML = cachedTeamTodayExec.length
     ? cachedTeamTodayExec.map(t => `
         <tr>
+          <td><b>#${esc(t.rank)}</b></td>
           <td><b>${esc(t.name)}</b></td>
           <td><b>${esc(t.calls)}</b></td>
           <td>${esc(t.details)}</td>
@@ -1076,8 +1097,7 @@ document.getElementById("openTeamTodayBtn").onclick = () => {
           <td>${esc(t.afterD1)}</td>
           <td>${esc(t.preD2)}</td>
           <td>${esc(t.closing)}</td>
-          <td><b>${esc(t.score)}</b></td>
-          <td><span class="pill p-gold">${esc(t.achievement)}</span></td>
+          <td><span class="pill p-gold">${esc(t.score)}</span></td>
         </tr>
       `).join("")
     : `<tr><td colspan="11" style="text-align:center;padding:18px;color:var(--mute)">No live execution records synced yet.</td></tr>`;
@@ -1269,20 +1289,12 @@ function initWorkspace(teamRoster, liveLogin) {
     document.getElementById("adminAttSelect").onchange = () => loadAttendanceModule();
     document.getElementById("adminPipeSelect").onchange = () => loadTasksPipelineModule();
     document.getElementById("adminPerfSelect").onchange = () => loadPerformanceModule();
-
-    const execFilter = document.getElementById("apmxExecFilter");
-    execFilter.innerHTML = `<option value="">All Executives</option>` + teamRoster.map(m =>
-      `<option value="${esc(m.name.toLowerCase())}">${esc(m.name)}</option>`
-    ).join("");
-
-    document.getElementById("adminMatrixCard").style.display = "block";
     document.getElementById("leaveListHeading").textContent = "All Team Leave Requests (Admin Queue)";
     document.getElementById("tktListHeading").textContent = "All Team Support Tickets (Admin Inbox)";
   } else {
     ["adminAttSelect", "adminPipeSelect", "adminPerfSelect"].forEach(selId => {
       document.getElementById(selId).style.display = "none";
     });
-    document.getElementById("adminMatrixCard").style.display = "none";
   }
 
   renderHubCards();
@@ -1349,6 +1361,7 @@ function openModule(key, pushHistory) {
   if (key !== "academy") stopAcademyMedia();
   liveDrawer.classList.remove("open");
   livePillBtn.classList.remove("open");
+  currentOpenModuleKey = key;
 
   document.getElementById("hubHome").style.display = "none";
   document.getElementById("moduleStage").classList.add("active");
@@ -1376,6 +1389,7 @@ function openModule(key, pushHistory) {
 
 function showHubHome(pushHistory) {
   stopAcademyMedia();
+  currentOpenModuleKey = null;
   document.getElementById("moduleStage").classList.remove("active");
   document.getElementById("hubHome").style.display = "block";
   document.getElementById("backToHubBtn").classList.remove("show");
@@ -1967,44 +1981,102 @@ function renderPipelineList() {
   box.innerHTML = filtered.slice(0, 90).map(c => `<div class="pipe-card"><div class="li-top"><div><b style="font-size:15px">${esc(c.candidateName)}</b> <span style="font-size:12px;color:var(--mute);margin-left:6px">Lead: ${esc(c.leadDate)}</span></div><span class="pill p-gold">${esc(c.currentStage)}</span></div>${c.latestRemark ? `<div style="font-size:12.5px;color:var(--pri);margin-top:3px"><b>Remark:</b> ${esc(c.latestRemark)}</div>` : ""}<div class="stepper"><div class="st-box">Assessment<span>${esc(c.assessment)}</span></div><div class="st-box">Result<span>${esc(c.result)}</span></div><div class="st-box">Onboarding<span>${esc(c.onboarding)}</span></div><div class="st-box">Day 1<span>${esc(c.day1)}</span></div><div class="st-box">Day 2<span>${esc(c.day2)}</span></div><div class="st-box">Closing<span>${esc(c.closing)}</span></div></div></div>`).join("");
 }
 
-/* FORMS */
+/* =========================================================
+   FORM TRACKERS (HIGHLIGHTED TODAY + TOTAL TOGGLE + AUTO-CLEAR SEARCH)
+   ========================================================= */
 async function loadFormsModule(searchQuery) {
   try {
     const data = await apiCall({ action: "GET_FORMS_SEARCH", searchQuery });
     if (!data.success) return;
     cachedFormsData = data.mine || { details: [], assessment: [], onboarding: [], rejection: [] };
-    document.getElementById("cnt-details").textContent = cachedFormsData.details.length;
-    document.getElementById("cnt-assessment").textContent = cachedFormsData.assessment.length;
-    document.getElementById("cnt-onboarding").textContent = cachedFormsData.onboarding.length;
-    document.getElementById("cnt-rejection").textContent = cachedFormsData.rejection.length;
+    cachedFormTodayCounts = data.todayCounts || { details: 0, assessment: 0, onboarding: 0, rejection: 0 };
+
+    document.getElementById("today-details").textContent = `${cachedFormTodayCounts.details || 0} Today`;
+    document.getElementById("today-assessment").textContent = `${cachedFormTodayCounts.assessment || 0} Today`;
+    document.getElementById("today-onboarding").textContent = `${cachedFormTodayCounts.onboarding || 0} Today`;
+    document.getElementById("today-rejection").textContent = `${cachedFormTodayCounts.rejection || 0} Today`;
+
     renderMyFormsTable();
-    if (searchQuery && searchQuery.trim().length >= 2) renderGlobalSearchMatches(data.globalMatches || [], isAdminUser() && data.isAdmin);
+    if (searchQuery && searchQuery.trim().length >= 2) {
+      renderGlobalSearchMatches(data.globalMatches || [], isAdminUser() && data.isAdmin);
+    } else {
+      document.getElementById("globalSearchResults").innerHTML = "";
+    }
   } catch (e) {}
 }
+
 document.getElementById("formSubTabs").onclick = e => {
   const btn = e.target.closest(".stab"); if (!btn) return;
   document.querySelectorAll("#formSubTabs .stab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active"); activeFormTab = btn.dataset.ftab; renderMyFormsTable();
+  btn.classList.add("active");
+  activeFormTab = btn.dataset.ftab;
+  renderMyFormsTable();
 };
+
+document.getElementById("formScopeTabs").onclick = e => {
+  const btn = e.target.closest(".stab"); if (!btn) return;
+  document.querySelectorAll("#formScopeTabs .stab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeFormScope = btn.dataset.fscope;
+  renderMyFormsTable();
+};
+
+const FORM_TAB_LABELS = { details: "📋 Details", assessment: "📊 Assessment", onboarding: "📈 Onboarding", rejection: "📌 Rejections" };
 function renderMyFormsTable() {
-  const rows = cachedFormsData[activeFormTab] || [];
-  document.getElementById("myFormsTableBody").innerHTML = rows.length
-    ? rows.map(r => `<tr><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill p-ok">${esc(r.employee)}</span></td></tr>`).join("")
-    : `<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:20px">No records found under your name in this category.</td></tr>`;
+  const allRows = cachedFormsData[activeFormTab] || [];
+  const todayRows = allRows.filter(r => r.isToday);
+  const tCount = cachedFormTodayCounts[activeFormTab] != null ? cachedFormTodayCounts[activeFormTab] : todayRows.length;
+
+  document.getElementById("scopeTodayCnt").textContent = tCount;
+  document.getElementById("scopeTotalCnt").textContent = allRows.length;
+
+  const strip = document.getElementById("formSummaryStrip");
+  strip.className = "form-summary-strip " + (activeFormTab === "rejection" ? "rej" : "hi");
+  document.getElementById("formStripHeadline").textContent = `${FORM_TAB_LABELS[activeFormTab]} · ${tCount} Today`;
+  document.getElementById("formStripSub").textContent = activeFormScope === "today"
+    ? `Showing Today's highlighted entries (${tCount}) · Tap All-Time Total (${allRows.length}) to see history`
+    : `Showing All-Time Total (${allRows.length}) · Today's count: ${tCount}`;
+
+  const rowsToShow = activeFormScope === "today" ? todayRows : allRows;
+  document.getElementById("myFormsTableBody").innerHTML = rowsToShow.length
+    ? rowsToShow.map(r => {
+        const badgeCls = activeFormTab === "rejection" ? "p-bad" : (r.isToday ? "p-gold" : "p-ok");
+        return `<tr><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill ${badgeCls}">${esc(r.employee)}${r.isToday ? " · TODAY" : ""}</span></td></tr>`;
+      }).join("")
+    : `<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:20px">${activeFormScope === "today" ? "No entries recorded today in this category. Tap All-Time Total to view older records." : "No records found under your name."}</td></tr>`;
 }
+
+const searchInp = document.getElementById("globalSearchInp");
+const searchClearBtn = document.getElementById("globalSearchClearBtn");
+function clearGlobalSearch() {
+  searchInp.value = "";
+  searchClearBtn.classList.remove("show");
+  document.getElementById("globalSearchResults").innerHTML = "";
+}
+searchInp.addEventListener("input", () => {
+  const val = searchInp.value.trim();
+  searchClearBtn.classList.toggle("show", val.length > 0);
+  if (!val) document.getElementById("globalSearchResults").innerHTML = "";
+});
+searchInp.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("globalSearchBtn").click(); });
+searchClearBtn.onclick = () => { clearGlobalSearch(); searchInp.focus(); };
+
 document.getElementById("globalSearchBtn").onclick = () => {
-  const q = document.getElementById("globalSearchInp").value.trim();
+  const q = searchInp.value.trim();
   if (q.length < 2) return showToast("Enter at least 2 characters to search.");
   document.getElementById("globalSearchResults").innerHTML = `<p style="font-size:13px;color:var(--mute)">Searching across all company trackers…</p>`;
   loadFormsModule(q);
 };
 function renderGlobalSearchMatches(matches, isAdmin) {
+  if (!searchInp.value.trim()) { document.getElementById("globalSearchResults").innerHTML = ""; return; }
   document.getElementById("globalSearchResults").innerHTML = matches.length
     ? `<div class="tbl-wrap"><table><thead><tr><th>Stage</th><th>Timestamp</th><th>Applicant Name</th><th>Submitted By</th><th>Contact (${isAdmin ? "Full" : "Masked"})</th><th>Email (${isAdmin ? "Full" : "Masked"})</th></tr></thead><tbody>${matches.map(m => `<tr><td><span class="pill p-info">${esc(m.stage)}</span></td><td>${esc(m.timestamp)}</td><td><b>${esc(m.applicantName)}</b></td><td><span class="pill p-gold">${esc(m.submittedBy)}</span></td><td>${esc(m.phone)}</td><td>${esc(m.email)}</td></tr>`).join("")}</tbody></table></div>`
     : `<p style="font-size:13px;color:var(--mute)">No matching applicant found across company logs.</p>`;
 }
 
-/* PERFORMANCE + TODAY'S LIVE EXEC + MERGED ADMIN APMX */
+/* =========================================================
+   PERFORMANCE TAB (TODAY LIVE EXEC + RANK + STEP COACHING)
+   ========================================================= */
 async function loadPerformanceModule() {
   const targetFboId = isAdminUser() ? document.getElementById("adminPerfSelect").value : currentUser.fboId;
   try {
@@ -2012,11 +2084,13 @@ async function loadPerformanceModule() {
     if (!data.success) return;
 
     cachedTeamTodayExec = Array.isArray(data.teamTodayExec) ? data.teamTodayExec : [];
+    document.getElementById("openTeamTodayBtn").style.display = data.canViewTeamToday ? "inline-flex" : "none";
+
     const te = data.todayExec || {};
     document.getElementById("tecTargetName").textContent = `${te.name || data.targetName || ""}`;
     document.getElementById("tecPriority").textContent = te.priorityTask || "-";
-    document.getElementById("tecTag").textContent = te.tag || "-";
-    document.getElementById("tecAch").textContent = te.achievement || "0%";
+    document.getElementById("tecRank").textContent = `Rank #${te.rank || "-"}`;
+    document.getElementById("tecTag").textContent = te.tag || "Active";
     document.getElementById("tecCalls").textContent = te.calls != null ? te.calls : 0;
     document.getElementById("tecDetails").textContent = te.details != null ? te.details : 0;
     document.getElementById("tecAss").textContent = te.assessment != null ? te.assessment : 0;
@@ -2029,11 +2103,6 @@ async function loadPerformanceModule() {
     cachedFunnels = data.funnels || { weekly: {}, monthly: {}, total: {} };
     renderSessionsFunnel();
 
-    const s = data.liveStats || {};
-    document.getElementById("pfScore").textContent = `${s.score || 0}/${s.targetScore || 40}`;
-    document.getElementById("pfAch").textContent = s.achievement || "0%";
-    document.getElementById("pfCalls").textContent = s.calls || 0;
-
     const fl = data.flagInfo || { currentStatus: "Good Performance", activeFlags: "0", governanceAction: "Active / Normal" };
     const bd = data.bandInfo || { band: "Good Performance", color: "ok", icon: "🟢", ruleNote: "" };
     document.getElementById("flagHeadline").textContent = `Performance Flags: 🔴 ${fl.activeFlags} · ${fl.currentStatus} (${fl.governanceAction})`;
@@ -2042,63 +2111,20 @@ async function loadPerformanceModule() {
     badge.textContent = `${bd.icon} ${bd.band}`; badge.className = `pill p-${bd.color}`;
 
     const sk = data.skillCoach || {};
-    document.getElementById("convPctsList").innerHTML = (sk.conversionPcts || []).map(p =>
-      `<div class="prof-row" style="padding:7px 0;font-size:13px"><span>${esc(p.label)}</span><b>${esc(p.val)}</b></div>`
-    ).join("");
-
-    const rems = sk.remarks || [];
-    document.getElementById("skillRemarksContainer").innerHTML = rems.length
-      ? rems.map(r => `<div class="list-item"><b style="color:var(--pri);font-size:13px">${esc(r.area)}</b><div style="font-size:13px;margin-top:2px">${esc(r.advice)}</div></div>`).join("")
-      : `<p style="font-size:13px;color:var(--mute)">No skill leak remarks for this period.</p>`;
-
-    if (isAdminUser() && data.isAdmin) {
-      cachedAdminMergedReport = Array.isArray(data.adminMergedReport) ? data.adminMergedReport : [];
-      renderAdminMergedMatrix();
-    }
+    document.getElementById("coachOverallBadge").textContent = sk.overallBadge || "Step Analysis";
+    const steps = sk.steps || [];
+    document.getElementById("skillRemarksContainer").innerHTML = steps.length
+      ? steps.map(st => `
+          <div class="coach-item ${st.tone === "good" ? "good" : "improve"}">
+            <div class="coach-head">
+              <span class="coach-step">${esc(st.step)}</span>
+              <span class="pill ${st.tone === "good" ? "p-ok" : "p-warn"}">${esc(st.pct)} Conv.</span>
+            </div>
+            <div style="font-size:13px;font-weight:600">${esc(st.advice)}</div>
+          </div>
+        `).join("")
+      : `<p style="font-size:13px;color:var(--mute)">No coaching feedback recorded yet.</p>`;
   } catch (e) {}
-}
-
-document.getElementById("apmxDateFilter").onchange = renderAdminMergedMatrix;
-document.getElementById("apmxExecFilter").onchange = renderAdminMergedMatrix;
-document.getElementById("apmxResetBtn").onclick = () => {
-  document.getElementById("apmxDateFilter").value = "";
-  document.getElementById("apmxExecFilter").value = "";
-  renderAdminMergedMatrix();
-};
-
-function renderAdminMergedMatrix() {
-  const dateVal = document.getElementById("apmxDateFilter").value;
-  const execVal = document.getElementById("apmxExecFilter").value;
-
-  const filtered = cachedAdminMergedReport.filter(r => {
-    if (dateVal && r.isoDate !== dateVal) return false;
-    if (execVal && String(r.name || "").toLowerCase() !== execVal) return false;
-    return true;
-  });
-
-  document.getElementById("apmxRowCount").textContent = `${filtered.length} Records`;
-  document.getElementById("adminMatrixBody").innerHTML = filtered.length
-    ? filtered.slice(0, 200).map(m => `
-        <tr>
-          <td>${esc(m.date)}</td>
-          <td><b>${esc(m.name)}</b></td>
-          <td><b>${esc(m.totalCalls)}</b></td>
-          <td>${esc(m.details)}</td>
-          <td>${esc(m.assAllotted)}</td>
-          <td>${esc(m.assCompleted)}</td>
-          <td>${esc(m.assSelected)}</td>
-          <td><b>${esc(m.onboardings)}</b></td>
-          <td>${esc(m.preD1)}</td>
-          <td>${esc(m.afterD1)}</td>
-          <td>${esc(m.preD2)}</td>
-          <td>${esc(m.closing)}</td>
-          <td><b>${esc(m.score)}</b></td>
-          <td>${esc(m.achievement)}</td>
-          <td><span class="pill ${m.attendance === "P" ? "p-ok" : "p-bad"}">${esc(m.attendance)}</span></td>
-          <td>${esc(m.lateLogin)}</td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="16" style="text-align:center;color:var(--mute);padding:20px">No matching report rows for the selected filter.</td></tr>`;
 }
 
 document.getElementById("funnelPeriodTabs").onclick = e => {

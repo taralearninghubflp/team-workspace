@@ -384,6 +384,81 @@ th{background:#111C46}
  .team-live td[data-label]::before{content:attr(data-label);color:var(--mute);text-align:left}
 }
 @media(prefers-reduced-motion:reduce){body::before,.hub-welcome::after,.sticky-header-wrap::after{animation:none!important}}
+
+/* ===== PRO UPDATE: theme-aware polish ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease,fill .4s ease!important}
+
+/* Light theme: soft daylight glass */
+[data-theme=light]{--card:rgba(255,255,255,.9);--line:#DCE3F0;--sh:0 1px 2px rgba(11,22,53,.04),0 10px 28px rgba(30,58,138,.08)}
+[data-theme=light] body::before{opacity:.75;animation-duration:26s}
+[data-theme=light] body::after{background-image:linear-gradient(rgba(29,78,216,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.06) 1px,transparent 1px)}
+[data-theme=light] .hub-card:not(.restricted):hover{box-shadow:0 18px 38px rgba(29,78,216,.16);border-color:var(--pri)}
+[data-theme=light] .hub-card::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(29,78,216,.1),transparent 70%)}
+/* Dark theme: deeper aurora */
+[data-theme=dark] body::before{opacity:1;animation-duration:18s}
+[data-theme=dark] .card,[data-theme=dark] .hub-card{box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+
+/* Theme toggle (sun / moon morph) */
+.theme-toggle{position:relative;width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;overflow:hidden;transition:background .25s,border-color .25s,box-shadow .25s}
+.theme-toggle:hover{background:rgba(255,255,255,.16);border-color:rgba(233,185,73,.65);box-shadow:0 0 0 3px rgba(233,185,73,.16)}
+.theme-toggle svg{grid-area:1/1;width:19px;height:19px;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.theme-toggle .ic-sun{color:#FBBF24}.theme-toggle .ic-moon{color:#BAE6FD}
+[data-theme=dark] .theme-toggle .ic-sun{transform:rotate(-100deg) scale(.2);opacity:0}
+[data-theme=light] .theme-toggle .ic-moon{transform:rotate(100deg) scale(.2);opacity:0}
+[data-theme=light] .theme-toggle:hover .ic-sun{transform:rotate(45deg)}
+
+/* Logout */
+.logout-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;transition:background .25s,border-color .25s}
+.logout-btn:hover{background:rgba(220,38,38,.22);border-color:rgba(248,113,113,.6)}
+@media(max-width:420px){.logout-btn span{display:none}.logout-btn{padding:0 11px}}
+
+/* Refresh buttons */
+.btn-refresh{gap:7px}
+.btn-refresh .rf-ic{flex:none;transition:transform .45s var(--ease)}
+.btn-ghost{transition:border-color .2s,background .2s,box-shadow .2s}
+.btn-ghost:hover{border-color:var(--gold);background:var(--gold-soft)}
+.btn-refresh:hover .rf-ic{transform:rotate(90deg)}
+.btn-refresh.spinning .rf-ic{animation:rot .8s linear infinite}
+.llb-mini-btn.btn-refresh{display:inline-flex;align-items:center;gap:6px}
+
+/* Section headings */
+.sec-head h2{display:flex;align-items:center;gap:10px}
+.sec-head h2::before{content:"";width:4px;height:20px;border-radius:4px;background:linear-gradient(var(--gold),#F59E0B);flex:none}
+
+/* Tabs: segmented, scrollable, easy to scan */
+.sub-tabs{display:flex;flex-wrap:nowrap;gap:4px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--mute) 9%,transparent)}
+.sub-tabs::-webkit-scrollbar{display:none}
+.stab{flex:none;scroll-snap-align:center;min-height:40px;padding:0 14px;gap:8px;border:0;border-radius:11px;background:transparent;color:var(--mute);font-weight:700;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s,transform .15s}
+.stab svg{width:16px;height:16px;flex:none}
+.stab:hover:not(.active){color:var(--ink);background:color-mix(in srgb,var(--mute) 13%,transparent)}
+.stab.active{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border:0;box-shadow:inset 0 -2px 0 var(--gold),0 6px 14px rgba(11,22,53,.26)}
+[data-theme=dark] .stab.active{background:linear-gradient(135deg,#2563EB,#7C3AED);box-shadow:inset 0 -2px 0 rgba(255,255,255,.35),0 6px 18px rgba(79,70,229,.4)}
+#formSubTabs{width:100%}
+#formSubTabs .stab{flex:1 0 auto;justify-content:center}
+
+/* Form tab chips: gold "+N" if forms today, else quiet total */
+.fcount{min-width:26px;height:22px;padding:0 7px;border-radius:7px;display:inline-grid;place-items:center;font-size:11.5px;font-weight:800;font-style:normal;font-variant-numeric:tabular-nums;line-height:1;background:#fff;color:#64748B;border:1px solid #E2E8F0;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.fcount.hot{background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#3B2400;border-color:#F59E0B;animation:hotPulse 2.2s ease-in-out infinite}
+.fcount.bad.hot{background:linear-gradient(135deg,#FCA5A5,#EF4444);color:#fff;border-color:#EF4444;animation-name:hotPulseBad}
+@keyframes hotPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}50%{box-shadow:0 0 0 5px rgba(245,158,11,0)}}
+@keyframes hotPulseBad{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 5px rgba(239,68,68,0)}}
+.fc-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:-4px 2px 14px;font-size:11.5px;font-weight:600;color:var(--mute)}
+.fc-legend span{display:inline-flex;align-items:center;gap:7px}
+.fc-legend .fcount{animation:none}
+
+/* Summary strip + rows */
+.form-summary-strip{border-radius:14px;padding:12px 14px}
+.form-summary-strip .sub-tabs{background:color-mix(in srgb,var(--card) 70%,transparent)}
+tbody tr{transition:background .2s}
+tbody tr:hover td{background:color-mix(in srgb,var(--pri) 5%,var(--card))}
+tr.row-today td{background:color-mix(in srgb,var(--gold) 13%,var(--card))}
+tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold),1px 0 0 var(--line)}
+.empty-cell{text-align:center;color:var(--mute);padding:26px 16px!important;white-space:normal!important;font-size:13px}
+
+/* Hub cards */
+.hc-arrow{transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+.hub-card:not(.restricted):hover .hc-arrow{background:var(--gold);color:#0B1635;border-color:var(--gold);transform:translateX(3px)}
 </style>
 </head>
 <body>
@@ -447,8 +522,8 @@ th{background:#111C46}
           <button type="button" class="live-pill-btn" id="liveTogglePill" title="Tap to view live login hours">
             <i></i><span id="livePillText">Live</span><span class="chev">▾</span>
           </button>
-          <button type="button" class="icon-btn" id="themeBtn" title="Toggle Theme">🌓</button>
-          <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+          <button type="button" class="theme-toggle" id="themeBtn" title="Switch theme" aria-label="Switch theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+          <button type="button" class="logout-btn" id="logoutBtn" aria-label="Log out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Logout</span></button>
         </div>
       </div>
     </header>
@@ -463,7 +538,7 @@ th{background:#111C46}
           </div>
           <div style="display:flex;align-items:center;gap:6px">
             <button type="button" class="llb-mini-btn" id="teamLiveBtn" style="display:none">👥 Team (<span id="teamLiveCount">0</span>)</button>
-            <button type="button" class="llb-mini-btn" id="refreshLiveBtn">↻ Refresh</button>
+            <button type="button" class="llb-mini-btn btn-refresh" id="refreshLiveBtn" aria-label="Refresh live status"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
           </div>
         </div>
         <div class="ld-grid">
@@ -505,7 +580,7 @@ th{background:#111C46}
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <span class="acad-pill" id="acadProgPill">0 / 0 Done</span>
-            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()" aria-label="Refresh data"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
           </div>
         </div>
 
@@ -572,7 +647,7 @@ th{background:#111C46}
             <p id="attSubtitle">Shift Target: Full-Time (07:00 hrs/day)</p>
           </div>
           <div class="att-controls">
-            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()" aria-label="Refresh data"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
             <button type="button" class="btn-gold" onclick="openLeaveModal()">+ Apply Leave (48h)</button>
             <select id="adminAttSelect" class="sel-box" style="display:none"></select>
             <div class="month-nav">
@@ -646,7 +721,7 @@ th{background:#111C46}
             <p>Only active leads are shown ("Not Interested" leads are automatically excluded)</p>
           </div>
           <div class="att-controls">
-            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()" aria-label="Refresh data"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
             <select id="adminPipeSelect" class="sel-box" style="display:none"></select>
           </div>
         </div>
@@ -690,15 +765,15 @@ th{background:#111C46}
       <section class="view-pane" id="pane-forms">
         <div class="sec-head">
           <div>
-            <h2>Form Trackers & Global Name Search</h2>
-            <p>Highlighted Today's submissions + one-tap All-Time Total view & company lookup</p>
+            <h2>Form Tracker</h2>
+            <p>Today's forms are highlighted. You can also look up any applicant across the company.</p>
           </div>
-          <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+          <button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()" aria-label="Refresh data"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
         </div>
 
         <div class="card" style="border-color:rgba(200,157,60,.45)">
-          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Global Applicant Name Verification</h3>
-          <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">Check if an applicant selected another executive by mistake. Clear the search box anytime to hide results.</p>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Check an applicant name</h3>
+          <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">See whether an applicant picked another executive by mistake. Clear the box to hide results.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <div class="search-box-wrap">
               <input type="text" id="globalSearchInp" class="inp" style="padding-right:42px" placeholder="Enter applicant full or partial name…">
@@ -711,22 +786,26 @@ th{background:#111C46}
 
         <!-- FORM TABS WITH TODAY BADGE -->
         <div class="sub-tabs" id="formSubTabs">
-          <button type="button" class="stab active" data-ftab="details">📋 Details <span class="ftab-badge ftab-today" id="today-details">0 Today</span></button>
-          <button type="button" class="stab" data-ftab="assessment">📊 Assessment <span class="ftab-badge ftab-today" id="today-assessment">0 Today</span></button>
-          <button type="button" class="stab" data-ftab="onboarding">📈 Onboarding <span class="ftab-badge ftab-today" id="today-onboarding">0 Today</span></button>
-          <button type="button" class="stab" data-ftab="rejection">📌 Rejections <span class="ftab-badge ftab-rej-today" id="today-rejection">0 Today</span></button>
+          <button type="button" class="stab active" data-ftab="details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Details</span><span class="fcount" id="today-details">0</span></button>
+          <button type="button" class="stab" data-ftab="assessment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Assessment</span><span class="fcount" id="today-assessment">0</span></button>
+          <button type="button" class="stab" data-ftab="onboarding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><span>Onboarding</span><span class="fcount" id="today-onboarding">0</span></button>
+          <button type="button" class="stab" data-ftab="rejection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span>Rejections</span><span class="fcount bad" id="today-rejection">0</span></button>
+        </div>
+        <div class="fc-legend" aria-label="Badge guide">
+          <span><i class="fcount hot">+3</i> Forms submitted today</span>
+          <span><i class="fcount">12</i> No form today, showing all-time total</span>
         </div>
 
         <div class="card">
           <!-- HIGHLIGHTED TODAY vs TOTAL STRIP + TOGGLE -->
           <div class="form-summary-strip hi" id="formSummaryStrip">
             <div>
-              <div style="font-size:14px;font-weight:800" id="formStripHeadline">📋 Details · 0 Today</div>
-              <div style="font-size:12px;color:var(--mute);font-weight:600" id="formStripSub">Showing today's entries · Tap button to switch to All-Time Total</div>
+              <div style="font-size:14.5px;font-weight:800" id="formStripHeadline">Details · 0 today</div>
+              <div style="font-size:12px;color:var(--mute);font-weight:600" id="formStripSub">Showing today's entries. Switch to All-time to see history.</div>
             </div>
             <div class="sub-tabs" id="formScopeTabs" style="margin-bottom:0">
-              <button type="button" class="stab active" data-fscope="today" id="btnScopeToday">Today (<span id="scopeTodayCnt">0</span>)</button>
-              <button type="button" class="stab" data-fscope="total" id="btnScopeTotal">All-Time Total (<span id="scopeTotalCnt">0</span>)</button>
+              <button type="button" class="stab active" data-fscope="today" id="btnScopeToday"><span>Today</span><span class="fcount" id="scopeTodayCnt">0</span></button>
+              <button type="button" class="stab" data-fscope="total" id="btnScopeTotal"><span>All-time</span><span class="fcount" id="scopeTotalCnt">0</span></button>
             </div>
           </div>
 
@@ -747,7 +826,7 @@ th{background:#111C46}
             <p>Live daily execution, team rank, funnel conversion, and step-by-step coaching remarks</p>
           </div>
           <div class="att-controls">
-            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()" aria-label="Refresh data"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
             <button type="button" class="btn-gold" id="openTeamTodayBtn" style="display:none">👥 Team Today Count</button>
             <select id="adminPerfSelect" class="sel-box" style="display:none"></select>
           </div>
@@ -820,7 +899,7 @@ th{background:#111C46}
       <section class="view-pane" id="pane-leaderboard">
         <div class="sec-head">
           <div><h2>Team Leaderboards & Wall of Fame</h2><p>Live rankings across Overall Score, Activity, Revenue, and Growth</p></div>
-          <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+          <button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()" aria-label="Refresh data"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
         </div>
         <div class="sub-tabs" id="lbSubTabs">
           <button type="button" class="stab active" data-lbtab="overall">🏆 Overall Master</button>
@@ -845,7 +924,7 @@ th{background:#111C46}
         <div class="sec-head">
           <div><h2>Help & Support Desk</h2><p>Track open issues or raise a new ticket for wrong attribution, leads, or technical support</p></div>
           <div class="att-controls">
-            <button type="button" class="btn-ghost" onclick="refreshCurrentModule()">↻ Refresh</button>
+            <button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()" aria-label="Refresh data"><svg class="rf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Refresh</span></button>
             <button type="button" class="btn-gold" onclick="openModal('ticketModal')">+ Raise Support Ticket</button>
           </div>
         </div>
@@ -1026,9 +1105,21 @@ let pcTargetSec = 0, pcTriggered = false, pcDeadline = 0, pcTimer = null;
   try { t = localStorage.getItem("tara_team_theme") || "dark"; } catch (e) {}
   document.documentElement.setAttribute("data-theme", t);
 })();
+function syncThemeUi() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const b = document.getElementById("themeBtn");
+  b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  b.title = dark ? "Switch to light theme" : "Switch to dark theme";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#050816" : "#0B1635";
+}
+syncThemeUi();
 document.getElementById("themeBtn").onclick = () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.classList.add("theme-switching");
+  root.setAttribute("data-theme", next);
+  syncThemeUi();
+  clearTimeout(root._ts); root._ts = setTimeout(() => root.classList.remove("theme-switching"), 520);
   try { localStorage.setItem("tara_team_theme", next); } catch (e) {}
 };
 
@@ -2041,10 +2132,7 @@ async function loadFormsModule(searchQuery) {
     cachedFormsData = data.mine || { details: [], assessment: [], onboarding: [], rejection: [] };
     cachedFormTodayCounts = data.todayCounts || { details: 0, assessment: 0, onboarding: 0, rejection: 0 };
 
-    document.getElementById("today-details").textContent = `${cachedFormTodayCounts.details || 0} Today`;
-    document.getElementById("today-assessment").textContent = `${cachedFormTodayCounts.assessment || 0} Today`;
-    document.getElementById("today-onboarding").textContent = `${cachedFormTodayCounts.onboarding || 0} Today`;
-    document.getElementById("today-rejection").textContent = `${cachedFormTodayCounts.rejection || 0} Today`;
+    updateFormChips();
 
     renderMyFormsTable();
     if (searchQuery && searchQuery.trim().length >= 2) {
@@ -2071,29 +2159,42 @@ document.getElementById("formScopeTabs").onclick = e => {
   renderMyFormsTable();
 };
 
-const FORM_TAB_LABELS = { details: "📋 Details", assessment: "📊 Assessment", onboarding: "📈 Onboarding", rejection: "📌 Rejections" };
+const FORM_TAB_LABELS = { details: "Details", assessment: "Assessment", onboarding: "Onboarding", rejection: "Rejections" };
+/* Tab chips: highlighted "+N" when there are forms today, otherwise a quiet all-time total */
+function updateFormChips() {
+  Object.keys(FORM_TAB_LABELS).forEach(k => {
+    const el = document.getElementById("today-" + k); if (!el) return;
+    const total = (cachedFormsData[k] || []).length;
+    const today = cachedFormTodayCounts[k] != null ? Number(cachedFormTodayCounts[k]) || 0 : 0;
+    el.textContent = today > 0 ? "+" + today : String(total);
+    el.classList.toggle("hot", today > 0);
+    el.title = `Today: ${today} · All-time: ${total}`;
+  });
+}
 function renderMyFormsTable() {
   const allRows = cachedFormsData[activeFormTab] || [];
   const todayRows = allRows.filter(r => r.isToday);
   const tCount = cachedFormTodayCounts[activeFormTab] != null ? cachedFormTodayCounts[activeFormTab] : todayRows.length;
 
   document.getElementById("scopeTodayCnt").textContent = tCount;
+  document.getElementById("scopeTodayCnt").classList.toggle("hot", tCount > 0);
   document.getElementById("scopeTotalCnt").textContent = allRows.length;
+  updateFormChips();
 
   const strip = document.getElementById("formSummaryStrip");
   strip.className = "form-summary-strip " + (activeFormTab === "rejection" ? "rej" : "hi");
-  document.getElementById("formStripHeadline").textContent = `${FORM_TAB_LABELS[activeFormTab]} · ${tCount} Today`;
+  document.getElementById("formStripHeadline").textContent = `${FORM_TAB_LABELS[activeFormTab]} · ${tCount} today`;
   document.getElementById("formStripSub").textContent = activeFormScope === "today"
-    ? `Showing Today's highlighted entries (${tCount}) · Tap All-Time Total (${allRows.length}) to see history`
-    : `Showing All-Time Total (${allRows.length}) · Today's count: ${tCount}`;
+    ? `Showing today's entries. Tap All-time to see all ${allRows.length}.`
+    : `Showing all ${allRows.length} entries. Today's are highlighted.`;
 
   const rowsToShow = activeFormScope === "today" ? todayRows : allRows;
   document.getElementById("myFormsTableBody").innerHTML = rowsToShow.length
     ? rowsToShow.map(r => {
         const badgeCls = activeFormTab === "rejection" ? "p-bad" : (r.isToday ? "p-gold" : "p-ok");
-        return `<tr><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill ${badgeCls}">${esc(r.employee)}${r.isToday ? " · TODAY" : ""}</span></td></tr>`;
+        return `<tr class="${r.isToday ? "row-today" : ""}"><td>${esc(r.timestamp)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><span class="pill ${badgeCls}">${esc(r.employee)}${r.isToday ? " · TODAY" : ""}</span></td></tr>`;
       }).join("")
-    : `<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:20px">${activeFormScope === "today" ? "No entries recorded today in this category. Tap All-Time Total to view older records." : "No records found under your name."}</td></tr>`;
+    : `<tr><td colspan="5" class="empty-cell">${activeFormScope === "today" ? "No forms today in this category. Tap All-time to see older records." : "No records found under your name."}</td></tr>`;
 }
 
 const searchInp = document.getElementById("globalSearchInp");
@@ -2313,7 +2414,14 @@ document.addEventListener("pointermove", e => {
   c.style.setProperty("--my", e.clientY - r.top + "px");
 });
 </script>
+<script>
+/* UI helpers: refresh spin + keep active tab in view */
+document.addEventListener("click", e => {
+  const r = e.target.closest(".btn-refresh");
+  if (r) { r.classList.add("spinning"); clearTimeout(r._t); r._t = setTimeout(() => r.classList.remove("spinning"), 1000); }
+  const s = e.target.closest(".stab");
+  if (s && s.parentElement.scrollWidth > s.parentElement.clientWidth) s.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+});
+</script>
 </body>
 </html>
-
-

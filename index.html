@@ -648,6 +648,14 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
               <button type="button" class="tap-play" id="acadTapPlayBtn">▶ Tap to play</button>
             </div>
 
+            <div id="acadDriveBar" style="display:none;margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold);font-size:12.5px;line-height:1.5">
+              <div id="acadDriveHint" style="margin-bottom:9px"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <button type="button" class="btn-ghost" id="acadDriveMarkBtn" disabled>Mark as Watched</button>
+                <a class="btn-ghost" id="acadDriveOpen" href="#" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Open in new tab ↗</a>
+              </div>
+            </div>
+
             <div class="acad-stats">
               <div class="acad-stat"><small>Current Module</small><b id="acadModTitle" style="color:var(--teal)">Loading…</b></div>
               <div class="acad-stat"><small id="acadStat2Lbl">Playback</small><b id="acadTimerTxt">00:00</b></div>
@@ -1118,6 +1126,9 @@ let acConfig = {}, acModules = [], acCompleted = [], acResponses = {}, acActiveM
 let acWatched = 0, acDuration = 0, acMediaEnded = false, acInterval = null;
 let ytPlayer = null, bunnyPlayer = null, bunnyPlaying = false, acIdleSecs = 0, acResumeOnShow = false;
 const PC_SECS = 20;
+/* GOOGLE DRIVE (timer-based tracking) STATE */
+let acDriveMode = false, acDriveReq = 60, acDriveKey = "", acMediaError = false, acDriveTicks = 0;
+const DRIVE_MANUAL_PCT = 0.5; // "Mark as Watched" unlocks after this share of Min_Seconds (0.5 = 50%)
 let pcTargetSec = 0, pcTriggered = false, pcDeadline = 0, pcTimer = null;
 
 (function () {
@@ -1706,6 +1717,63 @@ function unlockAcadQuizButton(label) {
   qBtn.textContent = label || "Completed! Take Quiz & Submit Learning ➔";
 }
 
+/* ---------- MEDIA URL RESOLVER (YouTube untouched; adds Google Drive) ---------- */
+function resolveAcadMedia(raw) {
+  const src = String(raw || "").trim();
+  if (!src) return { kind: "invalid", reason: "No media link has been added for this module yet." };
+  let probe = src;
+  if (/<iframe/i.test(src)) {
+    const m = src.match(/src\s*=\s*["']([^"']+)["']/i);
+    probe = m ? m[1] : "";
+    if (!/\b(?:drive|docs)\.google\.com|drive\.usercontent\.google\.com/i.test(probe)) return { kind: "embed" };
+  }
+  if (/\b(?:drive|docs)\.google\.com|drive\.usercontent\.google\.com/i.test(probe)) {
+    if (/\/folders\//i.test(probe)) return { kind: "invalid", reason: "This is a Google Drive folder link. Please add the direct video file link." };
+    const m = probe.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]{10,})/) || probe.match(/[?&]id=([\w-]{10,})/);
+    if (!m) return { kind: "invalid", reason: "This Google Drive link looks incomplete or malformed.", link: /^https?:\/\//i.test(probe) ? probe : "" };
+    return { kind: "drive", id: m[1], url: `https://drive.google.com/file/d/${m[1]}/preview`, openUrl: `https://drive.google.com/file/d/${m[1]}/view` };
+  }
+  if (/^https?:\/\//i.test(src)) return { kind: "invalid", reason: "This link is not a supported YouTube or Google Drive video link.", link: src };
+  return { kind: "invalid", reason: "The media link is malformed. Please ask the Admin to correct it." };
+}
+
+const fmtClock = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function driveLoad() {
+  try { const o = JSON.parse(localStorage.getItem(acDriveKey) || "null"); return o && Number(o.s) > 0 ? Number(o.s) : 0; } catch (e) { return 0; }
+}
+function driveSave() {
+  if (!acDriveKey) return;
+  try { localStorage.setItem(acDriveKey, JSON.stringify({ s: Math.floor(acWatched), t: Date.now() })); } catch (e) {}
+}
+function updateDriveBar() {
+  const btn = document.getElementById("acadDriveMarkBtn");
+  if (!btn || !acDriveMode || !acActiveMod) return;
+  const need = Math.ceil(acDriveReq * DRIVE_MANUAL_PCT);
+  const done = acMediaEnded || acCompleted.includes(acActiveMod.id);
+  if (done) { btn.disabled = true; btn.textContent = "✓ Watched"; }
+  else if (acWatched >= need) { btn.disabled = false; btn.textContent = "✔ Mark as Watched"; }
+  else { btn.disabled = true; btn.textContent = `Mark as Watched · available in ${fmtClock(need - acWatched)}`; }
+}
+/* returns true when the Drive timer just completed the lesson */
+function driveTick(isDone) {
+  if (isDone) { updateDriveBar(); return false; }
+  if (++acDriveTicks % 5 === 0) driveSave();
+  if (!acMediaEnded && acWatched >= acDriveReq) {
+    acWatched = acDriveReq; driveSave(); onAcadMediaEnded(); updateDriveBar();
+    return true;
+  }
+  updateDriveBar();
+  return false;
+}
+document.getElementById("acadDriveMarkBtn").onclick = () => {
+  if (!acActiveMod || !acDriveMode || acMediaEnded) return;
+  const need = Math.ceil(acDriveReq * DRIVE_MANUAL_PCT);
+  if (acWatched < need) return showToast("Please keep the lesson open a little longer before marking it watched.");
+  acWatched = acDriveReq; driveSave(); onAcadMediaEnded(); updateDriveBar();
+  document.getElementById("acadTimerTxt").textContent = `${fmtClock(acWatched)} / ${fmtClock(acDuration)}`;
+};
+window.addEventListener("pagehide", () => { if (acDriveMode) driveSave(); });
+
 function loadAcadLesson(mod) {
   acActiveMod = mod;
   clearInterval(acInterval);
@@ -1717,6 +1785,9 @@ function loadAcadLesson(mod) {
   acWatched = 0; acDuration = 0; acMediaEnded = false; acIdleSecs = 0; pcTriggered = false; pcTargetSec = 0;
   try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (e) {}
   ytPlayer = null; bunnyPlayer = null; bunnyPlaying = false;
+  if (acDriveMode) driveSave();
+  acDriveMode = false; acMediaError = false; acDriveKey = ""; acDriveTicks = 0;
+  document.getElementById("acadDriveBar").style.display = "none";
 
   const isDone = acCompleted.includes(mod.id);
   const type = mod.contentType;
@@ -1765,7 +1836,30 @@ function loadAcadLesson(mod) {
     qBtn.textContent = type === "AUDIO" ? "Listen to audio until the end to unlock quiz" : "Watch video until the end to unlock quiz";
   }
 
-  const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  if (acMediaError) {
+    hud.textContent = "● VIDEO UNAVAILABLE";
+    timerTxt.textContent = "--:--";
+    statusTxt.textContent = "Unavailable"; statusTxt.style.color = "var(--warn)";
+    if (!isDone) qBtn.textContent = "Video unavailable — please contact Admin / Support Desk";
+    return;
+  }
+
+  if (acDriveMode) {
+    hud.textContent = "● VIDEO · WATCH FULL LESSON";
+    acDuration = acDriveReq;
+    if (!isDone) {
+      acWatched = Math.min(driveLoad(), acDriveReq);
+      if (acDuration >= 25) {
+        pcTargetSec = Math.max(15, Math.floor(acDuration * 0.5));
+        if (acWatched >= pcTargetSec) pcTriggered = true;
+      }
+      if (acWatched >= acDriveReq) onAcadMediaEnded();
+    }
+    timerTxt.textContent = `${fmtClock(acWatched)} / ${fmtClock(acDuration)}`;
+    updateDriveBar();
+  }
+
+  const fmt = fmtClock;
 
   acInterval = setInterval(() => {
     if (!acActiveMod || pcTimer) return;
@@ -1784,6 +1878,7 @@ function loadAcadLesson(mod) {
     if (type === "VIDEO") {
       if (ytPlayer && ytPlayer.getPlayerState) playing = ytPlayer.getPlayerState() === 1;
       else if (bunnyPlayer) playing = bunnyPlaying;
+      else if (acDriveMode) playing = true; // Drive preview emits no events: count active, visible tab time
     } else if (type === "AUDIO") {
       const aud = document.getElementById("acadHtmlAudio");
       playing = aud ? (!aud.paused && !aud.ended) : !document.hidden;
@@ -1792,6 +1887,7 @@ function loadAcadLesson(mod) {
     const active = playing && !document.hidden;
     if (active) {
       acIdleSecs = 0; hideAcadTapPlay(); acWatched++;
+      if (acDriveMode && driveTick(isDone)) { timerTxt.textContent = `${fmt(acWatched)} / ${fmt(acDuration)}`; return; }
       if (!pcTriggered && !acMediaEnded && !isDone && acDuration >= 25) {
         if (!pcTargetSec) pcTargetSec = Math.max(15, Math.floor(acDuration * 0.5));
         if (acWatched >= pcTargetSec) { triggerPresenceCheck(); return; }
@@ -1824,6 +1920,11 @@ function onAcadMediaEnded() {
 
 function restartAcadMedia() {
   acWatched = 0; acMediaEnded = false; pcTriggered = false; pcTargetSec = 0; hideAcadTapPlay();
+  if (acDriveMode) {
+    driveSave(); updateDriveBar();
+    try { const f = document.querySelector("#acadMediaMount iframe"); if (f) f.src = f.src; } catch (e) {}
+    return;
+  }
   try {
     if (ytPlayer && ytPlayer.seekTo) { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); }
     else if (bunnyPlayer) { bunnyPlayer.setCurrentTime(0); bunnyPlayer.play(); }
@@ -1906,7 +2007,20 @@ function mountAcadMedia(mod) {
     return;
   }
 
-  if (String(mod.mediaSource || "").includes("<iframe")) {
+  const res = resolveAcadMedia(mod.mediaSource);
+
+  if (res.kind === "drive") {
+    acDriveMode = true;
+    acDriveReq = Math.max(10, Number(mod.minSeconds) || 60);
+    acDriveKey = `tara_drive_watch_${currentUser.fboId}_${mod.id}`;
+    mount.innerHTML = `<iframe src="${esc(res.url)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    document.getElementById("acadDriveBar").style.display = "block";
+    document.getElementById("acadDriveOpen").href = res.openUrl;
+    document.getElementById("acadDriveHint").innerHTML = `🎬 <b>Google Drive video.</b> The watch timer runs only while this tab is open and visible (required: ${esc(fmtClock(acDriveReq))}). Video not loading? Ask the Admin to share the file as <b>"Anyone with the link – Viewer"</b>.`;
+    return;
+  }
+
+  if (res.kind === "embed") {
     mount.innerHTML = mod.mediaSource;
     const ifr = mount.querySelector("iframe");
     if (ifr && window.playerjs) {
@@ -1916,7 +2030,12 @@ function mountAcadMedia(mod) {
       bunnyPlayer.on("pause", () => { bunnyPlaying = false; });
       bunnyPlayer.on("ended", onAcadMediaEnded);
     }
+    return;
   }
+
+  acMediaError = true;
+  card.classList.add("audio-mode");
+  mount.innerHTML = `<div style="font-size:38px;margin-bottom:8px">⚠️</div><div style="font-weight:800;font-size:15px;margin-bottom:6px">Video unavailable</div><div style="font-size:13px;opacity:.85;max-width:420px;margin:0 auto 12px">${esc(res.reason)}</div>${res.link ? `<a href="${esc(res.link)}" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;color:inherit;display:inline-flex;background:#fff">Try opening link ↗</a>` : ""}`;
 }
 
 function triggerPresenceCheck() {

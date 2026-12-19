@@ -223,6 +223,10 @@ textarea.inp{height:92px;padding:12px 14px;resize:vertical}
 .video-hud{position:absolute;top:10px;left:10px;z-index:5;font-size:11px;font-weight:800;color:#fff;background:var(--teal);padding:5px 11px;border-radius:99px;pointer-events:none;letter-spacing:.03em}
 .fs-btn{position:absolute;right:10px;top:10px;z-index:30;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:18px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .yshield{position:absolute;inset:0;z-index:2}
+.dshield{position:absolute;left:0;right:0;z-index:2;background:transparent;cursor:not-allowed}
+.dshield.top{top:0;height:52px}
+.dshield.bot{bottom:0;height:62px}
+.dstart{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);z-index:3;pointer-events:none;background:#fff;color:#0F1B33;font-weight:800;font-size:12.5px;padding:8px 15px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap;transition:opacity .4s}
 .tap-play{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;border:0;border-radius:99px;padding:13px 24px;background:#fff;color:#0F1B33;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .tap-play.show{display:block}
 .unmute-hint{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;border:0;border-radius:99px;padding:9px 16px;background:#fff;color:#0F1B33;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -1128,7 +1132,7 @@ let ytPlayer = null, bunnyPlayer = null, bunnyPlaying = false, acIdleSecs = 0, a
 const PC_SECS = 20;
 /* GOOGLE DRIVE (timer-based tracking) STATE */
 let acDriveMode = false, acDriveReq = 60, acDriveKey = "", acMediaError = false, acDriveTicks = 0;
-const DRIVE_MANUAL_PCT = 0.5; // "Mark as Watched" unlocks after this share of Min_Seconds (0.5 = 50%)
+const DRIVE_MANUAL_PCT = 0.8; // "Mark as Watched" unlocks after this share of Min_Seconds (0.5 = 50%)
 let pcTargetSec = 0, pcTriggered = false, pcDeadline = 0, pcTimer = null;
 
 (function () {
@@ -1773,6 +1777,17 @@ document.getElementById("acadDriveMarkBtn").onclick = () => {
   document.getElementById("acadTimerTxt").textContent = `${fmtClock(acWatched)} / ${fmtClock(acDuration)}`;
 };
 window.addEventListener("pagehide", () => { if (acDriveMode) driveSave(); });
+/* Drive iframe: after the learner clicks the video, take keyboard focus back so arrow-key seek / speed shortcuts do not reach the player */
+window.addEventListener("blur", () => {
+  if (!acDriveMode) return;
+  setTimeout(() => {
+    const ae = document.activeElement;
+    if (ae && ae.tagName === "IFRAME" && ae.closest("#acadMediaMount")) {
+      const d = document.getElementById("acadDriveStart"); if (d) d.style.display = "none";
+      try { ae.blur(); window.focus(); } catch (e) {}
+    }
+  }, 150);
+});
 
 function loadAcadLesson(mod) {
   acActiveMod = mod;
@@ -2013,10 +2028,11 @@ function mountAcadMedia(mod) {
     acDriveMode = true;
     acDriveReq = Math.max(10, Number(mod.minSeconds) || 60);
     acDriveKey = `tara_drive_watch_${currentUser.fboId}_${mod.id}`;
-    mount.innerHTML = `<iframe src="${esc(res.url)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    mount.innerHTML = `<iframe src="${esc(res.url)}" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="dshield top"></div><div class="dshield bot"></div><div class="dstart" id="acadDriveStart">▶ Click the video once to play</div>`;
+    setTimeout(() => { const d = document.getElementById("acadDriveStart"); if (d) d.style.opacity = "0"; }, 12000);
     document.getElementById("acadDriveBar").style.display = "block";
     document.getElementById("acadDriveOpen").href = res.openUrl;
-    document.getElementById("acadDriveHint").innerHTML = `🎬 <b>Google Drive video.</b> The watch timer runs only while this tab is open and visible (required: ${esc(fmtClock(acDriveReq))}). Video not loading? Ask the Admin to share the file as <b>"Anyone with the link – Viewer"</b>.`;
+    document.getElementById("acadDriveHint").innerHTML = `🎬 <b>Google Drive video.</b> The watch timer runs only while this tab is open and visible (required: ${esc(fmtClock(acDriveReq))}). Seek bar, speed &amp; skip controls are locked, and the timer counts real watch time only. Video not loading? Ask the Admin to share the file as <b>"Anyone with the link – Viewer"</b>.`;
     return;
   }
 

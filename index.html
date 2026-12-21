@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1635">
 <meta name="color-scheme" content="light dark">
-<title>TARA One · Team Workspace</title>
+<title>TARA Team Hub</title>
 <link rel="icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="preconnect" href="https://www.youtube.com">
@@ -521,7 +521,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 #authScreen .btn-login::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.3),transparent 65%);transform:translateX(-110%);animation:lxShine 3.6s ease-in-out 1s infinite;pointer-events:none}
 @keyframes lxShine{35%,100%{transform:translateX(110%)}}
 #authScreen .spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite}
-#authThemeBtn{position:fixed;z-index:2;top:calc(14px + var(--safe-t));right:max(14px,env(safe-area-inset-right));width:40px;height:40px;border-radius:9px;border:1px solid rgba(212,175,55,.55);background:#0B1635;color:#D4AF37;cursor:pointer;font-size:17px}
+#authThemeBtn{position:fixed;z-index:2;top:calc(14px + var(--safe-t));right:max(14px,env(safe-area-inset-right));background:#0B1635}
 @media(min-width:900px),(orientation:landscape) and (min-width:560px){
 #authScreen{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(100%,max-content);align-content:stretch}
 .lx-hero{display:flex;flex-direction:column;justify-content:center;border-bottom:0;border-right:2px solid #C89D3C;padding-left:max(clamp(22px,5vw,72px),env(safe-area-inset-left));padding-right:clamp(20px,4vw,56px)}
@@ -536,9 +536,8 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 #qcCard{max-width:960px}
 .qc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;font-size:13px;max-width:960px}
 
-/* ===== TARA One polish ===== */
+/* ===== TARA Team Hub polish ===== */
 .lx-brand span{line-height:1.25;font-size:17px}.lx-brand small{display:block;font-size:12px;font-weight:500;color:#B8C3DD}
-.lx-hero h1{max-width:none;font-size:clamp(22px,3.6vw,44px)}.lx-hero h1 span{display:block}.lx-hero h1 span+span{color:#D4AF37}
 #hubCardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;align-items:stretch}
 #hubCardsGrid .hub-card{flex-direction:row;align-items:center;gap:14px;padding:16px;border-radius:14px;height:100%;min-height:104px}
 #hubCardsGrid .hc-arrow{position:static;flex:none}
@@ -553,21 +552,34 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 .btn-ghost{min-height:40px;border-radius:10px}
 .view-pane .inp:focus,.modal-backdrop .inp:focus{border-color:#C89D3C;box-shadow:0 0 0 3px rgba(212,175,55,.25)}
 .vp-btn{position:absolute;left:10px;bottom:10px;z-index:30;min-width:96px;min-height:40px;border:1px solid rgba(212,175,55,.7);border-radius:10px;background:rgba(6,13,27,.82);color:#fff;font-weight:700;cursor:pointer}
+
+/* ===== login name, centre play, smooth tabs ===== */
+.lx-hero h1{max-width:none;font-size:clamp(28px,4.4vw,52px)}
+.lx-hero p{display:block;margin-top:8px;font-size:14px}
+.lx-tag{margin-top:10px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--a-mute)}
+.tap-play{z-index:20;min-height:48px;white-space:nowrap;touch-action:manipulation}
+.view-pane.active{animation:paneIn .25s ease-out}
+@keyframes paneIn{from{opacity:0}}
+button,.stab,.hub-card{touch-action:manipulation}
+.stab,.btn-ghost,.btn-pri{transition:background-color .2s,color .2s,border-color .2s}
+html{scroll-behavior:smooth}
+.tbl-wrap,.sub-tabs{-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
 
 <div class="boot-splash" id="bootSplash">
   <div class="boot-spinner"></div>
-  <div style="font-size:15px;font-weight:800">Opening TARA One…</div>
+  <div style="font-size:15px;font-weight:800">Opening TARA Team Hub…</div>
 </div>
 
 <!-- LOGIN VIEW -->
 <div id="authScreen">
-  <button type="button" id="authThemeBtn" aria-label="Switch light or dark theme" onclick="document.getElementById('themeBtn').click()">◐</button>
+  <button type="button" class="theme-toggle" id="authThemeBtn" aria-label="Switch theme" onclick="document.getElementById('themeBtn').click()"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <section class="lx-hero">
-    <div class="lx-brand"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="" onerror="this.style.display='none'"><span>TARA One<small>TARA Team workspace</small></span></div>
-    <h1><span>Work Like a Job.</span><span>Earn Like a Business.</span></h1>
+    <div class="lx-brand"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="" onerror="this.style.display='none'"></div>
+    <h1>TARA Team Hub</h1>
+    <p>Made for the TARA team</p>
   </section>
   <main class="lx-main"><div class="lx-card">
     <h2>Sign in to your workspace</h2>
@@ -587,6 +599,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
     <button type="button" class="btn-login" id="loginSubmitBtn">Sign in</button>
     <div class="err-box" id="loginError" role="alert"></div>
     <p class="lx-note">Single-device access: signing in here ends your other session.</p>
+    <p class="lx-tag">Work Like a Job. Earn Like a Business.</p>
   </div></main>
 </div>
 
@@ -601,7 +614,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
           </button>
           <div class="tb-logo" id="tbLogoBox"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
           <div style="min-width:0">
-            <div class="tb-title" id="tbMainTitle">TARA One</div>
+            <div class="tb-title" id="tbMainTitle">TARA Team Hub</div>
             <div class="tb-sub"><span class="gold-dot"></span><span id="tbUserRole">Active Member</span></div>
           </div>
         </div>
@@ -644,7 +657,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
   <!-- MAIN PORTAL HUB -->
   <div class="hub-wrap" id="hubHome">
     <div class="hub-welcome">
-      <div class="hub-tag">● TARA One</div>
+      <div class="hub-tag">● TARA Team Hub</div>
       <h1 id="hubWelcomeName">Welcome back</h1>
       <p id="hubWelcomeSub">Tap any unlocked module below to open it.</p>
     </div>
@@ -662,7 +675,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
       <section class="view-pane" id="pane-academy">
         <div class="acad-banner">
           <div>
-            <h2 id="acadTitle">TARA Executive Training Academy</h2>
+            <h2 id="acadTitle">Training Academy</h2>
             <p id="acadSubText">Complete each module in sequence to unlock the next.</p>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
@@ -742,7 +755,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
         <div class="card" id="qcDone" style="display:none;border-color:var(--gold)"></div>
         <div id="qcList"></div>
         <div id="qcStage" style="display:none">
-          <div class="video-card" id="qcCard"><div id="qcMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="qcPlay">▶ Tap to play</button><button type="button" class="vp-btn" id="qcToggle">▶ Play</button><button type="button" class="fs-btn" id="qcFs" aria-label="Full screen">⛶</button></div>
+          <div class="video-card" id="qcCard"><div id="qcMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="qcPlay">▶ Tap to play</button><button type="button" class="unmute-hint" id="qcUnmute">Tap to unmute</button><button type="button" class="vp-btn" id="qcToggle">▶ Play</button><button type="button" class="fs-btn" id="qcFs" aria-label="Full screen">⛶</button></div>
           <div class="qc-bar"><b id="qcModTitle"></b><span id="qcStatus"></span></div>
           <div class="card" id="qcQuiz"></div>
         </div>
@@ -1031,7 +1044,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 
       <!-- PROFILE -->
       <section class="view-pane" id="pane-profile">
-        <div class="sec-head"><div><h2>My Executive Profile</h2><p>Verified workspace identity, shift target, and security PIN</p></div></div>
+        <div class="sec-head"><div><h2>My Profile</h2><p>Verified workspace identity, shift target, and security PIN</p></div></div>
         <div class="split-2">
           <div class="card">
             <h3 style="font-size:16px;font-weight:800;margin-bottom:8px">Account & Shift Details</h3>
@@ -1645,7 +1658,7 @@ function showHubHome(pushHistory) {
   document.getElementById("hubHome").style.display = "block";
   document.getElementById("backToHubBtn").classList.remove("show");
   document.getElementById("tbLogoBox").style.display = "block";
-  document.getElementById("tbMainTitle").textContent = "TARA One";
+  document.getElementById("tbMainTitle").textContent = "TARA Team Hub";
   window.scrollTo({ top: 0, behavior: "instant" });
   if (pushHistory) { try { history.pushState({ module: null }, "", location.pathname); } catch (e) {} }
 }
@@ -1726,7 +1739,7 @@ async function loadAcademyModule() {
     acCompleted = data.completedIds || [];
     acResponses = data.responses || {};
 
-    document.getElementById("acadTitle").textContent = acConfig.COURSE_TITLE || "TARA Executive Training Academy";
+    document.getElementById("acadTitle").textContent = "Training Academy";
     updateAcadProgress();
     renderAcadSidebar();
 
@@ -2028,7 +2041,7 @@ function restartAcadMedia() {
 document.getElementById("acadTapPlayBtn").onclick = () => {
   hideAcadTapPlay(); acIdleSecs = 0;
   try {
-    if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
+    if (ytPlayer && ytPlayer.playVideo) forcePlay(ytPlayer, "acadUnmuteBtn");
     else if (bunnyPlayer) bunnyPlayer.play();
     else { const aud = document.getElementById("acadHtmlAudio"); if (aud) aud.play(); }
   } catch (e) {}
@@ -2085,7 +2098,7 @@ function mountAcadMedia(mod) {
               } catch (x) {}
             }, 1800);
           },
-          onStateChange: e => { if (e.data === 1) { hideAcadTapPlay(); acIdleSecs = 0; } if (e.data === 0) onAcadMediaEnded(); }
+          onStateChange: e => { if (e.data === 1) { hideAcadTapPlay(); acIdleSecs = 0; const y = document.querySelector("#acadMediaMount .yshield"); if (y) y.style.pointerEvents = ""; } if (e.data === 0) onAcadMediaEnded(); }
         }
       });
     };
@@ -2241,7 +2254,28 @@ function qcSave() {
   try { localStorage.setItem(qcStoreKey(qcCur.id), JSON.stringify({ max: qcMax, watched: qcWatched })); } catch (e) {}
 }
 function qcPause() { try { if (qcPlayer && qcPlayer.getPlayerState() === 1) { qcPlayer.pauseVideo(); qcEl("qcPlay").classList.add("show"); } } catch (e) {} }
-function qcPlayNow() { try { qcPlayer.playVideo(); qcEl("qcPlay").classList.remove("show"); } catch (e) {} }
+function forcePlay(p, unmuteId) {
+  if (!p || !p.playVideo) return showToast("Video is still loading. Try again in a moment.");
+  const frame = p.getIframe(), shield = frame.parentElement.querySelector(".yshield");
+  const running = () => { try { return [1, 3].includes(p.getPlayerState()); } catch (e) { return true; } };
+  p.playVideo();
+  setTimeout(() => {
+    if (!frame.isConnected || running() || pcTimer || document.hidden) return;
+    p.mute(); p.playVideo();
+    const u = document.getElementById(unmuteId);
+    u.style.display = "block";
+    u.onclick = () => { p.unMute(); u.style.display = "none"; };
+    setTimeout(() => {
+      if (!frame.isConnected || running() || !shield) return;
+      shield.style.pointerEvents = "none";
+      showToast("Tap the video once more to start it.");
+    }, 1200);
+  }, 1200);
+}
+function qcPlayNow() {
+  qcEl("qcPlay").classList.remove("show");
+  try { forcePlay(qcPlayer, "qcUnmute"); } catch (e) {}
+}
 function qcStop() {
   qcLoadSeq++;
   qcSave(); clearInterval(qcTimer);
@@ -2249,6 +2283,7 @@ function qcStop() {
   qcPlayer = null; qcCur = null;
   exitAcadFullscreen();
   qcEl("qcMount").innerHTML = "";
+  qcEl("qcUnmute").style.display = "none";
 }
 function qcNormalise(data) {
   const quizzes = data.quizzes || [];
@@ -2279,7 +2314,7 @@ async function loadQcModule() {
     const prog = data.progress || {};
     qcDoneIds = (data.completedIds || prog.completedIds || []).map(String);
     qcResp = data.responses || prog.responses || {};
-    qcEl("qcTitle").textContent = (data.config && data.config.COURSE_TITLE) || "2CC Qualification";
+    qcEl("qcTitle").textContent = "2CC Qualification";
     const next = qcMods.find(m => !qcDoneIds.includes(m.id)) || qcMods[0];
     if (!next) { qcEl("qcList").textContent = "No active 2CC modules yet."; return; }
     qcOpen(next);
@@ -2325,7 +2360,7 @@ function qcOpen(mod) {
         onReady: e => { if (!qcWatched && qcMax > 0) e.target.cueVideoById(ytId, qcMax); qcEl("qcPlay").classList.add("show"); qcTimer = setInterval(qcTick, 500); },
         onPlaybackRateChange: e => { if (e.data !== 1) e.target.setPlaybackRate(1); },
         onStateChange: e => {
-          if (e.data === 1) qcEl("qcPlay").classList.remove("show");
+          if (e.data === 1) { qcEl("qcPlay").classList.remove("show"); const y = qcEl("qcMount").querySelector(".yshield"); if (y) y.style.pointerEvents = ""; }
           if (e.data === 0 && !qcWatched) {
             const d = qcPlayer.getDuration();
             if (d > 0 && qcMax >= d * 0.95) { qcWatched = true; qcSave(); qcEl("qcStatus").textContent = "Completed viewing"; qcRenderQuiz(); }
@@ -2417,7 +2452,7 @@ document.getElementById("acadToggle").onclick = () => {
   try {
     const p = ytPlayer && ytPlayer.playVideo ? ytPlayer : null;
     if (acadIsPlaying()) p ? p.pauseVideo() : bunnyPlayer.pause();
-    else { hideAcadTapPlay(); acIdleSecs = 0; p ? p.playVideo() : bunnyPlayer.play(); }
+    else { hideAcadTapPlay(); acIdleSecs = 0; p ? forcePlay(p, "acadUnmuteBtn") : bunnyPlayer.play(); }
   } catch (e) {}
 };
 setInterval(() => {

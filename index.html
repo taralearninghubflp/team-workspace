@@ -564,6 +564,27 @@ button,.stab,.hub-card{touch-action:manipulation}
 .stab,.btn-ghost,.btn-pri{transition:background-color .2s,color .2s,border-color .2s}
 html{scroll-behavior:smooth}
 .tbl-wrap,.sub-tabs{-webkit-overflow-scrolling:touch}
+
+/* ===== Login brand stack ===== */
+#authScreen .lx-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:calc(16px + var(--safe-t));padding-bottom:18px}
+#authScreen .lx-hero>*{position:relative}
+.lx-seal{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #D4AF37;box-shadow:0 0 0 5px rgba(212,175,55,.16);display:grid;place-items:center;overflow:hidden}
+.lx-seal img{width:74%;height:74%;object-fit:contain}
+#authScreen .lx-org{display:block;margin:12px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.22em;color:#D4AF37}
+#authScreen .lx-hero h1{margin:4px 0 0;font-size:clamp(19px,5.6vw,30px);font-weight:800;line-height:1.15;letter-spacing:.01em;max-width:none;text-wrap:balance}
+#authScreen .lx-motto{display:block;margin:6px 0 0;font-size:13px;color:#B8C3DD}
+#authScreen .lx-card{border-top:3px solid #D4AF37}
+#authScreen .lx-card h2::before{content:"🔒";margin-right:8px;font-size:.85em}
+#authScreen .inp,#authScreen .btn-login{min-height:50px}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){
+#authScreen .lx-hero{padding-inline:clamp(20px,4vw,56px)}
+#authScreen .lx-hero::before{content:"";position:absolute;left:50%;top:50%;width:720px;height:720px;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 58px,rgba(212,175,55,.13) 58px 59px);-webkit-mask:radial-gradient(circle,transparent 24%,#000 34%,transparent 70%);mask:radial-gradient(circle,transparent 24%,#000 34%,transparent 70%)}
+.lx-seal{width:92px;height:92px}
+#authScreen .lx-org{margin-top:28px;font-size:13px}
+#authScreen .lx-hero h1{font-size:clamp(24px,3.4vw,46px);margin-top:10px}
+#authScreen .lx-motto{margin-top:18px;padding-top:16px;font-size:15px;border-top:1px solid rgba(212,175,55,.45)}
+}
+@media(max-height:500px){.lx-seal{width:40px;height:40px}#authScreen .lx-org{margin-top:8px}#authScreen .lx-motto{margin-top:6px;padding-top:6px}}
 </style>
 </head>
 <body>
@@ -577,9 +598,10 @@ html{scroll-behavior:smooth}
 <div id="authScreen">
   <button type="button" class="theme-toggle" id="authThemeBtn" aria-label="Switch theme" onclick="document.getElementById('themeBtn').click()"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <section class="lx-hero">
-    <div class="lx-brand"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="" onerror="this.style.display='none'"></div>
-    <h1>TARA Team Hub</h1>
-    <p>Made for the TARA team</p>
+    <div class="lx-seal"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="" onerror="this.style.display='none'"></div>
+    <p class="lx-org">TARA TALENT SOLUTIONS</p>
+    <h1>TARA OPERATING SYSTEM</h1>
+    <p class="lx-motto">Work Like a Job. Earn Like a Business.</p>
   </section>
   <main class="lx-main"><div class="lx-card">
     <h2>Sign in to your workspace</h2>
@@ -599,7 +621,6 @@ html{scroll-behavior:smooth}
     <button type="button" class="btn-login" id="loginSubmitBtn">Sign in</button>
     <div class="err-box" id="loginError" role="alert"></div>
     <p class="lx-note">Single-device access: signing in here ends your other session.</p>
-    <p class="lx-tag">Work Like a Job. Earn Like a Business.</p>
   </div></main>
 </div>
 
@@ -750,7 +771,7 @@ html{scroll-behavior:smooth}
 
       <!-- 2CC QUALIFICATION -->
       <section class="view-pane" id="pane-2cc_qualification">
-        <div class="acad-banner"><div><h2 id="qcTitle">2CC Qualification</h2><p>Watch each video fully, then pass the quiz.</p></div>
+        <div class="acad-banner"><div><h2 id="qcTitle">2CC Qualification</h2><p>Watch each video in one go, then pass the quiz. If you leave midway, it starts again from 00:00.</p></div>
           <div style="display:flex;gap:8px;align-items:center"><span class="acad-pill" id="qcPill">0 / 0 Done</span><button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()">Refresh</button></div></div>
         <div class="card" id="qcDone" style="display:none;border-color:var(--gold)"></div>
         <div id="qcList"></div>
@@ -2234,7 +2255,7 @@ document.getElementById("acadSubmitQuizBtn").onclick = async () => {
    MODULE: 2CC QUALIFICATION
    ========================================================= */
 const QC_KEY = "2cc_qualification";
-let qcMods = [], qcDoneIds = [], qcResp = {}, qcCur = null, qcPlayer = null, qcTimer = null, qcMax = 0, qcWatched = false, qcSaveTick = 0, qcLoadSeq = 0;
+let qcMods = [], qcDoneIds = [], qcResp = {}, qcCur = null, qcPlayer = null, qcTimer = null, qcMax = 0, qcWatched = false, qcLoadSeq = 0;
 const qcEl = id => document.getElementById(id);
 
 function qcApplyAccess(data) {
@@ -2249,10 +2270,25 @@ function qcApplyAccess(data) {
   }
 }
 const qcStoreKey = id => `tara_2cc_${currentUser.fboId}_${id}`;
-function qcSave() {
-  if (!qcCur || !currentUser) return;
-  try { localStorage.setItem(qcStoreKey(qcCur.id), JSON.stringify({ max: qcMax, watched: qcWatched })); } catch (e) {}
+let qcPcDone = false;
+function qcRestart() {
+  qcMax = 0; qcPcDone = false;
+  try { qcPlayer.seekTo(0, true); qcPlayer.pauseVideo(); } catch (e) {}
+  qcEl("qcStatus").textContent = "Not finished"; qcEl("qcPlay").classList.add("show");
 }
+function qcPresence() {
+  qcPcDone = true; exitAcadFullscreen();
+  try { qcPlayer.pauseVideo(); } catch (e) {}
+  const end = Date.now() + PC_SECS * 1000;
+  document.getElementById("pcModal").classList.add("open");
+  pcTimer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    document.getElementById("pcSec").textContent = left + "s";
+    document.getElementById("pcRing").style.strokeDashoffset = 327 * (1 - left / PC_SECS);
+    if (left <= 0) { closePresenceCheck(); showToast("Presence check missed! Lesson restarted."); qcRestart(); }
+  }, 250);
+}
+document.getElementById("pcConfirmBtn").addEventListener("click", () => { if (qcCur && qcPlayer) qcPlayNow(); });
 function qcPause() { try { if (qcPlayer && qcPlayer.getPlayerState() === 1) { qcPlayer.pauseVideo(); qcEl("qcPlay").classList.add("show"); } } catch (e) {} }
 function forcePlay(p, unmuteId) {
   if (!p || !p.playVideo) return showToast("Video is still loading. Try again in a moment.");
@@ -2278,7 +2314,7 @@ function qcPlayNow() {
 }
 function qcStop() {
   qcLoadSeq++;
-  qcSave(); clearInterval(qcTimer);
+  clearInterval(qcTimer); closePresenceCheck();
   try { if (qcPlayer) qcPlayer.destroy(); } catch (e) {}
   qcPlayer = null; qcCur = null;
   exitAcadFullscreen();
@@ -2338,10 +2374,9 @@ function qcRenderList() {
 }
 function qcOpen(mod) {
   qcStop(); qcCur = mod;
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(qcStoreKey(mod.id))) || {}; } catch (e) {}
-  qcMax = Number(saved.max) || 0;
-  qcWatched = !!saved.watched || qcDoneIds.includes(mod.id);
+  try { localStorage.removeItem(qcStoreKey(mod.id)); } catch (e) {} // old saved partial progress
+  qcMax = 0; qcPcDone = false;
+  qcWatched = qcDoneIds.includes(mod.id);
   qcEl("qcStage").style.display = "block";
   qcEl("qcModTitle").textContent = mod.title;
   qcEl("qcStatus").textContent = qcWatched ? "Completed viewing" : "Not finished";
@@ -2357,13 +2392,13 @@ function qcOpen(mod) {
       videoId: ytId, width: "100%", height: "100%",
       playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
       events: {
-        onReady: e => { if (!qcWatched && qcMax > 0) e.target.cueVideoById(ytId, qcMax); qcEl("qcPlay").classList.add("show"); qcTimer = setInterval(qcTick, 500); },
+        onReady: e => { qcEl("qcPlay").classList.add("show"); qcTimer = setInterval(qcTick, 500); },
         onPlaybackRateChange: e => { if (e.data !== 1) e.target.setPlaybackRate(1); },
         onStateChange: e => {
           if (e.data === 1) { qcEl("qcPlay").classList.remove("show"); const y = qcEl("qcMount").querySelector(".yshield"); if (y) y.style.pointerEvents = ""; }
           if (e.data === 0 && !qcWatched) {
             const d = qcPlayer.getDuration();
-            if (d > 0 && qcMax >= d * 0.95) { qcWatched = true; qcSave(); qcEl("qcStatus").textContent = "Completed viewing"; qcRenderQuiz(); }
+            if (d > 0 && qcMax >= d * 0.95) { qcWatched = true; qcEl("qcStatus").textContent = "Completed viewing"; qcRenderQuiz(); }
             else qcPlayer.seekTo(qcMax, true);
           }
         }
@@ -2388,11 +2423,11 @@ function qcTick() {
   if (t > qcMax + 2) { qcPlayer.seekTo(qcMax, true); return; }
   qcMax = Math.max(qcMax, t);
   if (d > 0) qcEl("qcStatus").textContent = `Watched ${Math.floor(qcMax / d * 100)}%`;
-  if (++qcSaveTick % 6 === 0) qcSave();
+  if (!qcPcDone && d >= 25 && t >= Math.max(15, d * 0.5)) qcPresence();
 }
 function qcRenderQuiz() {
   const box = qcEl("qcQuiz"), m = qcCur;
-  if (!qcWatched) { box.innerHTML = "🔒 Finish the video to unlock the quiz and reflection."; return; }
+  if (!qcWatched) { box.innerHTML = "🔒 Watch the full video in one go to unlock the quiz and reflection."; return; }
   const r = qcResp[m.id];
   box.innerHTML = (r ? `<p>✅ Completed${r.scorePct != null ? ` with ${esc(r.scorePct)}%` : ""}</p>` : "") +
     m.questions.map(q => `<div class="q-card"><div style="font-weight:800;margin-bottom:8px">Q${esc(q.qNo)}. ${esc(q.question)}</div>${Object.entries(q.options).map(([k, v]) => `<label class="opt-lbl"><input type="radio" name="qcq_${esc(q.qNo)}" value="${k}"><span><b>${k})</b> ${esc(v)}</span></label>`).join("")}</div>`).join("") +
@@ -2439,9 +2474,8 @@ function qcShowDone(data) {
 }
 qcEl("qcPlay").onclick = qcPlayNow;
 qcEl("qcToggle").onclick = () => { if (qcPlayer && qcPlayer.getPlayerState) qcPlayer.getPlayerState() === 1 ? qcPause() : qcPlayNow(); };
-document.addEventListener("visibilitychange", () => { if (document.hidden) { qcPause(); qcSave(); } });
+document.addEventListener("visibilitychange", () => { if (document.hidden) qcPause(); });
 window.addEventListener("blur", () => setTimeout(() => { if (!document.hasFocus()) qcPause(); }, 100));
-window.addEventListener("pagehide", qcSave);
 
 /* PLAY / PAUSE (Academy + 2CC) */
 function acadIsPlaying() {

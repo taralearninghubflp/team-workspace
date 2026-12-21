@@ -585,6 +585,71 @@ html{scroll-behavior:smooth}
 #authScreen .lx-motto{margin-top:18px;padding-top:16px;font-size:15px;border-top:1px solid rgba(212,175,55,.45)}
 }
 @media(max-height:500px){.lx-seal{width:40px;height:40px}#authScreen .lx-org{margin-top:8px}#authScreen .lx-motto{margin-top:6px;padding-top:6px}}
+
+/* ===== Executive UI v2 (mobile first) ===== */
+:root,[data-theme=light]{--bg:#F3F5F9;--card:#FFF;--ink:#101B33;--mute:#5A6782;--line:#E0E6F0;--sh:0 1px 2px rgba(16,27,51,.06),0 8px 24px -18px rgba(16,27,51,.35)}
+[data-theme=dark]{--bg:#080E1C;--card:#111A2F;--ink:#ECF1FB;--mute:#96A5C3;--line:#223050;--sh:0 1px 2px rgba(0,0,0,.4)}
+body::before,body::after,.sticky-header-wrap::after,.hub-welcome::after,.hub-card::before,#authScreen .btn-login::after{display:none!important}
+body{background:var(--bg)!important}
+h1,h2,h3,.tb-title,.hc-title,#hubWelcomeName{background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+.topbar{background:#0B1635!important;border-bottom:2px solid #C89D3C!important}
+.hub-wrap{max-width:1180px;padding:14px 12px calc(32px + var(--safe-b))}
+.hub-welcome{background:#0B1635!important;border:0!important;border-left:4px solid #D4AF37!important;border-radius:14px!important;padding:18px!important;box-shadow:var(--sh)!important;animation:none!important}
+#hubCardsGrid{gap:10px}
+#hubCardsGrid .hub-card{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)!important;animation:none;min-height:88px;padding:14px}
+#hubCardsGrid .hub-card:not(.restricted):hover,#hubCardsGrid .hub-card:focus-visible{border-color:#C89D3C!important;transform:translateY(-1px)}
+.hc-icon{width:48px;height:48px;border-radius:12px;background:var(--gold-soft)!important;border:1px solid rgba(200,157,60,.35);box-shadow:none!important;color:var(--ink)}
+.view-pane .card,.acad-stat,.kpi-card,.tec-box,.prof-row{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+.view-pane .card{padding:16px;border:1px solid var(--line)}
+.sec-head{gap:8px;flex-wrap:wrap}
+.sub-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px}
+.sub-tabs::-webkit-scrollbar{display:none}
+.sub-tabs .stab{flex:1 0 auto;min-height:42px;white-space:nowrap;border-color:transparent}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi-val{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.view-pane .inp,.modal-card .inp{min-height:48px;border-radius:10px;font-size:16px;width:100%}
+.view-pane textarea.inp{min-height:110px}
+.btn-pri,.btn-gold{min-height:48px;box-shadow:none!important}
+.tbl-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+th{white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid #D4AF37;outline-offset:2px}
+@media(max-width:640px){
+.view-pane .card{padding:14px;border-radius:12px}
+.view-pane .btn-pri,.view-pane .btn-gold{width:100%}
+.modal-backdrop{align-items:flex-end!important;padding:0!important}
+.modal-card{width:100%!important;max-width:100%!important;max-height:90dvh;overflow-y:auto;border-radius:20px 20px 0 0!important;padding-bottom:calc(18px + var(--safe-b))!important}
+}
+@media(min-width:900px){.hub-wrap{padding:24px 24px 48px}#hubCardsGrid{gap:14px}}
+/* Login */
+#authScreen{--a-bg:#F3F5F9;background:var(--a-bg)!important;display:flex;flex-direction:column;min-height:100dvh}
+[data-theme=dark] #authScreen{--a-bg:#080E1C;--a-card:#111A2F;--a-line:#223050}
+#authScreen .lx-hero{flex:none;background:#0B1635;border:0;padding:calc(22px + var(--safe-t)) 20px 54px}
+#authScreen .lx-hero::before{display:none}
+.lx-seal{width:56px;height:56px;border-radius:14px;border:1px solid #D4AF37;box-shadow:none}
+#authScreen .lx-org{margin-top:12px;font-size:11px}
+#authScreen .lx-hero h1{font-size:clamp(20px,5.8vw,26px);color:#fff}
+#authScreen .lx-motto{margin-top:6px;border:0;padding:0}
+#authScreen .lx-main{flex:1;align-items:flex-start;padding:0 14px calc(20px + var(--safe-b));margin-top:-34px;position:relative}
+#authScreen .lx-card{border:1px solid var(--a-line);border-radius:18px;padding:22px 18px;max-width:420px;box-shadow:0 20px 44px -28px rgba(6,13,27,.55);backdrop-filter:none;background:var(--a-card)!important;animation:none}
+#authScreen .lx-card>*{animation:none}
+#authScreen .lx-card h2{font-size:20px}
+#authScreen .lx-card h2::before{content:none}
+#authScreen .lx-sub{margin-bottom:16px}
+#authScreen label{font-size:13px;font-weight:600;text-transform:none;letter-spacing:0}
+#authScreen .inp{min-height:52px;border-radius:12px;background:var(--a-bg)}
+#authScreen .btn-login{width:100%;min-height:52px;border-radius:12px;font-size:16px;background:#0B1635!important;color:#fff!important}
+[data-theme=dark] #authScreen .btn-login{background:#D4AF37!important;color:#080E1C!important}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){
+#authScreen{display:grid;grid-template-columns:1fr 1fr}
+#authScreen .lx-hero{padding:32px}
+#authScreen .lx-main{margin:0;align-items:center;padding:64px 24px 24px}
+#authScreen .lx-card{padding:36px}
+.lx-seal{width:88px;height:88px;border-radius:22px}
+#authScreen .lx-org{margin-top:24px;font-size:13px}
+#authScreen .lx-hero h1{font-size:clamp(24px,3.2vw,42px)}
+#authScreen .lx-motto{margin-top:14px;font-size:15px}
+}
+@media(max-height:500px){.lx-seal{width:44px;height:44px}#authScreen .lx-card{padding:16px}#authScreen .lx-main{padding-top:56px}}
 </style>
 </head>
 <body>
@@ -604,8 +669,8 @@ html{scroll-behavior:smooth}
     <p class="lx-motto">Work Like a Job. Earn Like a Business.</p>
   </section>
   <main class="lx-main"><div class="lx-card">
-    <h2>Sign in to your workspace</h2>
-    <p class="lx-sub">Use your FBO ID, registered email or mobile number.</p>
+    <h2>Member sign in</h2>
+    <p class="lx-sub">Enter your ID and PIN to continue.</p>
     <div class="field">
       <label for="loginId">FBO ID / Email / Mobile</label>
       <input type="text" id="loginId" class="inp" inputmode="email" placeholder="TTS-2511-95944 or mobile/email" autocomplete="username" autocapitalize="none">

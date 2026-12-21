@@ -497,6 +497,44 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 [data-theme=dark] tr.row-today td{background:color-mix(in srgb,var(--gold) 11%,var(--card))}
 .tbl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute)}
 .tbl-foot b{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ===== Executive login ===== */
+#authScreen{--a-bg:#F7F8FA;--a-card:#FFF;--a-ink:#0B1635;--a-mute:#5B6880;--a-line:#DDE2EC;position:fixed;inset:0;z-index:1000;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;overflow:hidden auto;background:var(--a-bg);color:var(--a-ink)}
+[data-theme=dark] #authScreen{--a-bg:#060D1B;--a-card:#0B1635;--a-ink:#F5F7FC;--a-mute:#9AA8C7;--a-line:#22315A}
+.lx-hero{background:#0B1635;color:#fff;border-bottom:2px solid #C89D3C;padding:calc(20px + var(--safe-t)) max(22px,env(safe-area-inset-right)) 24px max(22px,env(safe-area-inset-left))}
+.lx-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding-right:52px}
+.lx-brand img{width:32px;height:32px;border-radius:8px;background:#fff;padding:2px}
+.lx-hero h1{font-size:clamp(22px,3.4vw,42px);line-height:1.15;letter-spacing:-.025em;margin:18px 0 0;max-width:13em}
+.lx-hero p{display:none;color:#B8C3DD;margin-top:16px;max-width:34em;font-size:15px}
+.lx-main{display:flex;justify-content:center;align-items:center;padding:24px max(16px,env(safe-area-inset-right)) calc(24px + var(--safe-b)) max(16px,env(safe-area-inset-left))}
+.lx-card{width:100%;max-width:400px;background:var(--a-card);border:1px solid var(--a-line);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:0 1px 2px rgba(6,13,27,.06),0 18px 40px -24px rgba(6,13,27,.35)}
+.lx-card h2{font-size:21px;letter-spacing:-.015em}
+.lx-sub{color:var(--a-mute);font-size:13.5px;margin:4px 0 20px}
+.lx-note{color:var(--a-mute);font-size:12px;margin-top:14px;text-align:center}
+.lx-card>*{animation:lxIn .45s cubic-bezier(.2,.7,.2,1) both}
+.lx-card>:nth-child(2){animation-delay:.04s}.lx-card>:nth-child(3){animation-delay:.08s}.lx-card>:nth-child(4){animation-delay:.12s}.lx-card>:nth-child(5){animation-delay:.16s}.lx-card>:nth-child(n+6){animation-delay:.2s}
+@keyframes lxIn{from{opacity:0;transform:translate3d(0,8px,0)}}
+#authScreen .inp{font-size:16px;color:var(--a-ink);background:var(--a-card);border:1px solid var(--a-line);border-radius:9px;transition:border-color .15s,box-shadow .15s}
+#authScreen .inp:focus{border-color:#C89D3C;box-shadow:0 0 0 3px rgba(212,175,55,.28)}
+#authScreen .btn-login{position:relative;overflow:hidden;gap:8px;border-radius:9px;background:#0B1635;border:1px solid #0B1635}
+[data-theme=dark] #authScreen .btn-login{background:#D4AF37;border-color:#D4AF37;color:#060D1B}
+#authScreen .btn-login::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.3),transparent 65%);transform:translateX(-110%);animation:lxShine 3.6s ease-in-out 1s infinite;pointer-events:none}
+@keyframes lxShine{35%,100%{transform:translateX(110%)}}
+#authScreen .spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite}
+#authThemeBtn{position:fixed;z-index:2;top:calc(14px + var(--safe-t));right:max(14px,env(safe-area-inset-right));width:40px;height:40px;border-radius:9px;border:1px solid rgba(212,175,55,.55);background:#0B1635;color:#D4AF37;cursor:pointer;font-size:17px}
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){
+#authScreen{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(100%,max-content);align-content:stretch}
+.lx-hero{display:flex;flex-direction:column;justify-content:center;border-bottom:0;border-right:2px solid #C89D3C;padding-left:max(clamp(22px,5vw,72px),env(safe-area-inset-left));padding-right:clamp(20px,4vw,56px)}
+.lx-hero p{display:block}}
+@media(max-height:500px){.lx-hero p{display:none}.lx-card{padding:18px}.lx-sub{margin-bottom:10px}.lx-main{padding-top:64px}}
+/* ===== 2CC Qualification ===== */
+#pane-2cc_qualification .card{margin-bottom:12px}
+#qcList{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+#qcList button{flex:0 0 auto;max-width:240px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:700}
+#qcList button.cur{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+#qcList button:disabled{opacity:.5;cursor:not-allowed}
+#qcCard{max-width:960px}
+.qc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;font-size:13px;max-width:960px}
 </style>
 </head>
 <body>
@@ -507,23 +545,16 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 </div>
 
 <!-- LOGIN VIEW -->
-<div class="auth-screen" id="authScreen">
-  <section class="auth-hero">
-    <div class="auth-hero-inner">
-      <div class="brand-pill">
-        <img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA" onerror="this.style.display='none'">
-        <span>TARA TALENT SOLUTIONS</span>
-      </div>
-      <h1>TARA Executive <em>Workspace</em></h1>
-      <p>Your daily sessions, training academy, attendance, active leads, sessions funnel, and team rankings in one clean portal.</p>
-      <span class="auth-tag">Work Like a Job. Earn Like a Business.</span>
-    </div>
+<div id="authScreen">
+  <button type="button" id="authThemeBtn" aria-label="Switch light or dark theme" onclick="document.getElementById('themeBtn').click()">◐</button>
+  <section class="lx-hero">
+    <div class="lx-brand"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="" onerror="this.style.display='none'">TARA Talent Solutions</div>
+    <h1>Work Like a Job. Earn Like a Business.</h1>
+    <p>Your sessions, training, attendance, leads and team rankings in one executive workspace.</p>
   </section>
-
-  <main class="auth-card">
-    <h2>Sign in</h2>
-    <p class="sub">Use your FBO ID, registered email or mobile number.</p>
-    <div class="sec-badge"><i></i> Single-Device Protected Access</div>
+  <main class="lx-main"><div class="lx-card">
+    <h2>Sign in to your workspace</h2>
+    <p class="lx-sub">Use your FBO ID, registered email or mobile number.</p>
     <div class="field">
       <label for="loginId">FBO ID / Email / Mobile</label>
       <input type="text" id="loginId" class="inp" inputmode="email" placeholder="TTS-2511-95944 or mobile/email" autocomplete="username" autocapitalize="none">
@@ -538,7 +569,8 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
     <label class="remember"><input type="checkbox" id="rememberId" checked> Stay signed in on this device</label>
     <button type="button" class="btn-login" id="loginSubmitBtn">Sign in</button>
     <div class="err-box" id="loginError" role="alert"></div>
-  </main>
+    <p class="lx-note">Single-device access: signing in here ends your other session.</p>
+  </div></main>
 </div>
 
 <!-- MAIN PORTAL APP -->
@@ -682,6 +714,19 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
               <div class="err-box" id="acadQuizErr"></div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- 2CC QUALIFICATION -->
+      <section class="view-pane" id="pane-2cc_qualification">
+        <div class="acad-banner"><div><h2 id="qcTitle">2CC Qualification</h2><p>Watch each video fully, then pass the quiz.</p></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="acad-pill" id="qcPill">0 / 0 Done</span><button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()">Refresh</button></div></div>
+        <div class="card" id="qcDone" style="display:none;border-color:var(--gold)"></div>
+        <div id="qcList"></div>
+        <div id="qcStage" style="display:none">
+          <div class="video-card" id="qcCard"><div id="qcMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="qcPlay">▶ Tap to play</button></div>
+          <div class="qc-bar"><b id="qcModTitle"></b><span id="qcStatus"></span><span><button type="button" class="btn-ghost" id="qcToggle">Play / Pause</button> <button type="button" class="btn-ghost" id="qcFs">Full screen</button></span></div>
+          <div class="card" id="qcQuiz"></div>
         </div>
       </section>
 
@@ -1108,6 +1153,7 @@ const MODULE_META = {
   performance: { badge: "Live Execution & Coaching", desc: "Today's rank & counts, team today count, funnel stages & coaching remarks." },
   leaderboard: { badge: "Rankings & Wall of Fame", desc: "Live standings across Overall, Activity, Revenue, Growth & Winners." },
   support: { badge: "Help & Ticket Desk", desc: "Raise and track support tickets for attribution, leads, attendance, or payouts." },
+  "2cc_qualification": { badge: "Video, Quiz & Certificate", desc: "Complete the 2CC qualification videos, quizzes and reflections." },
   profile: { badge: "Identity & Security", desc: "View your FBO ID, shift hours target (4h/7h), mentor, and update PIN." }
 };
 
@@ -1203,6 +1249,7 @@ function refreshCurrentModule() {
   else if (currentOpenModuleKey === "performance") loadPerformanceModule();
   else if (currentOpenModuleKey === "leaderboard") loadLeaderboardModule();
   else if (currentOpenModuleKey === "support") loadTicketsModule();
+  else if (currentOpenModuleKey === QC_KEY) loadQcModule();
 }
 
 /* COLLAPSIBLE LIVE LOGIN DRAWER */
@@ -1357,6 +1404,7 @@ function applySessionPayload(data) {
         { key: "support", title: "Help & Support Desk", icon: "🎫", allowed: true },
         { key: "profile", title: "My Profile", icon: "👤", allowed: true }
       ];
+  qcApplyAccess(data);
   initWorkspace(data.teamRoster || [], data.liveLogin);
 }
 
@@ -1535,6 +1583,7 @@ function openModule(key, pushHistory) {
     return;
   }
   if (key !== "academy") stopAcademyMedia();
+  else qcStop();
   liveDrawer.classList.remove("open");
   livePillBtn.classList.remove("open");
   currentOpenModuleKey = key;
@@ -1558,6 +1607,7 @@ function openModule(key, pushHistory) {
     else if (key === "performance") loadPerformanceModule();
     else if (key === "leaderboard") loadLeaderboardModule();
     else if (key === "support") loadTicketsModule();
+    else if (key === QC_KEY) loadQcModule();
   }
   window.scrollTo({ top: 0, behavior: "instant" });
   if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
@@ -1626,6 +1676,7 @@ document.getElementById("acadFsBtn").onclick = () => acIsFs() ? exitAcadFullscre
 document.addEventListener("keydown", e => { if (e.key === "Escape" && acIsFs()) exitAcadFullscreen(); });
 
 function stopAcademyMedia() {
+  qcStop();
   clearInterval(acInterval); acInterval = null;
   closePresenceCheck();
   exitAcadFullscreen();
@@ -2138,6 +2189,205 @@ document.getElementById("acadSubmitQuizBtn").onclick = async () => {
     }
   } finally { btn.disabled = false; btn.textContent = "Submit Quiz & Unlock Next Module ➔"; }
 };
+
+/* =========================================================
+   MODULE: 2CC QUALIFICATION
+   ========================================================= */
+const QC_KEY = "2cc_qualification";
+let qcMods = [], qcDoneIds = [], qcResp = {}, qcCur = null, qcPlayer = null, qcTimer = null, qcMax = 0, qcWatched = false, qcSaveTick = 0, qcLoadSeq = 0;
+const qcEl = id => document.getElementById(id);
+
+function qcApplyAccess(data) {
+  const u = data.user || {};
+  const raw = u.allowedTabs ?? u.Allowed_Tabs ?? data.allowedTabs;
+  let mod = activeModules.find(m => m.key === QC_KEY);
+  if (!mod) { mod = { key: QC_KEY, title: "2CC Qualification", icon: "🏅", allowed: false }; activeModules.push(mod); }
+  if (isAdminUser()) mod.allowed = true;
+  else if (raw != null) {
+    const tabs = String(raw).toLowerCase().split(/[,;|]/).map(t => t.trim());
+    mod.allowed = tabs.some(t => t === "all" || t === "admin" || t === QC_KEY);
+  }
+}
+const qcStoreKey = id => `tara_2cc_${currentUser.fboId}_${id}`;
+function qcSave() {
+  if (!qcCur || !currentUser) return;
+  try { localStorage.setItem(qcStoreKey(qcCur.id), JSON.stringify({ max: qcMax, watched: qcWatched })); } catch (e) {}
+}
+function qcPause() { try { if (qcPlayer && qcPlayer.getPlayerState() === 1) { qcPlayer.pauseVideo(); qcEl("qcPlay").classList.add("show"); } } catch (e) {} }
+function qcPlayNow() { try { qcPlayer.playVideo(); qcEl("qcPlay").classList.remove("show"); } catch (e) {} }
+function qcStop() {
+  qcLoadSeq++;
+  qcSave(); clearInterval(qcTimer);
+  try { if (qcPlayer) qcPlayer.destroy(); } catch (e) {}
+  qcPlayer = null; qcCur = null;
+  if (document.fullscreenElement === qcEl("qcCard")) document.exitFullscreen();
+  qcEl("qcCard").classList.remove("pseudo");
+  qcEl("qcMount").innerHTML = "";
+}
+function qcNormalise(data) {
+  const quizzes = data.quizzes || [];
+  return (data.modules || []).map(m => {
+    const id = String(m.id ?? m.moduleId ?? m.Module_ID);
+    let rows = m.questions || (Array.isArray(quizzes) ? quizzes.filter(q => String(q.moduleId ?? q.Module_ID) === id) : quizzes[id]) || [];
+    return {
+      id, title: m.title || m.Title || id,
+      media: m.mediaSource || m.videoUrl || m.Media_Source || m.Video_URL || "",
+      prompt: m.reflectionPrompt || m.Reflection_Prompt || "What did you learn from this module?",
+      questions: rows.map((q, i) => ({
+        qNo: q.qNo ?? q.Q_No ?? i + 1, question: q.question || q.Question || "",
+        options: Object.fromEntries(["A", "B", "C", "D"].map(k => [k, (q.options || {})[k] ?? q["option" + k] ?? q["Option_" + k]]).filter(o => o[1]))
+      }))
+    };
+  });
+}
+async function loadQcModule() {
+  qcStop();
+  const seq = qcLoadSeq;
+  qcEl("qcStage").style.display = "none"; qcEl("qcDone").style.display = "none";
+  qcEl("qcList").innerHTML = skelCards(1, 60);
+  try {
+    const data = await apiCall({ action: "GET_2CC" });
+    if (seq !== qcLoadSeq || currentOpenModuleKey !== QC_KEY) return;
+    if (!data.success) { qcEl("qcList").textContent = data.message || "Could not load 2CC modules. Tap Refresh."; return; }
+    qcMods = qcNormalise(data);
+    const prog = data.progress || {};
+    qcDoneIds = (data.completedIds || prog.completedIds || []).map(String);
+    qcResp = data.responses || prog.responses || {};
+    qcEl("qcTitle").textContent = (data.config && data.config.COURSE_TITLE) || "2CC Qualification";
+    const next = qcMods.find(m => !qcDoneIds.includes(m.id)) || qcMods[0];
+    if (!next) { qcEl("qcList").textContent = "No active 2CC modules yet."; return; }
+    qcOpen(next);
+    if (qcMods.every(m => qcDoneIds.includes(m.id))) qcShowDone(data);
+  } catch (e) { if (seq === qcLoadSeq) qcEl("qcList").textContent = "Could not load 2CC modules. Tap Refresh."; }
+}
+function qcRenderList() {
+  const box = qcEl("qcList"); box.innerHTML = "";
+  let open = true;
+  qcMods.forEach((m, i) => {
+    const done = qcDoneIds.includes(m.id), can = done || open;
+    if (!done) open = false;
+    const b = document.createElement("button");
+    b.type = "button"; b.disabled = !can; b.className = qcCur && qcCur.id === m.id ? "cur" : "";
+    b.textContent = `${done ? "✅" : can ? "▶" : "🔒"} ${i + 1}. ${m.title}`;
+    b.onclick = () => qcOpen(m);
+    box.appendChild(b);
+  });
+  const n = qcMods.filter(m => qcDoneIds.includes(m.id)).length;
+  qcEl("qcPill").textContent = `${n} / ${qcMods.length} Done`;
+}
+function qcOpen(mod) {
+  qcStop(); qcCur = mod;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(qcStoreKey(mod.id))) || {}; } catch (e) {}
+  qcMax = Number(saved.max) || 0;
+  qcWatched = !!saved.watched || qcDoneIds.includes(mod.id);
+  qcEl("qcStage").style.display = "block";
+  qcEl("qcModTitle").textContent = mod.title;
+  qcEl("qcStatus").textContent = qcWatched ? "Completed viewing" : "Not finished";
+  qcEl("qcPlay").classList.remove("show");
+  qcRenderList(); qcRenderQuiz();
+  const ytId = (String(mod.media).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
+  if (!ytId) { qcEl("qcMount").innerHTML = '<p style="color:#fff;padding:20px">This module needs a valid YouTube link. Please contact Admin.</p>'; return; }
+  qcEl("qcMount").innerHTML = '<div id="qcYtFrame"></div><div class="yshield"></div>';
+  const seq = qcLoadSeq;
+  const init = () => {
+    if (seq !== qcLoadSeq) return;
+    qcPlayer = new YT.Player("qcYtFrame", {
+      videoId: ytId, width: "100%", height: "100%",
+      playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
+      events: {
+        onReady: e => { if (!qcWatched && qcMax > 0) e.target.cueVideoById(ytId, qcMax); qcEl("qcPlay").classList.add("show"); qcTimer = setInterval(qcTick, 500); },
+        onPlaybackRateChange: e => { if (e.data !== 1) e.target.setPlaybackRate(1); },
+        onStateChange: e => {
+          if (e.data === 1) qcEl("qcPlay").classList.remove("show");
+          if (e.data === 0 && !qcWatched) {
+            const d = qcPlayer.getDuration();
+            if (d > 0 && qcMax >= d * 0.95) { qcWatched = true; qcSave(); qcEl("qcStatus").textContent = "Completed viewing"; qcRenderQuiz(); }
+            else qcPlayer.seekTo(qcMax, true);
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && YT.Player) init();
+  else {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev && prev(); init(); };
+    if (!document.getElementById("ytapi")) {
+      const t = document.createElement("script"); t.id = "ytapi"; t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t);
+    }
+  }
+}
+function qcTick() {
+  if (!qcPlayer || !qcPlayer.getPlayerState || qcPlayer.getPlayerState() !== 1) return;
+  if (document.hidden || !document.hasFocus()) return qcPause();
+  if (qcPlayer.getPlaybackRate() !== 1) qcPlayer.setPlaybackRate(1);
+  if (qcWatched) return;
+  const t = qcPlayer.getCurrentTime(), d = qcPlayer.getDuration();
+  if (t > qcMax + 2) { qcPlayer.seekTo(qcMax, true); return; }
+  qcMax = Math.max(qcMax, t);
+  if (d > 0) qcEl("qcStatus").textContent = `Watched ${Math.floor(qcMax / d * 100)}%`;
+  if (++qcSaveTick % 6 === 0) qcSave();
+}
+function qcRenderQuiz() {
+  const box = qcEl("qcQuiz"), m = qcCur;
+  if (!qcWatched) { box.innerHTML = "🔒 Finish the video to unlock the quiz and reflection."; return; }
+  const r = qcResp[m.id];
+  box.innerHTML = (r ? `<p>✅ Completed${r.scorePct != null ? ` with ${esc(r.scorePct)}%` : ""}</p>` : "") +
+    m.questions.map(q => `<div class="q-card"><div style="font-weight:800;margin-bottom:8px">Q${esc(q.qNo)}. ${esc(q.question)}</div>${Object.entries(q.options).map(([k, v]) => `<label class="opt-lbl"><input type="radio" name="qcq_${esc(q.qNo)}" value="${k}"><span><b>${k})</b> ${esc(v)}</span></label>`).join("")}</div>`).join("") +
+    `<div class="field" style="margin-top:12px"><label for="qcRef">${esc(m.prompt)}</label><textarea id="qcRef" class="inp"></textarea></div>
+     <button type="button" class="btn-pri" id="qcSubmit" style="width:100%">Submit quiz</button><div class="err-box" id="qcErr"></div>`;
+  qcEl("qcSubmit").onclick = qcSubmit;
+}
+async function qcSubmit() {
+  const mod = qcCur, quizAnswers = {};
+  for (const q of mod.questions) {
+    const sel = document.querySelector(`input[name="qcq_${q.qNo}"]:checked`);
+    if (!sel) return showToast(`Please answer Question ${q.qNo}.`);
+    quizAnswers[q.qNo] = sel.value;
+  }
+  const reflection = qcEl("qcRef").value.trim();
+  if (reflection.length < 15 || reflection.split(/\s+/).length < 3 || /(.)\1{4,}/.test(reflection)) return showToast("Please write at least 3 meaningful words about what you learned.");
+  const btn = qcEl("qcSubmit"), err = qcEl("qcErr");
+  btn.disabled = true; btn.textContent = "Submitting…"; err.style.display = "none";
+  try {
+    const data = await apiCall({ action: "SUBMIT_2CC_MODULE", moduleId: mod.id, quizAnswers, reflection });
+    if (qcCur !== mod) return;
+    if (!data.success || data.passed === false) {
+      err.textContent = data.message || `Not passed${data.scorePct != null ? ` (${data.scorePct}%)` : ""}. Review and try again.`;
+      err.style.display = "block"; return;
+    }
+    qcDoneIds = (data.completedIds || qcDoneIds).map(String);
+    qcResp = data.responses || qcResp;
+    showToast(data.message || "Module submitted.");
+    qcRenderList();
+    if (qcMods.every(m => qcDoneIds.includes(m.id))) { qcShowDone(data); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (qcDoneIds.includes(mod.id)) qcOpen(qcMods.find(m => !qcDoneIds.includes(m.id)));
+  } catch (e) {
+  } finally { btn.disabled = false; btn.textContent = "Submit quiz"; }
+}
+function qcShowDone(data) {
+  const url = String(data.pdfUrl || "");
+  const status = data.pdfStatus || (data.emailSent === true ? "Your PDF completion report has been emailed."
+    : data.emailSent === false ? "The PDF email could not be sent. Please contact Admin."
+    : url ? "Your PDF completion report has been generated." : "PDF and email status has not been reported by the server.");
+  const box = qcEl("qcDone");
+  box.style.display = "block";
+  box.innerHTML = `<h3>🏆 2CC Qualification complete</h3><p>${esc(status)}</p>` +
+    (isAdminUser() && url.startsWith("https://") ? `<a class="btn-gold" target="_blank" rel="noopener" href="${esc(url)}">Open PDF report (Admin)</a>` : "");
+}
+qcEl("qcPlay").onclick = qcPlayNow;
+qcEl("qcToggle").onclick = () => { if (qcPlayer && qcPlayer.getPlayerState) qcPlayer.getPlayerState() === 1 ? qcPause() : qcPlayNow(); };
+qcEl("qcFs").onclick = () => {
+  const c = qcEl("qcCard");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (c.classList.contains("pseudo")) c.classList.remove("pseudo");
+  else if (c.requestFullscreen) c.requestFullscreen();
+  else { c.classList.add("pseudo"); showToast("Tap Back to leave full screen."); }
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden) { qcPause(); qcSave(); } });
+window.addEventListener("blur", () => setTimeout(() => { if (!document.hasFocus()) qcPause(); }, 100));
+window.addEventListener("pagehide", qcSave);
 
 /* ATTENDANCE */
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1635">
 <meta name="color-scheme" content="light dark">
-<title>TARA Executive Workspace · Enterprise Portal</title>
+<title>TARA One · Team Workspace</title>
 <link rel="icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N">
 <link rel="preconnect" href="https://www.youtube.com">
@@ -535,22 +535,39 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 #qcList button:disabled{opacity:.5;cursor:not-allowed}
 #qcCard{max-width:960px}
 .qc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;font-size:13px;max-width:960px}
+
+/* ===== TARA One polish ===== */
+.lx-brand span{line-height:1.25;font-size:17px}.lx-brand small{display:block;font-size:12px;font-weight:500;color:#B8C3DD}
+.lx-hero h1{max-width:none;font-size:clamp(22px,3.6vw,44px)}.lx-hero h1 span{display:block}.lx-hero h1 span+span{color:#D4AF37}
+#hubCardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;align-items:stretch}
+#hubCardsGrid .hub-card{flex-direction:row;align-items:center;gap:14px;padding:16px;border-radius:14px;height:100%;min-height:104px}
+#hubCardsGrid .hc-arrow{position:static;flex:none}
+#hubCardsGrid .hub-card.restricted{opacity:.65;border-style:solid}
+.hub-locked-head{grid-column:1/-1;margin-top:14px;font-size:13px;font-weight:700;color:var(--mute)}
+.card{border-radius:14px}
+.stab{min-height:40px;border-radius:9px}
+.stab.active,[data-theme=dark] .stab.active{background:#0B1635;color:#fff;box-shadow:inset 0 -3px 0 #D4AF37}
+.btn-pri,.btn-pri:hover{background:#0B1635;color:#fff;border-radius:10px;min-height:44px}
+[data-theme=dark] .btn-pri{background:#D4AF37;color:#060D1B}
+#pane-academy #acadSubmitQuizBtn{background:#0B1635!important;border:1px solid #D4AF37;color:#fff}
+.btn-ghost{min-height:40px;border-radius:10px}
+.view-pane .inp:focus,.modal-backdrop .inp:focus{border-color:#C89D3C;box-shadow:0 0 0 3px rgba(212,175,55,.25)}
+.vp-btn{position:absolute;left:10px;bottom:10px;z-index:30;min-width:96px;min-height:40px;border:1px solid rgba(212,175,55,.7);border-radius:10px;background:rgba(6,13,27,.82);color:#fff;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 
 <div class="boot-splash" id="bootSplash">
   <div class="boot-spinner"></div>
-  <div style="font-size:15px;font-weight:800">Restoring TARA Workspace…</div>
+  <div style="font-size:15px;font-weight:800">Opening TARA One…</div>
 </div>
 
 <!-- LOGIN VIEW -->
 <div id="authScreen">
   <button type="button" id="authThemeBtn" aria-label="Switch light or dark theme" onclick="document.getElementById('themeBtn').click()">◐</button>
   <section class="lx-hero">
-    <div class="lx-brand"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="" onerror="this.style.display='none'">TARA Talent Solutions</div>
-    <h1>Work Like a Job. Earn Like a Business.</h1>
-    <p>Your sessions, training, attendance, leads and team rankings in one executive workspace.</p>
+    <div class="lx-brand"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="" onerror="this.style.display='none'"><span>TARA One<small>TARA Team workspace</small></span></div>
+    <h1><span>Work Like a Job.</span><span>Earn Like a Business.</span></h1>
   </section>
   <main class="lx-main"><div class="lx-card">
     <h2>Sign in to your workspace</h2>
@@ -584,7 +601,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
           </button>
           <div class="tb-logo" id="tbLogoBox"><img src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA"></div>
           <div style="min-width:0">
-            <div class="tb-title" id="tbMainTitle">TARA Executive Workspace</div>
+            <div class="tb-title" id="tbMainTitle">TARA One</div>
             <div class="tb-sub"><span class="gold-dot"></span><span id="tbUserRole">Active Member</span></div>
           </div>
         </div>
@@ -627,7 +644,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
   <!-- MAIN PORTAL HUB -->
   <div class="hub-wrap" id="hubHome">
     <div class="hub-welcome">
-      <div class="hub-tag">● TARA Executive Workspace</div>
+      <div class="hub-tag">● TARA One</div>
       <h1 id="hubWelcomeName">Welcome back</h1>
       <p id="hubWelcomeSub">Tap any unlocked module below to open it.</p>
     </div>
@@ -680,6 +697,7 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
               <div class="video-hud" id="acadHudBadge">● VIDEO · WATCH TO END</div>
               <button type="button" class="fs-btn" id="acadFsBtn" aria-label="Full screen">⛶</button>
               <div id="acadMediaMount"></div>
+              <button type="button" class="vp-btn" id="acadToggle">▶ Play</button>
               <button type="button" class="unmute-hint" id="acadUnmuteBtn">Tap to unmute</button>
               <button type="button" class="tap-play" id="acadTapPlayBtn">▶ Tap to play</button>
             </div>
@@ -724,8 +742,8 @@ tr.row-today td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
         <div class="card" id="qcDone" style="display:none;border-color:var(--gold)"></div>
         <div id="qcList"></div>
         <div id="qcStage" style="display:none">
-          <div class="video-card" id="qcCard"><div id="qcMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="qcPlay">▶ Tap to play</button></div>
-          <div class="qc-bar"><b id="qcModTitle"></b><span id="qcStatus"></span><span><button type="button" class="btn-ghost" id="qcToggle">Play / Pause</button> <button type="button" class="btn-ghost" id="qcFs">Full screen</button></span></div>
+          <div class="video-card" id="qcCard"><div id="qcMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="qcPlay">▶ Tap to play</button><button type="button" class="vp-btn" id="qcToggle">▶ Play</button><button type="button" class="fs-btn" id="qcFs" aria-label="Full screen">⛶</button></div>
+          <div class="qc-bar"><b id="qcModTitle"></b><span id="qcStatus"></span></div>
           <div class="card" id="qcQuiz"></div>
         </div>
       </section>
@@ -1538,7 +1556,14 @@ function renderHubCards() {
   const unlockedCount = activeModules.filter(m => m.allowed !== false).length;
   document.getElementById("hubAccessSummary").textContent = `${unlockedCount} of ${activeModules.length} Enabled`;
 
-  activeModules.forEach(mod => {
+  const ordered = [...activeModules].sort((a, b) => (a.allowed === false) - (b.allowed === false));
+  let lockedHead = false;
+  document.getElementById("hubAccessSummary").textContent = `${unlockedCount} available`;
+  ordered.forEach(mod => {
+    if (mod.allowed === false && !lockedHead) {
+      lockedHead = true;
+      grid.insertAdjacentHTML("beforeend", '<div class="hub-locked-head">Locked for your profile</div>');
+    }
     const isAllowed = mod.allowed !== false;
     const isExternalLms = mod.key === "lms";
     const meta = MODULE_META[mod.key] || { badge: "Module", desc: `Open ${mod.title}.` };
@@ -1550,9 +1575,9 @@ function renderHubCards() {
     card.innerHTML = `
       <div class="hc-icon">${esc(mod.icon)}</div>
       <div class="hc-body">
-        <span class="hc-badge">${isAllowed ? esc(meta.badge) : "🔒 Restricted"}</span>
+        ${isAllowed ? `<span class="hc-badge">${esc(meta.badge)}</span>` : ""}
         <div class="hc-title">${esc(mod.title)}</div>
-        <div class="hc-desc">${isAllowed ? esc(meta.desc) : "Access not enabled for your profile."}</div>
+        <div class="hc-desc">${isAllowed ? esc(meta.desc) : "Ask your Admin for access."}</div>
       </div>
       <div class="hc-arrow">${isAllowed ? (isExternalLms ? "↗" : "→") : "🔒"}</div>
     `;
@@ -1620,7 +1645,7 @@ function showHubHome(pushHistory) {
   document.getElementById("hubHome").style.display = "block";
   document.getElementById("backToHubBtn").classList.remove("show");
   document.getElementById("tbLogoBox").style.display = "block";
-  document.getElementById("tbMainTitle").textContent = "TARA Executive Workspace";
+  document.getElementById("tbMainTitle").textContent = "TARA One";
   window.scrollTo({ top: 0, behavior: "instant" });
   if (pushHistory) { try { history.pushState({ module: null }, "", location.pathname); } catch (e) {} }
 }
@@ -1628,7 +1653,7 @@ function showHubHome(pushHistory) {
 document.getElementById("backToHubBtn").onclick = () => showHubHome(true);
 window.addEventListener("popstate", e => {
   if (!currentUser) return;
-  if (acIsFs()) { exitAcadFullscreen(); try { history.pushState({ module: "academy" }, "", "#academy"); } catch (x) {} return; }
+  if (acIsFs()) { exitAcadFullscreen(); try { history.pushState({ module: currentOpenModuleKey }, "", "#" + currentOpenModuleKey); } catch (x) {} return; }
   if (e.state && e.state.module && isModuleAllowed(e.state.module) && e.state.module !== "lms") openModule(e.state.module, false);
   else showHubHome(false);
 });
@@ -1636,17 +1661,20 @@ window.addEventListener("popstate", e => {
 /* =========================================================
    MODULE 2: TRAINING ACADEMY
    ========================================================= */
+const fsCard = () => document.getElementById(currentOpenModuleKey === "2cc_qualification" ? "qcCard" : "acadMediaCard");
 function acIsFs() {
-  const b = document.getElementById("acadMediaCard");
+  const b = fsCard();
   return !!(document.fullscreenElement || document.webkitFullscreenElement || (b && b.classList.contains("pseudo")));
 }
 function updAcadFsBtn() {
-  const b = document.getElementById("acadFsBtn");
-  b.textContent = acIsFs() ? "✕" : "⛶";
-  b.setAttribute("aria-label", acIsFs() ? "Exit full screen" : "Full screen");
+  ["acadFsBtn", "qcFs"].forEach(id => {
+    const b = document.getElementById(id);
+    b.textContent = acIsFs() ? "✕" : "⛶";
+    b.setAttribute("aria-label", acIsFs() ? "Exit full screen" : "Full screen");
+  });
 }
 function enterAcadFullscreen() {
-  const box = document.getElementById("acadMediaCard");
+  const box = fsCard();
   const pseudo = () => { box.classList.add("pseudo"); document.body.style.overflow = "hidden"; updAcadFsBtn(); };
   const r = box.requestFullscreen || box.webkitRequestFullscreen;
   if (!r) return pseudo();
@@ -1658,8 +1686,7 @@ function enterAcadFullscreen() {
   } catch (e) { pseudo(); }
 }
 function exitAcadFullscreen() {
-  const box = document.getElementById("acadMediaCard");
-  if (box) box.classList.remove("pseudo");
+  ["acadMediaCard", "qcCard"].forEach(id => document.getElementById(id).classList.remove("pseudo"));
   document.body.style.overflow = "";
   try {
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
@@ -1672,7 +1699,7 @@ function exitAcadFullscreen() {
   if (!acIsFs() && screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
   updAcadFsBtn();
 }));
-document.getElementById("acadFsBtn").onclick = () => acIsFs() ? exitAcadFullscreen() : enterAcadFullscreen();
+document.getElementById("qcFs").onclick = document.getElementById("acadFsBtn").onclick = () => acIsFs() ? exitAcadFullscreen() : enterAcadFullscreen();
 document.addEventListener("keydown", e => { if (e.key === "Escape" && acIsFs()) exitAcadFullscreen(); });
 
 function stopAcademyMedia() {
@@ -2220,8 +2247,7 @@ function qcStop() {
   qcSave(); clearInterval(qcTimer);
   try { if (qcPlayer) qcPlayer.destroy(); } catch (e) {}
   qcPlayer = null; qcCur = null;
-  if (document.fullscreenElement === qcEl("qcCard")) document.exitFullscreen();
-  qcEl("qcCard").classList.remove("pseudo");
+  exitAcadFullscreen();
   qcEl("qcMount").innerHTML = "";
 }
 function qcNormalise(data) {
@@ -2378,16 +2404,29 @@ function qcShowDone(data) {
 }
 qcEl("qcPlay").onclick = qcPlayNow;
 qcEl("qcToggle").onclick = () => { if (qcPlayer && qcPlayer.getPlayerState) qcPlayer.getPlayerState() === 1 ? qcPause() : qcPlayNow(); };
-qcEl("qcFs").onclick = () => {
-  const c = qcEl("qcCard");
-  if (document.fullscreenElement) document.exitFullscreen();
-  else if (c.classList.contains("pseudo")) c.classList.remove("pseudo");
-  else if (c.requestFullscreen) c.requestFullscreen();
-  else { c.classList.add("pseudo"); showToast("Tap Back to leave full screen."); }
-};
 document.addEventListener("visibilitychange", () => { if (document.hidden) { qcPause(); qcSave(); } });
 window.addEventListener("blur", () => setTimeout(() => { if (!document.hasFocus()) qcPause(); }, 100));
 window.addEventListener("pagehide", qcSave);
+
+/* PLAY / PAUSE (Academy + 2CC) */
+function acadIsPlaying() {
+  try { return ytPlayer && ytPlayer.getPlayerState ? ytPlayer.getPlayerState() === 1 : bunnyPlaying; } catch (e) { return false; }
+}
+document.getElementById("acadToggle").onclick = () => {
+  if (pcTimer) return;
+  try {
+    const p = ytPlayer && ytPlayer.playVideo ? ytPlayer : null;
+    if (acadIsPlaying()) p ? p.pauseVideo() : bunnyPlayer.pause();
+    else { hideAcadTapPlay(); acIdleSecs = 0; p ? p.playVideo() : bunnyPlayer.play(); }
+  } catch (e) {}
+};
+setInterval(() => {
+  const set = (id, on) => { const t = on ? "❚❚ Pause" : "▶ Play", b = document.getElementById(id); if (b.textContent !== t) b.textContent = t; };
+  document.getElementById("acadToggle").style.display = (ytPlayer || bunnyPlayer) ? "block" : "none";
+  set("acadToggle", acadIsPlaying());
+  let q = false; try { q = qcPlayer.getPlayerState() === 1; } catch (e) {}
+  set("qcToggle", q);
+}, 400);
 
 /* ATTENDANCE */
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];

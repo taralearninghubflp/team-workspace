@@ -5,30 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>TARA OS · Core Skills Lab</title>
 <style>
-:root{--bg:#060D1B;--card:#0D1B30;--ink:#F8FAFC;--mute:#9FB0C7;--line:rgba(212,175,55,.22);--gold:#D4AF37;--ok:#16A34A;--warn:#F59E0B;--bad:#EF4444}
+:root{--bg:#060D1B;--card:#0D1B30;--card2:#12243F;--ink:#F8FAFC;--mute:#9FB0C7;--line:rgba(212,175,55,.22);--gold:#D4AF37;--ok:#16A34A;--warn:#F59E0B;--bad:#EF4444}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
-.wrap{max-width:1160px;margin:0 auto;display:grid;gap:14px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:16px;line-height:1.45}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
 .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.panel,.skill-item,.kit-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.skill-list{display:grid;gap:8px}
-.skill-item{text-align:left;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.skill-list{display:grid;gap:8px;margin-top:10px}
+.skill-item{width:100%;text-align:left;background:var(--card2);color:var(--ink);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .skill-item.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .skill-item.locked{opacity:.48;cursor:not-allowed}
-.pill{font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
-.p-cert{background:rgba(22,163,74,.18);color:#4ADE80}
-.p-elig{background:rgba(245,158,11,.18);color:#FBBF24}
-.p-lock{background:rgba(148,163,184,.15);color:var(--mute)}
-.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
-.kit-card.disabled{opacity:.5}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap}
+.p-cert{background:rgba(22,163,74,.2);color:#4ADE80}
+.p-elig{background:rgba(245,158,11,.2);color:#FBBF24}
+.p-open{background:rgba(59,130,246,.2);color:#93C5FD}
+.p-lock{background:rgba(148,163,184,.16);color:var(--mute)}
+.sub-list{display:grid;gap:8px;margin:12px 0}
+.sub-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;cursor:pointer}
+.sub-item.active{border-color:var(--gold)}
+.sub-item.done{border-color:rgba(22,163,74,.45)}
 .video-box{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:12px 0}
-.btn{padding:10px 14px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--gold);color:#060D1B}
-.btn.sec{background:#1E293B;color:var(--ink);border:1px solid rgba(255,255,255,.14)}
+.btn{padding:10px 16px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--gold);color:#060D1B;font-size:13.5px}
+.btn.sec{background:#1E293B;color:var(--ink);border:1px solid rgba(255,255,255,.15);text-decoration:none;display:inline-block}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.meta-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:8px 0}
+.quiz-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.q-card{background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -37,37 +42,40 @@ body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:v
     <div>
       <div class="eyebrow">TARA TALENT SOLUTIONS</div>
       <h1>Core Skills Lab</h1>
-      <small style="color:var(--mute)">Auto Eligibility Gate + 1-to-1 Mentor Certification</small>
+      <small style="color:var(--mute)">Structured Skill Mastery • Mentor Evaluation &amp; Sign-Off</small>
     </div>
-    <div id="certSummary" class="pill p-elig">1-to-1 Pending</div>
+    <div id="certSummary" class="pill p-elig">Certified Skills: 0/5</div>
   </div>
 
   <div class="grid">
     <aside class="panel">
-      <h3 style="margin-bottom:10px">Skills Sequence</h3>
+      <h3>8 Core Skills</h3>
       <div id="skillList" class="skill-list"></div>
     </aside>
 
     <main class="panel" id="workspace">
-      <p style="color:var(--mute)">Select an unlocked skill to begin.</p>
+      <p style="color:var(--mute)">Select an unlocked skill from the left panel to begin.</p>
     </main>
   </div>
 </div>
 
 <script>
-// Merge mode: portal apna auth + api call inject karega; standalone test ke liye fallback data diya hai.
-const CoreSkillsModule = (() => {
+// Test mode config: apna deployed Apps Script Web App URL yahaan paste karein
+const CS_API_URL = "";
+
+const CoreSkillsLab = (() => {
   const state = {
-    auth: null,
-    apiUrl: "",
+    auth: null, // merge ke waqt portal se { fboId, sessionToken } pass karein
     skills: [],
     certs: {},
-    activeId: null,
+    activeSkillId: null,
+    activeModId: null,
+    doneMods: new Set(),
     ytPlayer: null,
-    watchSec: 0,
-    maxPos: 0,
     timer: null,
-    flags: { script: false, audio: false, videoDone: false }
+    watchSec: 0,
+    reqSec: 120,
+    maxPos: 0
   };
 
   const ytId = u => {
@@ -75,175 +83,249 @@ const CoreSkillsModule = (() => {
     return m ? m[1] : null;
   };
 
-  function getVideos(skill) {
-    try {
-      const arr = JSON.parse(skill.videosJson || "[]");
-      if (Array.isArray(arr) && arr.length) return arr;
-    } catch {}
-    const id = ytId(skill.playlistUrl);
-    return id ? [{ id, title: skill.title, minSeconds: skill.minSeconds || 120 }] : [];
+  const fmtTime = s => {
+    const m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  };
+
+  function getPreviewData() {
+    return [
+      {
+        id: "CS_01", order: 1, title: "Screening Round", requiredForCert: "YES", unlocked: true,
+        items: [
+          { moduleId:"CS01_V01", itemOrder:1, title:"Screening Round - Video 1", contentType:"VIDEO", mediaSource:"https://youtu.be/8p13mWvxE5U", minSeconds:120 },
+          { moduleId:"CS01_V02", itemOrder:2, title:"Screening Round - Video 2", contentType:"VIDEO", mediaSource:"https://youtu.be/zwm4_BJCLZA", minSeconds:120 },
+          { moduleId:"CS01_V03", itemOrder:3, title:"Screening Round - Video 3", contentType:"VIDEO", mediaSource:"https://youtu.be/1fzLfX9fdSQ", minSeconds:120 },
+          { moduleId:"CS01_V04", itemOrder:4, title:"Screening Round - Video 4", contentType:"VIDEO", mediaSource:"https://youtu.be/rVHK8-SgaLI", minSeconds:120 },
+          { moduleId:"CS01_V05", itemOrder:5, title:"Screening Round - Video 5", contentType:"VIDEO", mediaSource:"https://youtu.be/kFgXzkEMPhE", minSeconds:120 },
+          { moduleId:"CS01_V06", itemOrder:6, title:"Screening Round - Video 6", contentType:"VIDEO", mediaSource:"https://youtu.be/8Fa31N8UfGA", minSeconds:120 },
+          { moduleId:"CS01_V07", itemOrder:7, title:"Screening Round - Video 7", contentType:"VIDEO", mediaSource:"https://youtu.be/f-9Pcn80MSs", minSeconds:120 },
+          { moduleId:"CS01_V08", itemOrder:8, title:"Screening Round - Video 8", contentType:"VIDEO", mediaSource:"https://youtu.be/qqo9c7r2UDo", minSeconds:120 },
+          { moduleId:"CS01_V09", itemOrder:9, title:"Screening Round - Video 9", contentType:"VIDEO", mediaSource:"https://youtu.be/mCfm9Pp_W_M", minSeconds:120 },
+          { moduleId:"CS01_V10", itemOrder:10, title:"Screening Round - Video 10", contentType:"VIDEO", mediaSource:"https://youtu.be/JcYpuB4eY7I", minSeconds:120 },
+          { moduleId:"CS01_V11", itemOrder:11, title:"Screening Round - Video 11", contentType:"VIDEO", mediaSource:"https://youtu.be/ES3PDsm6yhw", minSeconds:120 },
+          { moduleId:"CS01_SCRIPT", itemOrder:12, title:"Screening Round - Scripts", contentType:"SCRIPT", mediaSource:"https://drive.google.com/drive/folders/15aZgo8QRUVKMs_Df6SjuvfLUQGaLLuyp?usp=sharing", minSeconds:60 },
+          { moduleId:"CS01_AUDIO", itemOrder:13, title:"Screening Round - Mock Calls Audio", contentType:"AUDIO", mediaSource:"https://drive.google.com/drive/folders/1L5juLtfRfEElDE236A6um4cnsavWc7GT?usp=sharing", minSeconds:60 }
+        ],
+        questions: [
+          { qNo:"1", question:"Screening call ka primary purpose kya hota hai?", options:{A:"Direct closing karna",B:"Candidate ki seriousness aur qualification filter karna",C:"Apni income batana",D:"Lambi kahani sunana"} },
+          { qNo:"2", question:"Screening call mein sabse pehle kya confirm karna chahiye?", options:{A:"Candidate ka bank balance",B:"Correct slot, time availability aur basic intent",C:"Family ke saare naam",D:"Direct payment details"} },
+          { qNo:"3", question:"Agar candidate call par unclear ya distracted ho to best step kya hai?", options:{A:"Bahut tez bolna",B:"Polite pause le kar next proper slot fix karna",C:"Call cut kar dena",D:"Arguing shuru karna"} }
+        ]
+      },
+      { id:"CS_02", order:2, title:"Objection Handling", requiredForCert:"YES", unlocked:false, items:[], questions:[] },
+      { id:"CS_03", order:3, title:"Pre-Day 1 Follow-Up", requiredForCert:"YES", unlocked:false, items:[], questions:[] },
+      { id:"CS_04", order:4, title:"After Day 1 Follow-Up", requiredForCert:"YES", unlocked:false, items:[], questions:[] },
+      { id:"CS_05", order:5, title:"Pre-Day 2 Follow-Up", requiredForCert:"YES", unlocked:false, items:[], questions:[] },
+      { id:"CS_06", order:6, title:"Closing", requiredForCert:"NO", unlocked:false, items:[], questions:[] },
+      { id:"CS_07", order:7, title:"Rapport Building", requiredForCert:"NO", unlocked:false, items:[], questions:[] },
+      { id:"CS_08", order:8, title:"Need Identification", requiredForCert:"NO", unlocked:false, items:[], questions:[] }
+    ];
   }
 
-  function renderList() {
+  function renderSkills() {
     const el = document.getElementById("skillList");
-    state.skills.sort((a, b) => Number(a.order) - Number(b.order));
     el.innerHTML = state.skills.map(s => {
       const cert = state.certs[s.id] || {};
       const status = cert.oneOnOneStatus === "Passed" ? "CERTIFIED" : (cert.autoEligible === "YES" ? "ELIGIBLE" : (s.unlocked ? "OPEN" : "LOCKED"));
-      const pillClass = status === "CERTIFIED" ? "p-cert" : (status === "ELIGIBLE" ? "p-elig" : "p-lock");
+      const cls = status === "CERTIFIED" ? "p-cert" : (status === "ELIGIBLE" ? "p-elig" : (status === "OPEN" ? "p-open" : "p-lock"));
       return `
-        <button class="skill-item ${s.id === state.activeId ? "active" : ""} ${s.unlocked ? "" : "locked"}"
-                ${s.unlocked ? "" : "disabled"} onclick="CoreSkillsModule.selectSkill('${s.id}')">
+        <button class="skill-item ${s.id === state.activeSkillId ? "active" : ""} ${s.unlocked ? "" : "locked"}"
+                ${s.unlocked ? "" : "disabled"} onclick="CoreSkillsLab.openSkill('${s.id}')">
           <div>
             <strong>${s.order}. ${s.title}</strong>
-            <div style="font-size:11px;color:var(--mute)">${s.requiredForCert === "YES" ? "Required for 1-to-1" : "Optional"}</div>
+            <div style="font-size:11px;color:var(--mute)">${s.requiredForCert === "YES" ? "Core Certification Requirement" : "Optional Module"}</div>
           </div>
-          <span class="pill ${pillClass}">${status}</span>
+          <span class="pill ${cls}">${status}</span>
         </button>
       `;
     }).join("");
 
-    const reqSkills = state.skills.filter(s => s.requiredForCert === "YES");
-    const passedReq = reqSkills.filter(s => (state.certs[s.id] || {}).oneOnOneStatus === "Passed").length;
+    const req = state.skills.filter(s => s.requiredForCert === "YES");
+    const done = req.filter(s => (state.certs[s.id] || {}).oneOnOneStatus === "Passed").length;
     const sumEl = document.getElementById("certSummary");
-    sumEl.textContent = `1-to-1 Verified: ${passedReq}/${reqSkills.length}`;
-    sumEl.className = "pill " + (passedReq === reqSkills.length && reqSkills.length ? "p-cert" : "p-elig");
+    sumEl.textContent = `Certified Skills: ${done}/${req.length}`;
+    sumEl.className = "pill " + (done === req.length && req.length ? "p-cert" : "p-elig");
   }
 
-  function selectSkill(id) {
-    const skill = state.skills.find(s => s.id === id);
+  function openSkill(skillId) {
+    const skill = state.skills.find(s => s.id === skillId);
     if (!skill || !skill.unlocked) return;
-    state.activeId = id;
-    state.watchSec = 0;
-    state.maxPos = 0;
-    const prev = state.certs[id] || {};
-    state.flags = { script: !!prev.scriptChecked, audio: !!prev.audioChecked, videoDone: !!prev.videosDone };
-    renderList();
+    state.activeSkillId = skillId;
+    state.activeModId = skill.items[0] ? skill.items[0].moduleId : null;
+    renderSkills();
+    renderWorkspace(skill);
+  }
+
+  function selectItem(modId) {
+    const skill = state.skills.find(s => s.id === state.activeSkillId);
+    if (!skill) return;
+    state.activeModId = modId;
     renderWorkspace(skill);
   }
 
   function renderWorkspace(skill) {
-    const videos = getVideos(skill);
-    const hasScript = !!String(skill.scriptFolderUrl || "").trim();
-    const hasAudio = !!String(skill.audioFolderUrl || "").trim();
-    const hasVideo = videos.length > 0;
+    const ws = document.getElementById("workspace");
+    const activeItem = skill.items.find(i => i.moduleId === state.activeModId);
     const cert = state.certs[skill.id] || {};
 
-    const ws = document.getElementById("workspace");
     ws.innerHTML = `
-      <div class="row" style="justify-content:space-between;margin-top:0">
+      <div class="meta-bar" style="margin-top:0">
         <div>
           <div class="eyebrow">Skill ${skill.order}</div>
-          <h2>${skill.title}</h2>
+          <h2 style="color:var(--ink)">${skill.title}</h2>
         </div>
         <span class="pill ${cert.oneOnOneStatus === "Passed" ? "p-cert" : "p-elig"}">
-          1-to-1 Status: ${cert.oneOnOneStatus || "Pending"}
+          Evaluation: ${cert.oneOnOneStatus || "Pending"}
         </span>
       </div>
 
-      <div class="kits">
-        <div class="kit-card ${hasScript ? "" : "disabled"}">
-          <strong>Script Folder</strong>
-          <p style="font-size:12px;color:var(--mute);margin:6px 0">${hasScript ? "Review script before mock call." : "Not uploaded yet."}</p>
-          ${hasScript ? `<a class="btn sec" style="display:inline-block;text-decoration:none" target="_blank" href="${skill.scriptFolderUrl}" onclick="CoreSkillsModule.markAsset('script')">Open Script</a>` : ""}
-        </div>
-        <div class="kit-card ${hasAudio ? "" : "disabled"}">
-          <strong>Mock Call Audio Folder</strong>
-          <p style="font-size:12px;color:var(--mute);margin:6px 0">${hasAudio ? "Listen to mock audio reference." : "Not uploaded yet."}</p>
-          ${hasAudio ? `<a class="btn sec" style="display:inline-block;text-decoration:none" target="_blank" href="${skill.audioFolderUrl}" onclick="CoreSkillsModule.markAsset('audio')">Open Audio</a>` : ""}
-        </div>
+      <div id="playerArea"></div>
+
+      <h3 style="margin-top:14px">Modules (${skill.items.length})</h3>
+      <div class="sub-list">
+        ${skill.items.map(it => {
+          const isDone = state.doneMods.has(it.moduleId);
+          const icon = it.contentType === "VIDEO" ? "▶" : (it.contentType === "SCRIPT" ? "📄" : "🎧");
+          return `
+            <div class="sub-item ${it.moduleId === state.activeModId ? "active" : ""} ${isDone ? "done" : ""}"
+                 onclick="CoreSkillsLab.selectItem('${it.moduleId}')">
+              <span>${icon} <b>${it.title}</b> <small style="color:var(--mute)">(${it.contentType})</small></span>
+              <span class="pill ${isDone ? "p-cert" : "p-open"}">${isDone ? "DONE" : "OPEN"}</span>
+            </div>
+          `;
+        }).join("") || `<p style="color:var(--mute);font-size:13px">Content will be uploaded soon.</p>`}
       </div>
 
-      ${hasVideo ? `
-        <div class="video-box"><div id="csYtSlot" style="width:100%;height:100%"></div></div>
-        <div style="font-size:13px;color:var(--mute)" id="csWatchLbl">Strict 1x watch • Tab pause active • Watched: 0s / ${skill.minSeconds || 120}s</div>
-      ` : `<p style="font-size:13px;color:var(--mute);margin:8px 0">No YouTube video attached for this skill yet (auto-skipped).</p>`}
+      ${skill.questions.length ? `
+        <div class="quiz-box">
+          <h3>Skill Check Quiz (${skill.title})</h3>
+          ${skill.questions.map((q, idx) => `
+            <div class="q-card">
+              <p style="font-size:13.5px;margin-bottom:6px"><b>Q${idx + 1}.</b> ${q.question}</p>
+              ${["A","B","C","D"].map(k => `
+                <label style="display:block;font-size:13px;margin:3px 0;cursor:pointer">
+                  <input type="radio" name="csq_${q.qNo}" value="${k}"> ${k}) ${q.options[k] || ""}
+                </label>
+              `).join("")}
+            </div>
+          `).join("")}
+          <button class="btn" onclick="CoreSkillsLab.submitSkill()">Submit for Evaluation Eligibility</button>
+        </div>
+      ` : ""}
+    `;
 
-      <div id="csQuizBox" style="margin-top:12px"></div>
-      <div class="row">
-        <button class="btn" id="csSubmitBtn" onclick="CoreSkillsModule.submitAutoGate()">Submit for 1-to-1 Eligibility</button>
+    if (activeItem) mountItem(activeItem);
+  }
+
+  function mountItem(item) {
+    clearInterval(state.timer);
+    const area = document.getElementById("playerArea");
+    if (!item.mediaSource) {
+      area.innerHTML = `<div class="q-card" style="color:var(--mute)">Link not uploaded yet for <b>${item.title}</b>.</div>`;
+      return;
+    }
+
+    if (item.contentType === "SCRIPT" || item.contentType === "AUDIO") {
+      area.innerHTML = `
+        <div class="q-card">
+          <strong>${item.title}</strong>
+          <p style="font-size:13px;color:var(--mute);margin:6px 0 10px">Open the Google Drive folder below, review the ${item.contentType.toLowerCase()}, then mark complete.</p>
+          <a class="btn sec" target="_blank" href="${item.mediaSource}" onclick="CoreSkillsLab.markDone('${item.moduleId}')">Open ${item.contentType} Folder</a>
+          <button class="btn" style="margin-left:8px" onclick="CoreSkillsLab.markDone('${item.moduleId}')">Mark Completed</button>
+        </div>
+      `;
+      return;
+    }
+
+    const vid = ytId(item.mediaSource);
+    if (!vid) return;
+    state.watchSec = 0;
+    state.maxPos = 0;
+    state.reqSec = Number(item.minSeconds || 120);
+
+    area.innerHTML = `
+      <div class="video-box"><div id="csYtSlot" style="width:100%;height:100%"></div></div>
+      <div class="meta-bar">
+        <span id="csWatchLbl">Loading real video duration...</span>
+        <button class="btn" id="csMarkBtn" disabled onclick="CoreSkillsLab.markDone('${item.moduleId}')">Complete Video</button>
       </div>
     `;
 
-    renderQuiz(skill);
-    if (hasVideo) mountStrictVideo(videos[0], Number(skill.minSeconds || 120));
-  }
-
-  function renderQuiz(skill) {
-    const qs = skill.questions || [];
-    const box = document.getElementById("csQuizBox");
-    if (!qs.length) { box.innerHTML = ""; return; }
-    box.innerHTML = qs.map((q, idx) => `
-      <div style="margin-bottom:10px">
-        <p style="font-size:14px;margin-bottom:4px"><b>Q${idx + 1}.</b> ${q.question}</p>
-        ${["A","B","C","D"].map(k => `
-          <label style="display:block;font-size:13px;margin:2px 0">
-            <input type="radio" name="csq_${q.qNo}" value="${k}"> ${k}) ${q.options[k] || ""}
-          </label>
-        `).join("")}
-      </div>
-    `).join("");
-  }
-
-  function mountStrictVideo(vid, reqSec) {
-    clearInterval(state.timer);
-    const loadApi = () => {
+    const initPlayer = () => {
       if (state.ytPlayer && state.ytPlayer.destroy) state.ytPlayer.destroy();
       state.ytPlayer = new YT.Player("csYtSlot", {
-        videoId: vid.id,
+        videoId: vid,
         playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1 },
         events: {
-          onReady: e => { e.target.setPlaybackRate(1); e.target.playVideo(); },
+          onReady: e => {
+            e.target.setPlaybackRate(1);
+            const realDur = Math.floor(e.target.getDuration() || 0);
+            if (realDur > 0) state.reqSec = realDur; // Real YouTube duration!
+            e.target.playVideo();
+          },
           onPlaybackRateChange: e => { if (e.data !== 1) e.target.setPlaybackRate(1); },
           onStateChange: e => {
             if (e.data === YT.PlayerState.ENDED) {
-              state.flags.videoDone = true;
-              state.watchSec = Math.max(state.watchSec, reqSec);
+              state.watchSec = state.reqSec;
+              const btn = document.getElementById("csMarkBtn");
+              if (btn) btn.disabled = false;
+              markDone(item.moduleId);
             }
           }
         }
       });
+
       state.timer = setInterval(() => {
         if (!state.ytPlayer || typeof state.ytPlayer.getPlayerState !== "function") return;
         const cur = Number(state.ytPlayer.getCurrentTime() || 0);
         if (cur > state.maxPos + 2.2) { state.ytPlayer.seekTo(state.maxPos, true); return; }
         state.maxPos = Math.max(state.maxPos, cur);
+
         if (state.ytPlayer.getPlayerState() === YT.PlayerState.PLAYING && !document.hidden && document.hasFocus()) {
           state.watchSec++;
-          if (state.watchSec >= reqSec) state.flags.videoDone = true;
           const lbl = document.getElementById("csWatchLbl");
-          if (lbl) lbl.textContent = `Strict 1x watch • Active • Watched: ${state.watchSec}s / ${reqSec}s`;
+          if (lbl) lbl.textContent = `Strict 1x watch • Active • ${fmtTime(state.watchSec)} / ${fmtTime(state.reqSec)}`;
+          if (state.watchSec >= state.reqSec) {
+            const btn = document.getElementById("csMarkBtn");
+            if (btn) btn.disabled = false;
+          }
         }
       }, 1000);
     };
-    if (window.YT && YT.Player) loadApi();
+
+    if (window.YT && YT.Player) initPlayer();
     else {
-      window.onYouTubeIframeAPIReady = loadApi;
+      window.onYouTubeIframeAPIReady = initPlayer;
       const s = document.createElement("script");
       s.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(s);
     }
   }
 
-  function markAsset(type) { state.flags[type] = true; }
+  function markDone(modId) {
+    state.doneMods.add(modId);
+    const skill = state.skills.find(s => s.id === state.activeSkillId);
+    if (skill) renderWorkspace(skill);
+  }
 
-  async function submitAutoGate() {
-    const skill = state.skills.find(s => s.id === state.activeId);
+  async function submitSkill() {
+    const skill = state.skills.find(s => s.id === state.activeSkillId);
     if (!skill) return;
     const answers = {};
-    (skill.questions || []).forEach(q => {
+    skill.questions.forEach(q => {
       const sel = document.querySelector(`input[name="csq_${q.qNo}"]:checked`);
       if (sel) answers[q.qNo] = sel.value;
     });
 
-    if (!state.apiUrl || !state.auth) {
-      state.certs[skill.id] = { autoEligible: "YES", oneOnOneStatus: "Pending", scriptChecked: state.flags.script, audioChecked: state.flags.audio, videosDone: state.flags.videoDone };
-      renderList();
-      alert("Local preview: Marked Eligible for 1-to-1 Certification.");
+    if (!CS_API_URL || !state.auth) {
+      state.certs[skill.id] = { autoEligible: "YES", oneOnOneStatus: "Pending" };
+      renderSkills();
+      alert("Test mode: Marked Eligible for Practical Evaluation.");
       return;
     }
 
-    const res = await fetch(state.apiUrl, {
+    const res = await fetch(CS_API_URL, {
       method: "POST",
       body: JSON.stringify({
         action: "SUBMIT_CORE_SKILL_AUTO",
@@ -251,48 +333,40 @@ const CoreSkillsModule = (() => {
         sessionToken: state.auth.sessionToken,
         skillId: skill.id,
         answers,
-        flags: state.flags
+        flags: {
+          script: skill.items.some(i => i.contentType === "SCRIPT" && state.doneMods.has(i.moduleId)),
+          audio: skill.items.some(i => i.contentType === "AUDIO" && state.doneMods.has(i.moduleId)),
+          videoDone: skill.items.filter(i => i.contentType === "VIDEO").every(i => state.doneMods.has(i.moduleId))
+        }
       })
     }).then(r => r.json());
 
-    alert(res.message || "Updated");
-    await init({ apiUrl: state.apiUrl, auth: state.auth });
+    alert(res.message || "Submitted.");
   }
 
-  async function init({ apiUrl, auth }) {
-    state.apiUrl = apiUrl || "";
-    state.auth = auth || null;
-    if (!apiUrl || !auth) {
-      state.skills = [
-        { id: "CS_01", order: 1, title: "Screening Round", requiredForCert: "YES", unlocked: true, minSeconds: 30, questions: [] },
-        { id: "CS_02", order: 2, title: "Objection Handling", requiredForCert: "YES", unlocked: false, minSeconds: 30, questions: [] },
-        { id: "CS_03", order: 3, title: "Pre-Day 1 Follow-Up", requiredForCert: "YES", unlocked: false, minSeconds: 30, questions: [] },
-        { id: "CS_04", order: 4, title: "After Day 1 Follow-Up", requiredForCert: "YES", unlocked: false, minSeconds: 30, questions: [] },
-        { id: "CS_05", order: 5, title: "Pre-Day 2 Follow-Up", requiredForCert: "YES", unlocked: false, minSeconds: 30, questions: [] },
-        { id: "CS_06", order: 6, title: "Closing", requiredForCert: "NO", unlocked: false, minSeconds: 30, questions: [] },
-        { id: "CS_07", order: 7, title: "Rapport Building", requiredForCert: "NO", unlocked: false, minSeconds: 30, questions: [] },
-        { id: "CS_08", order: 8, title: "Need Identification", requiredForCert: "NO", unlocked: false, minSeconds: 30, questions: [] }
-      ];
-      renderList();
-      selectSkill("CS_01");
-      return;
+  async function init(authObj) {
+    state.auth = authObj || null;
+    if (CS_API_URL && state.auth) {
+      const data = await fetch(CS_API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "GET_CORE_SKILLS", fboId: state.auth.fboId, sessionToken: state.auth.sessionToken })
+      }).then(r => r.json());
+      if (data.success) {
+        state.skills = data.skills || [];
+        state.certs = data.certs || {};
+      }
+    } else {
+      state.skills = getPreviewData();
     }
-    const data = await fetch(apiUrl, {
-      method: "POST",
-      body: JSON.stringify({ action: "GET_CORE_SKILLS", fboId: auth.fboId, sessionToken: auth.sessionToken })
-    }).then(r => r.json());
-    if (!data.success) { alert(data.message || "Access denied"); return; }
-    state.skills = data.skills || [];
-    state.certs = data.certs || {};
-    renderList();
-    const firstOpen = state.skills.find(s => s.unlocked);
-    if (firstOpen) selectSkill(firstOpen.id);
+    renderSkills();
+    const first = state.skills.find(s => s.unlocked);
+    if (first) openSkill(first.id);
   }
 
-  return { init, selectSkill, markAsset, submitAutoGate };
+  return { init, openSkill, selectItem, markDone, submitSkill };
 })();
 
-CoreSkillsModule.init({});
+CoreSkillsLab.init(null);
 </script>
 </body>
 </html>

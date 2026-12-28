@@ -690,6 +690,36 @@ img,video,iframe{max-width:100%}
 /* large screens */
 @media(min-width:1700px){.hub-wrap{max-width:1600px}#hubCardsGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#authScreen .lx-hero h1{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Bottom nav, Today card, icons ===== */
+.ui-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#todayCard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+#todayCard h2{font-size:18px;margin-bottom:10px}
+#todayCard button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:52px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font-size:14px;text-align:left;cursor:pointer}
+#todayCard button span{color:var(--mute)}#todayCard button b{text-align:right}
+#botNav,#moreSheet{display:none}
+@media(max-width:899px){
+#botNav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+#botNav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px;justify-content:center;border:0;background:none;color:var(--mute);font-size:11px;font-weight:600}
+#botNav button.on{color:var(--ink);box-shadow:inset 0 3px 0 #D4AF37}
+#moreSheet.open{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:8px;right:8px;bottom:calc(68px + var(--safe-b));z-index:41;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;max-height:60dvh;overflow:auto;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+#moreSheet button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font-size:12px}
+#appShell{padding-bottom:calc(64px + var(--safe-b))}
+#toastBox{bottom:calc(76px + var(--safe-b))!important}
+}
+
+.cs-wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.cs-wrap>*{min-width:0}
+.cs-list{display:grid;gap:8px;margin-top:8px}.cs-toggle{width:100%;min-height:48px}
+.cs-list.collapsed{display:none}
+.cs-sk{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;font-weight:600}
+.cs-sk.on{border-color:#D4AF37;box-shadow:inset 3px 0 0 #D4AF37}.cs-sk:disabled{opacity:.55}
+.cs-b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mute);white-space:nowrap}.cs-b.ok{background:#DCF5E6;color:#0B6B33}.cs-b.el{background:#FFF1CC;color:#7A5200}
+.cs-step{margin-bottom:12px}.cs-step h3{font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.cs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.cs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.cs-chip{min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700}
+.cs-chip.on{border-color:#D4AF37;box-shadow:inset 0 -3px 0 #D4AF37}.cs-chip.done{background:#DCF5E6;color:#0B6B33}
+#csCard{max-width:960px}.cs-q{max-height:none}.cs-msg{margin-top:10px;font-weight:600}
+@media(min-width:900px){.cs-wrap{grid-template-columns:320px minmax(0,1fr)}.cs-toggle{display:none}.cs-list.collapsed{display:grid}}
 </style>
 </head>
 <body>
@@ -885,6 +915,13 @@ img,video,iframe{max-width:100%}
           <div class="qc-bar"><b id="qcModTitle"></b><span id="qcStatus"></span></div>
           <div class="card" id="qcQuiz"></div>
         </div>
+      </section>
+
+      <section class="view-pane" id="pane-core_skills">
+        <div class="acad-banner"><div><h2>Core Skills Lab</h2><p>Complete Script, Mock Calls and all Videos, then take the Skill Check.</p></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="acad-pill" id="csPill">0 / 8 Certified</span><button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()">Refresh</button></div></div>
+        <div class="cs-wrap"><div><button type="button" class="btn-ghost cs-toggle" id="csToggle" aria-expanded="false">Core Skills ▾</button><div id="csList" class="cs-list"></div></div>
+          <div id="csWork"></div></div>
       </section>
 
       <!-- ATTENDANCE, STRIKES & LEAVE -->
@@ -1302,6 +1339,7 @@ const TEAM_API_URL = "https://script.google.com/macros/s/AKfycbyGwPqXz9sdjZpuIRk
 const SESSION_STORAGE_KEY = "tara_workspace_session_v2";
 
 const MODULE_META = {
+  "core_skills": { badge: "Skills, Quiz & Practical Evaluation", desc: "Scripts, mock calls, protected videos and a skill check for each core skill." },
   lms: { badge: "Opens in New Window ↗", desc: "Launch Daily Learning Hub in a dedicated browser window with SSO." },
   academy: { badge: "Structured Course & Quiz", desc: "Complete Video, PDF & Audio modules, pass quizzes, and submit learning summary." },
   attendance: { badge: "Calendar, Strikes & 48h Leave", desc: "Inspect monthly attendance, discipline strikes, and apply 48h advance leave." },
@@ -1407,6 +1445,7 @@ function refreshCurrentModule() {
   else if (currentOpenModuleKey === "leaderboard") loadLeaderboardModule();
   else if (currentOpenModuleKey === "support") loadTicketsModule();
   else if (currentOpenModuleKey === QC_KEY) loadQcModule();
+  else if (currentOpenModuleKey === "core_skills") loadCsModule();
 }
 
 /* COLLAPSIBLE LIVE LOGIN DRAWER */
@@ -1551,6 +1590,7 @@ function applySessionPayload(data) {
   activeModules = (Array.isArray(data.modules) && data.modules.length > 0)
     ? data.modules
     : [
+        { key: "core_skills", title: "Core Skills Lab", icon: "🧠", allowed: true },
         { key: "lms", title: "Daily Learning", icon: "🎥", configVal: "https://taralearninghubflp.github.io/learning-portal/", allowed: true },
         { key: "academy", title: "Training Academy", icon: "🎓", allowed: true },
         { key: "attendance", title: "Attendance & Leave", icon: "📅", allowed: true },
@@ -1712,7 +1752,7 @@ function renderHubCards() {
     card.className = "hub-card" + (isAllowed ? "" : " restricted");
     card.setAttribute("aria-disabled", String(!isAllowed));
     card.innerHTML = `
-      <div class="hc-icon">${esc(mod.icon)}</div>
+      <div class="hc-icon">${uiIcon(mod.key)}</div>
       <div class="hc-body">
         ${isAllowed ? `<span class="hc-badge">${esc(meta.badge)}</span>` : ""}
         <div class="hc-title">${esc(mod.title)}</div>
@@ -1772,6 +1812,7 @@ function openModule(key, pushHistory) {
     else if (key === "leaderboard") loadLeaderboardModule();
     else if (key === "support") loadTicketsModule();
     else if (key === QC_KEY) loadQcModule();
+    else if (key === "core_skills") loadCsModule();
   }
   window.scrollTo({ top: 0, behavior: "instant" });
   if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
@@ -1800,7 +1841,7 @@ window.addEventListener("popstate", e => {
 /* =========================================================
    MODULE 2: TRAINING ACADEMY
    ========================================================= */
-const fsCard = () => document.getElementById(currentOpenModuleKey === "2cc_qualification" ? "qcCard" : "acadMediaCard");
+const fsCard = () => document.getElementById(currentOpenModuleKey === "2cc_qualification" ? "qcCard" : currentOpenModuleKey === "core_skills" ? "csCard" : "acadMediaCard");
 function acIsFs() {
   const b = fsCard();
   return !!(document.fullscreenElement || document.webkitFullscreenElement || (b && b.classList.contains("pseudo")));
@@ -1825,7 +1866,7 @@ function enterAcadFullscreen() {
   } catch (e) { pseudo(); }
 }
 function exitAcadFullscreen() {
-  ["acadMediaCard", "qcCard"].forEach(id => document.getElementById(id).classList.remove("pseudo"));
+  ["acadMediaCard", "qcCard", "csCard"].forEach(id => document.getElementById(id).classList.remove("pseudo"));
   document.body.style.overflow = "";
   try {
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
@@ -1842,7 +1883,7 @@ document.getElementById("qcFs").onclick = document.getElementById("acadFsBtn").o
 document.addEventListener("keydown", e => { if (e.key === "Escape" && acIsFs()) exitAcadFullscreen(); });
 
 function stopAcademyMedia() {
-  qcStop();
+  qcStop(); if (window.csStop) csStop();
   clearInterval(acInterval); acInterval = null;
   closePresenceCheck();
   exitAcadFullscreen();
@@ -3041,6 +3082,190 @@ document.addEventListener("click", e => {
   const s = e.target.closest(".stab");
   if (s && s.parentElement.scrollWidth > s.parentElement.clientWidth) s.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
 });
+</script>
+<script>
+const UI_ICONS={core_skills:"M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6",home:"M3 11l9-8 9 8M5 10v10h14V10",more:"M4 7h16M4 12h16M4 17h16",academy:"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5","2cc_qualification":"M12 3a6 6 0 100 12 6 6 0 000-12zM8 14l-2 7 6-3 6 3-2-7",attendance:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",tasks:"M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1",forms:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",performance:"M4 20V10M10 20V4M16 20v-7M2 20h20",leaderboard:"M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v6M8 20h8",support:"M4 5h16v12H9l-5 4z",profile:"M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-8 15-8 16 0"};
+function uiIcon(k){return `<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${UI_ICONS[k]||"M5 5h14v14H5z"}"/></svg>`;}
+(() => {
+  const $ = id => document.getElementById(id);
+  const can = k => activeModules.some(m => m.key === k && m.allowed !== false);
+  document.querySelector(".hub-welcome").insertAdjacentHTML("afterend", `<section id="todayCard"><h2>Aaj</h2>
+    <button data-go="attendance"><span>Login hours</span><b id="tdHours">--</b></button>
+    <button data-go="tasks"><span>Pending tasks</span><b id="tdTasks">--</b></button>
+    <button data-go="academy"><span>Agli training</span><b id="tdNext">--</b></button></section>`);
+  $("appShell").insertAdjacentHTML("beforeend", `<div id="moreSheet"></div><nav id="botNav">${[["home","Home"],["tasks","Tasks"],["academy","Academy"],["more","More"]].map(([k,t]) => `<button type="button" data-go="${k}">${uiIcon(k)}${t}</button>`).join("")}</nav>`);
+  const sheet = $("moreSheet");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]");
+    if (!b) { sheet.classList.remove("open"); return; }
+    const k = b.dataset.go;
+    if (k === "more") {
+      sheet.innerHTML = activeModules.filter(m => m.allowed !== false).map(m => `<button type="button" data-go="${esc(m.key)}">${uiIcon(m.key)}${esc(m.title)}</button>`).join("");
+      sheet.classList.toggle("open"); return;
+    }
+    sheet.classList.remove("open");
+    k === "home" ? showHubHome(true) : openModule(k, true);
+  });
+  const mark = () => document.querySelectorAll("#botNav button").forEach(b => b.classList.toggle("on", b.dataset.go === (currentOpenModuleKey || "home") || (b.dataset.go === "more" && !!currentOpenModuleKey && !["tasks","academy"].includes(currentOpenModuleKey))));
+  const hours = () => { $("tdHours").textContent = `${$("llNet").textContent} / ${$("llTarget").textContent}`; };
+  let last = 0;
+  async function refresh() {
+    if (!currentUser || Date.now() - last < 60000) return;
+    last = Date.now(); hours();
+    for (const [k, id] of [["tasks","tdTasks"],["academy","tdNext"]]) {
+      if (!can(k)) { $(id).textContent = "Locked"; continue; }
+      try {
+        const d = await apiCall(k === "tasks" ? { action: "GET_TASKS_PIPELINE", targetFboId: currentUser.fboId } : { action: "GET_ACADEMY" });
+        if (!d.success) continue;
+        if (k === "tasks") {
+          const t = d.taskCounts || {};
+          $(id).textContent = ["assessmentPending","onboardingPending","preD1Pending","afterD1Pending","preD2Pending","closingPending"].reduce((n, x) => n + (Number(t[x]) || 0), 0);
+        } else {
+          const done = (d.completedIds || []).map(String);
+          const next = (d.modules || []).find(m => !done.includes(String(m.id)));
+          $(id).textContent = next ? next.title : (d.modules || []).length ? "Sab complete" : "Koi module nahi";
+        }
+      } catch (e) {}
+    }
+  }
+  new MutationObserver(() => { mark(); refresh(); }).observe($("tbMainTitle"), { childList: true });
+  new MutationObserver(() => { last = 0; mark(); refresh(); }).observe($("hubCardsGrid"), { childList: true });
+  new MutationObserver(hours).observe($("llNet"), { childList: true });
+  mark();
+})();
+</script>
+<script>
+let csData = null, csSel = null, csPlayer = null, csTimer = null, csMax = 0, csVid = null, csShowQuiz = null;
+const csEl = id => document.getElementById(id);
+const csKey = id => `cs:${currentUser.fboId}:${id}`;
+const csLoc = id => { try { return JSON.parse(localStorage.getItem(csKey(id))) || {}; } catch (e) { return {}; } };
+const csSave = (id, o) => { try { localStorage.setItem(csKey(id), JSON.stringify(o)); } catch (e) {} };
+const csYes = v => v === true || String(v).toUpperCase() === "YES" || v === "TRUE";
+const csSafe = u => /^https:\/\//i.test(String(u || "")) ? String(u) : "";
+const csCert = id => { const c = csData.certs; return (Array.isArray(c) ? c.find(x => x.skillId === id) : c && c[id]) || {}; };
+const csItems = (sk, t) => (sk.items || []).filter(i => i.contentType === t).sort((a, b) => a.itemOrder - b.itemOrder);
+function csDone(sk) {
+  const L = csLoc(sk.skillId), c = csCert(sk.skillId), has = i => (L.d || []).includes(i.moduleId);
+  const ok = t => csItems(sk, t).every(has) || csYes(t === "SCRIPT" ? c.scriptChecked : t === "AUDIO" ? c.audioChecked : c.videosDone);
+  return { script: ok("SCRIPT"), audio: ok("AUDIO"), video: ok("VIDEO"), has };
+}
+function csState(sk, i) {
+  const c = csCert(sk.skillId);
+  if (c.oneOnOneStatus === "Passed") return ["Certified", "ok"];
+  if (csYes(c.autoEligible)) return ["Eligible for Practical Evaluation", "el"];
+  const prev = csData.skills[i - 1];
+  if (prev && !csYes(csCert(prev.skillId).autoEligible) && csCert(prev.skillId).oneOnOneStatus !== "Passed") return ["Locked", ""];
+  return ["Open", ""];
+}
+async function loadCsModule() {
+  csStop(); csEl("csWork").innerHTML = skelCards(2, 96);
+  try {
+    const d = await apiCall({ action: "GET_CORE_SKILLS" });
+    if (!d.success) return;
+    d.skills = (d.skills || []).sort((a, b) => (a.order || 0) - (b.order || 0)); csData = d;
+    if (!csSel || !d.skills.some(k => k.skillId === csSel)) csSel = null;
+    csRenderList(); csRenderWork();
+  } catch (e) {}
+}
+function csRenderList() {
+  const sk = csData.skills, n = sk.filter(k => csCert(k.skillId).oneOnOneStatus === "Passed").length;
+  csEl("csPill").textContent = `${n} / ${sk.length || 8} Certified`;
+  csEl("csList").innerHTML = sk.map((k, i) => { const [t, c] = csState(k, i); return `<button type="button" class="cs-sk${k.skillId === csSel ? " on" : ""}" data-sk="${esc(k.skillId)}" ${t === "Locked" ? "disabled" : ""}><span>${i + 1}. ${esc(k.title)}</span><span class="cs-b ${c}">${t === "Locked" ? "🔒 " : ""}${esc(t)}</span></button>`; }).join("") || '<div class="card">No skills published yet.</div>';
+}
+csEl("csList").addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (!b) return; csStop(); csSel = b.dataset.sk; csShowQuiz = null; csRenderList(); csRenderWork(); if (innerWidth < 900) csEl("csList").classList.add("collapsed"); });
+csEl("csToggle").onclick = () => { const l = csEl("csList"); l.classList.toggle("collapsed"); csEl("csToggle").setAttribute("aria-expanded", String(!l.classList.contains("collapsed"))); };
+function csRenderWork() {
+  const w = csEl("csWork"), sk = csData.skills.find(k => k.skillId === csSel);
+  if (!sk) { w.innerHTML = '<div class="card">Select a skill to begin.</div>'; return; }
+  const dn = csDone(sk), vids = csItems(sk, "VIDEO"), c = csCert(sk.skillId), q = sk.questions || sk.quiz || [];
+  const link = (t, label) => csItems(sk, t).map(i => `<div class="cs-row"><div><b>${esc(i.title)}</b></div><div style="display:flex;gap:8px;align-items:center">${csSafe(i.mediaSource) ? `<a class="btn-ghost" style="padding:12px 14px" target="_blank" rel="noopener noreferrer" href="${esc(csSafe(i.mediaSource))}" data-open="${esc(i.moduleId)}">Open ↗</a>` : "<span>Link pending</span>"}${dn.has(i) ? '<span class="cs-b ok">✓ Done</span>' : `<button type="button" class="btn-pri" style="min-height:44px;padding:0 16px" data-mark="${esc(i.moduleId)}">Mark Complete</button>`}</div></div>`).join("") || '<p style="color:var(--mute)">Content will be published soon.</p>';
+  const all = dn.script && dn.audio && dn.video && (sk.items || []).length > 0;
+  w.innerHTML = `<div class="card cs-step"><h3><span>1. Scripts</span>${dn.script ? '<span class="cs-b ok">✓</span>' : ""}</h3>${link("SCRIPT")}</div>
+  <div class="card cs-step"><h3><span>2. Mock Calls Audio</span>${dn.audio ? '<span class="cs-b ok">✓</span>' : ""}</h3>${link("AUDIO")}</div>
+  <div class="card cs-step"><h3><span>3. Training Videos</span>${dn.video ? '<span class="cs-b ok">✓</span>' : ""}</h3>${vids.length ? `<div class="cs-chips">${vids.map((v, i) => `<button type="button" class="cs-chip${dn.has(v) ? " done" : ""}${csVid === v.moduleId ? " on" : ""}" data-vid="${esc(v.moduleId)}" aria-label="${esc(v.title)}">V${i + 1}</button>`).join("")}</div>
+    <div id="csVBox" style="display:none"><div class="video-card" id="csCard"><div id="csMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="csPlay">▶ Tap to play</button><button type="button" class="vp-btn" id="csTog">▶ Play</button><button type="button" class="fs-btn" id="csFs" aria-label="Full screen">⛶</button></div>
+    <div class="qc-bar"><b id="csVT"></b><span id="csVS"></span></div></div>` : '<p style="color:var(--mute)">Videos will be published soon.</p>'}</div>
+  <div class="card cs-step"><h3><span>4. Skill Check</span>${csYes(c.autoEligible) ? `<span class="cs-b el">Score ${esc(c.quizScore || "")}</span>` : ""}</h3><div id="csQuiz">${!all ? "🔒 Complete the Script, Mock Calls and all Videos to unlock the Skill Check." : !q.length ? "Skill Check will be published soon." : csQuizHtml(q)}</div></div>
+  <div class="card cs-step"><h3><span>Mentor Evaluation & Sign-Off</span></h3><p>Status: <b>${esc(c.oneOnOneStatus || "Pending")}</b>${c.certifiedBy ? ` · ${esc(c.certifiedBy)} ${esc(c.certifiedAt || "")}` : ""}</p>${c.notes ? `<p>${esc(c.notes)}</p>` : ""}
+  ${isAdminUser() ? `<div class="field"><label for="csTid">Member FBO ID</label><input id="csTid" class="inp"></div><div class="field"><label for="csTnm">Member Name</label><input id="csTnm" class="inp"></div><div class="field"><label for="csSt">Practical Evaluation Result</label><select id="csSt" class="inp"><option>Passed</option><option>Rework</option><option>Pending</option></select></div><div class="field"><label for="csNt">Notes</label><textarea id="csNt" class="inp"></textarea></div><button type="button" class="btn-pri" id="csCertBtn" style="width:100%">Save Sign-Off</button>` : ""}</div>`;
+  const cb = csEl("csCertBtn"); if (cb) cb.onclick = () => csCertify(sk.skillId, cb);
+  const qb = csEl("csSubmit"); if (qb) qb.onclick = () => csSubmit(sk, q, qb);
+}
+function csQuizHtml(q) {
+  return q.map(x => `<div class="q-card"><div style="font-weight:800;margin-bottom:8px">Q${esc(x.qNo)}. ${esc(x.question)}</div>${Object.entries(x.options || {}).map(([k, v]) => `<label class="opt-lbl"><input type="radio" name="csq${esc(x.qNo)}" value="${esc(k)}"> <span>${esc(k)}. ${esc(v)}</span></label>`).join("")}</div>`).join("") + '<button type="button" class="btn-pri" id="csSubmit" style="width:100%">Submit Skill Check</button><div class="cs-msg" id="csMsg" role="status"></div>';
+}
+csEl("csWork").addEventListener("click", e => {
+  const sk = csData && csData.skills.find(k => k.skillId === csSel); if (!sk) return;
+  const o = e.target.closest("[data-open]"); if (o) { window.csOpened = window.csOpened || {}; csOpened[o.dataset.open] = Date.now(); return; }
+  const m = e.target.closest("[data-mark]");
+  if (m) {
+    const it = sk.items.find(i => i.moduleId === m.dataset.mark), t = (window.csOpened || {})[it.moduleId];
+    if (!t) return showToast("Open the file first, then mark it complete.");
+    const left = Math.ceil((Number(it.minSeconds) || 0) - (Date.now() - t) / 1000);
+    if (left > 0) return showToast(`Please review for ${left} more seconds.`);
+    const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); csRenderWork(); return;
+  }
+  const v = e.target.closest("[data-vid]"); if (v) csOpenVid(sk, sk.items.find(i => i.moduleId === v.dataset.vid));
+});
+function csYtId(u) { u = String(u || ""); const m = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : /^[\w-]{11}$/.test(u) ? u : ""; }
+function csOpenVid(sk, it) {
+  csStop(); csVid = it.moduleId; csMax = 0; csEl("csVBox").style.display = "block";
+  document.querySelectorAll(".cs-chip").forEach(b => b.classList.toggle("on", b.dataset.vid === csVid));
+  csEl("csVT").textContent = it.title; csEl("csVS").textContent = csDone(sk).has(it) ? "Completed" : "Watch in one go";
+  const id = csYtId(it.mediaSource); if (!id) { csEl("csVS").textContent = "Video link unavailable"; return; }
+  csEl("csMount").innerHTML = '<div id="csYt"></div><div class="yshield"></div>';
+  const tog = csEl("csTog"), play = () => { try { csPlayer.playVideo(); } catch (e) {} };
+  csEl("csPlay").onclick = play; tog.onclick = () => { try { csPlayer.getPlayerState() === 1 ? csPlayer.pauseVideo() : play(); } catch (e) {} };
+  csEl("csFs").onclick = () => { const c = csEl("csCard"); if (document.fullscreenElement) document.exitFullscreen(); else if (c.classList.contains("pseudo")) c.classList.remove("pseudo"); else if (c.requestFullscreen) c.requestFullscreen().catch(() => c.classList.add("pseudo")); else c.classList.add("pseudo"); };
+  const init = () => { if (csVid !== it.moduleId) return;
+    csPlayer = new YT.Player("csYt", { videoId: id, width: "100%", height: "100%", playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, origin: location.origin }, events: {
+      onReady: () => { csEl("csPlay").classList.add("show"); csTimer = setInterval(() => csTick(), 500); },
+      onPlaybackRateChange: e => { if (e.data !== 1) e.target.setPlaybackRate(1); },
+      onStateChange: e => {
+        tog.textContent = e.data === 1 ? "⏸ Pause" : "▶ Play";
+        if (e.data === 1) csEl("csPlay").classList.remove("show");
+        if (e.data === 0) { const d = csPlayer.getDuration(), need = Math.min(Number(it.minSeconds) || 0, d);
+          if (d > 0 && csMax >= d * 0.95 && csMax >= need) { const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); showToast("Video completed ✓"); csStop(); csRenderWork(); }
+          else csPlayer.seekTo(csMax, true); } } } });
+  };
+  if (window.YT && YT.Player) init(); else { const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); init(); };
+    if (!document.getElementById("ytapi")) { const t = document.createElement("script"); t.id = "ytapi"; t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t); } }
+}
+function csTick() {
+  if (!csPlayer || !csPlayer.getPlayerState || csPlayer.getPlayerState() !== 1) return;
+  if (document.hidden || !document.hasFocus()) { csPlayer.pauseVideo(); return; }
+  if (csPlayer.getPlaybackRate() !== 1) csPlayer.setPlaybackRate(1);
+  const t = csPlayer.getCurrentTime(), d = csPlayer.getDuration();
+  if (t > csMax + 2) { csPlayer.seekTo(csMax, true); return; }
+  csMax = Math.max(csMax, t); if (d > 0) csEl("csVS").textContent = `Watched ${Math.floor(csMax / d * 100)}%`;
+}
+function csStop() {
+  clearInterval(csTimer); csTimer = null; csVid = null;
+  try { if (csPlayer && csPlayer.destroy) csPlayer.destroy(); } catch (e) {} csPlayer = null;
+  const c = document.getElementById("csCard"); if (c) c.classList.remove("pseudo");
+  try { if (document.fullscreenElement && c && document.fullscreenElement === c) document.exitFullscreen(); } catch (e) {}
+}
+async function csSubmit(sk, q, btn) {
+  const answers = {}; q.forEach(x => { const r = document.querySelector(`input[name="csq${x.qNo}"]:checked`); if (r) answers[x.qNo] = r.value; });
+  const msg = csEl("csMsg");
+  if (Object.keys(answers).length < q.length) { msg.textContent = "Please answer all questions."; return; }
+  btn.disabled = true;
+  try {
+    const dn = csDone(sk), d = await apiCall({ action: "SUBMIT_CORE_SKILL_AUTO", skillId: sk.skillId, answers, flags: { script: dn.script, audio: dn.audio, videoDone: dn.video } });
+    if (!d.success) return;
+    const pass = d.passed === true || csYes(d.autoEligible);
+    msg.textContent = (pass ? "✅ Passed — eligible for Practical Evaluation. " : "❌ Not passed. Review and try again. ") + (d.scorePct != null ? `Score: ${d.scorePct}%` : d.message || "");
+    if (pass) loadCsModule();
+  } finally { btn.disabled = false; }
+}
+async function csCertify(skillId, btn) {
+  const fbo = csEl("csTid").value.trim(); if (!fbo) return showToast("Enter the member FBO ID.");
+  btn.disabled = true;
+  try {
+    const d = await apiCall({ action: "CERTIFY_CORE_SKILL", targetFboId: fbo, targetName: csEl("csTnm").value.trim(), skillId, status: csEl("csSt").value, notes: csEl("csNt").value.trim() });
+    if (d.success) { showToast("Sign-off saved."); csEl("csNt").value = ""; }
+  } finally { btn.disabled = false; }
+}
 </script>
 </body>
 </html>

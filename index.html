@@ -3079,7 +3079,7 @@ const csItems = (sk, t) => (sk.items || []).filter(i => i.contentType === t).sor
 function csDone(sk) {
   const L = csLoc(sk.skillId), c = csCert(sk.skillId), vids = csItems(sk, "VIDEO");
   const nv = csYes(c.videosDone) ? vids.length : (Number(c.videosDone) || 0), vs = new Set(vids.slice(0, nv).map(v => v.moduleId));
-  const has = i => (L.d || []).includes(i.moduleId) || vs.has(i.moduleId);
+  const srv = Array.isArray(c.doneItems) ? c.doneItems : [], has = i => (L.d || []).includes(i.moduleId) || srv.includes(i.moduleId) || vs.has(i.moduleId);
   const ok = t => csItems(sk, t).every(has) || csYes(t === "SCRIPT" ? c.scriptChecked : c.audioChecked);
   return { script: ok("SCRIPT"), audio: ok("AUDIO"), video: vids.every(has), has };
 }
@@ -3107,7 +3107,7 @@ async function loadCsModule() {
   try {
     const d = await apiCall({ action: "GET_CORE_SKILLS" });
     if (!d || !d.success) return csFail();
-    d.skills = (d.skills || []).sort((a, b) => (a.order || 0) - (b.order || 0)); csData = d;
+    d.skills = (d.skills || []).map(k => ({ ...k, skillId: k.skillId || k.id })).sort((a, b) => (a.order || 0) - (b.order || 0)); csData = d;
     if (csSel && !d.skills.some(k => k.skillId === csSel)) csSel = null;
     csRenderList(); csRenderWork();
   } catch (e) { csFail(e); }
@@ -3152,10 +3152,11 @@ csEl("csList").addEventListener("click", e => {
     if (!t) return showToast("Open the file first, then mark it complete.");
     const left = Math.ceil((Number(it.minSeconds) || 0) - (Date.now() - t) / 1000);
     if (left > 0) return showToast(`Please review for ${left} more seconds.`);
-    const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); csRenderWork(); return;
+    const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); csSync(sk.skillId, L); csRenderWork(); return;
   }
   const v = e.target.closest("[data-vid]"); if (v) csOpenVid(sk, sk.items.find(i => i.moduleId === v.dataset.vid));
 });
+function csSync(id, L) { try { if (Array.isArray(csData.certs)) return; const c = (csData.certs = csData.certs || {}); (c[id] = c[id] || {}).doneItems = L.d; apiCall({ action: "SAVE_CORE_PROGRESS", skillId: id, doneItems: L.d }).catch(() => {}); } catch (e) {} }
 function csYtId(u) { u = String(u || ""); const m = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : /^[\w-]{11}$/.test(u) ? u : ""; }
 function csOpenVid(sk, it) {
   csStop(); csVid = it.moduleId; csMax = 0; csEl("csVBox").style.display = "block";
@@ -3174,7 +3175,7 @@ function csOpenVid(sk, it) {
         tog.textContent = e.data === 1 ? "⏸ Pause" : "▶ Play";
         if (e.data === 1) csEl("csPlay").classList.remove("show");
         if (e.data === 0) { const d = csPlayer.getDuration(), need = Math.min(Number(it.minSeconds) || 0, d);
-          if (d > 0 && csMax >= d * 0.95 && csMax >= need) { const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); showToast("Video completed ✓ Next video unlocked."); csStop(); csRenderWork(); }
+          if (d > 0 && csMax >= d * 0.95 && csMax >= need) { const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); csSync(sk.skillId, L); showToast("Video completed ✓ Next video unlocked."); csStop(); csRenderWork(); }
           else csPlayer.seekTo(csMax, true); } } } });
   };
   if (window.YT && YT.Player) init(); else { const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); init(); };
@@ -3201,9 +3202,9 @@ async function csSubmit(sk, q, btn) {
   btn.disabled = true;
   try {
     const dn = csDone(sk), d = await apiCall({ action: "SUBMIT_CORE_SKILL_AUTO", skillId: sk.skillId, answers, flags: { script: dn.script, audio: dn.audio, videoDone: dn.video } });
-    if (!d.success) return;
-    const pass = d.passed === true || csYes(d.autoEligible);
-    msg.textContent = (pass ? "✅ Passed — eligible for Practical Evaluation. " : "❌ Not passed. Review and try again. ") + (d.scorePct != null ? `Score: ${d.scorePct}%` : d.message || "");
+    if (!d || (d.success === false && d.eligible === undefined)) { msg.textContent = (d && d.message) || "Could not submit. Please try again."; return; }
+    const pass = d.passed === true || csYes(d.eligible) || csYes(d.autoEligible);
+    msg.textContent = (pass ? "✅ " : "❌ ") + (d.message || (pass ? "Passed — eligible for Practical Evaluation." : "Not passed. Review and try again.")) + (d.scorePct != null && !d.message ? ` Score: ${d.scorePct}%` : "");
     if (pass) loadCsModule();
   } finally { btn.disabled = false; }
 }

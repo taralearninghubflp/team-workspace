@@ -772,6 +772,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
 #qcList{flex-direction:column!important;overflow:visible!important}#qcList button{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:none!important;width:100%;min-height:52px;border-radius:12px!important}
 #qcList button:disabled{border-style:dashed;cursor:not-allowed;color:var(--mute)}
 .adm-bar{display:block;width:150px;height:6px;margin:5px 0;border-radius:6px;background:var(--line);overflow:hidden}.adm-bar span{display:block;height:100%;background:#D4AF37}.adm-table small{display:block;color:var(--mute)}
+.adm-table th{background:#111C46!important;color:#fff!important}
+html,body{overscroll-behavior-y:contain}
+.lx-seal,.lx-seal img,.boot-logo,#tbLogoBox,#tbLogoBox img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.lx-seal img,.boot-logo,#tbLogoBox img{pointer-events:none}
+/* Video ke niche title aur status */
+.qc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;max-width:960px;margin:10px 0 14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.qc-bar b{font-size:16px;min-width:0}.qc-bar #qcStatus{padding:6px 12px;border-radius:99px;border:1px solid rgba(212,175,55,.6);background:rgba(212,175,55,.14);font-size:12.5px;font-weight:700;color:var(--ink)}
+#qcQuiz{max-width:960px;line-height:1.6}#qcQuiz>i.ti-lock{margin-right:8px;color:#C89D3C;font-size:18px}
 </style>
 </head>
 <body>
@@ -2047,7 +2055,7 @@ function renderAcadSidebar() {
       </div>
       <span class="st ${st[2]}"><i class="ti ti-${st[0]}" aria-hidden="true"></i>${st[1]}</span>
     `;
-    if (canOpen) btn.onclick = () => loadAcadLesson(m);
+    if (canOpen) btn.onclick = () => { loadAcadLesson(m); scrollToLesson("academy"); };
     box.appendChild(btn);
   });
 }
@@ -2599,11 +2607,20 @@ function qcRenderList() {
     const b = document.createElement("button");
     b.type = "button"; b.disabled = !can; b.className = qcCur && qcCur.id === m.id ? "cur" : "";
     b.innerHTML = `<span>${i + 1}. ${esc(m.title)}</span><span class="st ${done ? "ok" : can ? "go" : ""}"><i class="ti ti-${done ? "circle-check" : can ? "player-play" : "lock"}" aria-hidden="true"></i>${done ? "Completed" : can ? "Start" : "Locked"}</span>`;
-    b.onclick = () => qcOpen(m);
+    b.onclick = () => { qcOpen(m); scrollToLesson("2cc_qualification"); };
     box.appendChild(b);
   });
   const n = qcMods.filter(m => qcDoneIds.includes(m.id)).length;
   qcEl("qcPill").textContent = `${n} / ${qcMods.length} Done`;
+}
+// Lesson tap karte hi video tak scroll.
+function scrollToLesson(key) {
+  setTimeout(() => {
+    const el = key === "academy" ? document.querySelector("#pane-academy .video-card") : document.getElementById("qcStage");
+    if (!el) return;
+    el.style.scrollMarginTop = (document.querySelector(".topbar").offsetHeight + 12) + "px";
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }, 150);
 }
 function qcOpen(mod) {
   qcStop(); qcCur = mod;
@@ -3138,11 +3155,11 @@ function startHeartbeat() {
   }, 15000);
 }
 function forceLogout(msg) {
-  clearInterval(heartbeatTimer); stopAcademyMedia(); clearPersistedSession();
+  window.leaving = true; clearInterval(heartbeatTimer); stopAcademyMedia(); clearPersistedSession();
   try { sessionStorage.setItem("tara_logout_msg", msg); } catch (e) {}
   window.location.reload();
 }
-document.getElementById("logoutBtn").onclick = () => { clearInterval(heartbeatTimer); stopAcademyMedia(); clearPersistedSession(); window.location.reload(); };
+document.getElementById("logoutBtn").onclick = () => { window.leaving = true; clearInterval(heartbeatTimer); stopAcademyMedia(); clearPersistedSession(); window.location.reload(); };
 
 (function () {
   try {
@@ -3346,7 +3363,7 @@ document.getElementById("authScreen").addEventListener("pointermove", e => {
 </script>
 <script>
 /* Admin Dashboard */
-const ADM_TABS = { progress: "Progress", eligible: "Core Skills", team: "Members", leave: "Leave", support: "Support", attendance: "Attendance", training: "Novus Training", twocc: "2CC", pipeline: "Pipeline", tasks: "Tasks", daily: "Daily Work", live: "Live Login" };
+const ADM_TABS = { progress: "Progress", training: "Novus Training", twocc: "2CC", eligible: "Core Skills", team: "Members", leave: "Leave", support: "Support", attendance: "Attendance", pipeline: "Pipeline", tasks: "Tasks", daily: "Daily Work", live: "Live Login" };
 let admSec = "progress", admData = null;
 const admEl = id => document.getElementById(id);
 async function loadAdminDash() {
@@ -3397,6 +3414,15 @@ admEl("pane-admin_dash").addEventListener("click", async e => {
     showToast(d && d.success ? "Saved." : (d && d.message) || "Could not save.");
     loadAdminDash();
   } catch (err) { showToast("Could not save. Please try again."); a.disabled = false; }
+});
+</script>
+<script>
+/* Logo copy/long-press band, aur galti se reload par warning */
+document.addEventListener("contextmenu", e => { if (e.target.closest(".lx-seal, .boot-splash, #tbLogoBox")) e.preventDefault(); });
+document.querySelectorAll(".lx-seal img, .boot-logo, #tbLogoBox img").forEach(i => i.draggable = false);
+window.addEventListener("beforeunload", e => {
+  const inLesson = document.getElementById("moduleStage").classList.contains("active") && ["academy", "2cc_qualification", "core_skills"].includes(currentOpenModuleKey);
+  if (inLesson && !window.leaving) { e.preventDefault(); e.returnValue = ""; }
 });
 </script>
 </body>

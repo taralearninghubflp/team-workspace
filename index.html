@@ -751,6 +751,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
 #csWork .cs-step h3{font-size:14px;align-items:center}
 #csWork .cs-step h3 em{display:inline-block;margin-right:10px;padding:2px 9px;border-radius:6px;border:1px solid rgba(212,175,55,.5);font-style:normal;font-size:12px;font-weight:600;color:var(--mute)}
 @media(max-width:600px){.cs-item>#csWork{margin-left:4px!important;padding-left:10px}}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.adm-stats b{display:block;font-size:26px}.adm-stats span{font-size:13px;color:var(--mute)}
+.adm-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.adm-tab{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.adm-tab.on{background:#D4AF37;border-color:#D4AF37;color:#111}
+.adm-table{overflow:auto;max-height:65vh;margin-top:10px}.adm-table table{width:100%;border-collapse:collapse;font-size:13px}.adm-table th,.adm-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}.adm-table th{position:sticky;top:0;background:var(--card)}
+.adm-act{margin-right:6px;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #D4AF37;background:transparent;color:var(--ink);font-weight:600}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>#hubCardsGrid .hc-icon i{font-size:28px;color:#C89D3C}#hubCardsGrid .restricted .hc-icon i{color:var(--mute)}/* Live status: stable colours, one soft flash only when status changes */
+.live-pill-btn[data-state="break"]{color:#FCD34D;border-color:rgba(252,211,77,.5);background:rgba(217,119,6,.18)}.live-pill-btn[data-state="break"] i{background:#FBBF24}
+.live-pill-btn[data-state="none"]{color:#CBD5E1;border-color:rgba(203,213,225,.35);background:rgba(148,163,184,.14)}.live-pill-btn[data-state="none"] i{background:#94A3B8}
+.live-pill-btn[data-state] i{animation:once .8s ease 1!important}.live-pill-btn[data-state="break"] i{animation-name:once}
+@keyframes once{40%{transform:scale(1.8)}}
+.lx-chips i,.lx-note i{color:#C89D3C;margin-right:4px}.cs-b i,#csAsk i{margin-right:5px}
+#authScreen .lx-card{box-shadow:0 24px 60px -30px rgba(2,8,23,.45);border-radius:20px}#authScreen .btn-login{min-height:48px;font-weight:700}
+#pinBox summary{cursor:pointer;display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600}#pinBox[open] summary{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -769,7 +783,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
     <p class="lx-org">TARA TALENT SOLUTIONS</p>
     <h1>TARA OPERATING SYSTEM</h1>
     <p class="lx-motto">Work Like a Job. Earn Like a Business.</p>
-    <ul class="lx-chips"><li>🎓 Learn</li><li>🎯 Execute</li><li>📈 Grow</li></ul>
+    <ul class="lx-chips"><li><i class="ti ti-school" aria-hidden="true"></i> Learn</li><li><i class="ti ti-target-arrow" aria-hidden="true"></i> Execute</li><li><i class="ti ti-chart-line" aria-hidden="true"></i> Grow</li></ul>
   </section>
   <main class="lx-main"><div class="lx-card">
     <h2>Member sign in</h2>
@@ -788,7 +802,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
     <label class="remember"><input type="checkbox" id="rememberId" checked> Stay signed in on this device</label>
     <button type="button" class="btn-login" id="loginSubmitBtn">Sign in</button>
     <div class="err-box" id="loginError" role="alert"></div>
-    <p class="lx-note">Single-device access: signing in here ends your other session.</p>
+    <p class="lx-note"><i class="ti ti-shield-lock" aria-hidden="true"></i> Secure sign in. Single-device access: signing in here ends your other session.</p>
   </div></main>
 </div>
 
@@ -948,6 +962,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
           <div class="qc-bar"><b id="qcModTitle"></b><span id="qcStatus"></span></div>
           <div class="card" id="qcQuiz"></div>
         </div>
+      </section>
+
+      <section class="view-pane" id="pane-admin_dash">
+        <div class="acad-banner"><div><h2>Admin Dashboard</h2><p>Team data and approvals in one place.</p></div><button type="button" class="btn-ghost btn-refresh" onclick="loadAdminDash()">Refresh</button></div>
+        <div id="admStats" class="adm-stats"></div><div id="admTabs" class="adm-tabs"></div>
+        <input id="admFind" class="inp" type="search" placeholder="Search name, ID or status" aria-label="Search records">
+        <div id="admTable" class="card adm-table"></div>
       </section>
 
       <section class="view-pane" id="pane-core_skills">
@@ -1252,11 +1273,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
             <div class="prof-row"><span>Registered Mobile</span><b id="profPhone">--</b></div>
           </div>
           <div class="card">
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Change Security PIN</h3>
-            <p style="font-size:13px;color:var(--mute);margin-bottom:12px">Update your portal login PIN anytime.</p>
-            <div class="field"><input type="password" id="oldPinInp" class="inp" placeholder="Current PIN"></div>
-            <div class="field"><input type="password" id="newPinInp" class="inp" placeholder="New PIN (min 4 characters)"></div>
-            <button type="button" class="btn-pri" id="savePinBtn">Update PIN</button>
+            <h3 style="font-size:16px;margin-bottom:4px"><i class="ti ti-shield-lock" aria-hidden="true"></i> Account security</h3>
+            <p style="font-size:13px;color:var(--mute);margin-bottom:12px">Your PIN protects your account. Never share it.</p>
+            <details id="pinBox"><summary>Change PIN</summary>
+              <div class="field"><input type="password" id="oldPinInp" class="inp" placeholder="Current PIN" aria-label="Current PIN" autocomplete="current-password"></div>
+              <div class="field"><input type="password" id="newPinInp" class="inp" placeholder="New PIN (min 6 characters)" aria-label="New PIN" autocomplete="new-password"></div>
+              <div class="field"><input type="password" id="newPin2Inp" class="inp" placeholder="Re-enter new PIN" aria-label="Re-enter new PIN" autocomplete="new-password"></div>
+              <button type="button" class="btn-pri" id="savePinBtn">Update PIN</button>
+            </details>
           </div>
         </div>
       </section>
@@ -1383,6 +1407,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) dayA
 document.addEventListener("DOMContentLoaded", () => dayAndLiveGate());
 const SESSION_STORAGE_KEY = "tara_workspace_session_v2";
 
+const TAB_ICONS = { core_skills: "target-arrow", lms: "book-2", academy: "school", attendance: "calendar-check", tasks: "checklist", forms: "clipboard-search", performance: "chart-line", leaderboard: "trophy", "2cc_qualification": "award", profile: "user-circle", support: "headset", admin_dash: "shield-check" };
 const MODULE_META = {
   "core_skills": { badge: "Skills, Quiz & Practical Evaluation", desc: "Scripts, mock calls, protected videos and a skill check for each core skill." },
   lms: { badge: "Opens in New Window ↗", desc: "Launch Daily Learning Hub in a dedicated browser window with SSO." },
@@ -1491,6 +1516,7 @@ function refreshCurrentModule() {
   else if (currentOpenModuleKey === "support") loadTicketsModule();
   else if (currentOpenModuleKey === QC_KEY) loadQcModule();
   else if (currentOpenModuleKey === "core_skills") loadCsModule();
+  else if (currentOpenModuleKey === "admin_dash") loadAdminDash();
 }
 
 /* COLLAPSIBLE LIVE LOGIN DRAWER */
@@ -1516,7 +1542,10 @@ function renderLiveLoginBar(live) {
   const team = Array.isArray(live.teamLive) ? live.teamLive.filter(t => !isHeaderRow(t)) : null;
   const hm = String(live.netLogin || "").split(":").map(Number);
   const shortNet = (hm[0] || hm[1]) ? `${hm[0]}h ${hm[1]||0}m` : "Live";
-  document.getElementById("livePillText").textContent = shortNet;
+  const pct = Number(live.progressPct) || 0, out = live.found === false || !live.loginTime || live.loginTime === "--:--";
+  const state = out ? "none" : /break/i.test(live.badge) ? "break" : pct >= 100 ? "done" : "work";
+  document.getElementById("liveTogglePill").dataset.state = state;
+  document.getElementById("livePillText").textContent = { none: "Not logged in", break: "Break", done: "✓ " + shortNet, work: shortNet }[state];
   document.getElementById("llIn").textContent = live.loginTime || "--:--";
   document.getElementById("llNet").textContent = live.netLogin || "00:00:00";
   document.getElementById("llTarget").textContent = live.targetLabel || "07:00:00";
@@ -1647,6 +1676,7 @@ function applySessionPayload(data) {
         { key: "profile", title: "My Profile", icon: "👤", allowed: true }
       ];
   qcApplyAccess(data);
+  if (isAdminUser()) activeModules.unshift({ key: "admin_dash", title: "Admin Dashboard", icon: "🛡️", allowed: true });
   initWorkspace(data.teamRoster || [], data.liveLogin);
 }
 
@@ -1798,7 +1828,7 @@ function renderHubCards() {
     card.className = "hub-card" + (isAllowed ? "" : " restricted");
     card.setAttribute("aria-disabled", String(!isAllowed));
     card.innerHTML = `
-      <div class="hc-icon">${esc(mod.icon)}</div>
+      <div class="hc-icon">${TAB_ICONS[mod.key] ? `<i class="ti ti-${TAB_ICONS[mod.key]}" aria-hidden="true"></i>` : esc(mod.icon)}</div>
       <div class="hc-body">
         ${isAllowed ? `<span class="hc-badge">${esc(meta.badge)}</span>` : ""}
         <div class="hc-title">${esc(mod.title)}</div>
@@ -1837,6 +1867,8 @@ function openModule(key, pushHistory) {
   liveDrawer.classList.remove("open");
   livePillBtn.classList.remove("open");
   currentOpenModuleKey = key;
+  document.getElementById("pinBox").open = false;
+  document.querySelectorAll("#pinBox input").forEach(x => x.value = "");
 
   document.getElementById("hubHome").style.display = "none";
   document.getElementById("moduleStage").classList.add("active");
@@ -1859,6 +1891,7 @@ function openModule(key, pushHistory) {
     else if (key === "support") loadTicketsModule();
     else if (key === QC_KEY) loadQcModule();
     else if (key === "core_skills") loadCsModule();
+    else if (key === "admin_dash") loadAdminDash();
   }
   window.scrollTo({ top: 0, behavior: "instant" });
   if (pushHistory) { try { history.pushState({ module: key }, "", "#" + key); } catch (e) {} }
@@ -3073,11 +3106,14 @@ window.replyTicket = function (ticketId) {
 document.getElementById("savePinBtn").onclick = async () => {
   const oldPin = document.getElementById("oldPinInp").value.trim(), newPin = document.getElementById("newPinInp").value.trim();
   if (!oldPin || !newPin) return showToast("Enter both current and new PIN.");
+  if (newPin.length < 6) return showToast("New PIN must be at least 6 characters.");
+  if (newPin !== document.getElementById("newPin2Inp").value.trim()) return showToast("The two new PINs do not match.");
+  if (!confirm("Change your PIN? You will need to sign in again.")) return;
   const btn = document.getElementById("savePinBtn"); btn.disabled = true;
   try {
     const data = await apiCall({ action: "CHANGE_PIN", oldPin, newPin });
     showToast(data.message);
-    if (data.success) { document.getElementById("oldPinInp").value = ""; document.getElementById("newPinInp").value = ""; }
+    if (data.success) setTimeout(() => forceLogout("PIN changed. Sign in with your new PIN."), 1200);
   } finally { btn.disabled = false; }
 };
 
@@ -3088,7 +3124,7 @@ function startHeartbeat() {
     try {
       const res = await fetch(TEAM_API_URL, { method: "POST", body: JSON.stringify({ action: "HEARTBEAT", fboId: currentUser.fboId, sessionToken }) });
       const data = await res.json();
-      if (data && data.valid === false) forceLogout("Logged in on another device. This session was closed.");
+      if (data && data.valid === false) forceLogout(tokenDay(sessionToken) !== istDay() ? "New day. Please sign in again." : "Logged in on another device. This session was closed.");
       else if (data && data.liveLogin) renderLiveLoginBar(data.liveLogin);
     } catch (e) {}
   }, 15000);
@@ -3177,9 +3213,9 @@ function csRenderList() {
   const vis = csData.skills.filter(csUnlocked), open = vis.filter((k, i) => i === 0 || csOk(k) || csOk(vis[i - 1])), done = vis.filter(csOk).length, elig = vis.length > 0 && done === vis.length;
   csEl("csPill").textContent = elig ? "✓ Eligible for Certification" : `${done} / ${vis.length} Skills Done`;
   csEl("csSub").textContent = elig ? "All skills completed. You are eligible for Certification." : `${vis.length} skills to learn. Pass every Skill Check to become eligible for Certification.`;
-  const top = elig ? `<div class="card"><h3>🎉 Congratulations!</h3><p>You passed all ${vis.length} skills. You are now <b>eligible for Certification</b>.</p></div>` : `<div class="card hiw"><h3>How it works</h3><ol><li><b>Prepare</b><span>Read the scripts and listen to the mock calls.</span></li><li><b>Watch</b><span>Finish every video and tap 🤝 when asked.</span></li><li><b>Pass</b><span>Clear the Skill Check to open the next skill.</span></li></ol><p>Not passed? Retry after 30 minutes. After every 3 attempts, the wait is 24 hours and you should speak with your mentor.</p></div>`;
+  const top = elig ? `<div class="card"><h3><i class="ti ti-award" aria-hidden="true"></i> Congratulations!</h3><p>You passed all ${vis.length} skills. You are now <b>eligible for Certification</b>.</p></div>` : `<div class="card hiw"><h3>How it works</h3><ol><li><b>Prepare</b><span>Read the scripts and listen to the mock calls.</span></li><li><b>Watch</b><span>Finish every video and tap the check button when asked.</span></li><li><b>Pass</b><span>Clear the Skill Check to open the next skill.</span></li></ol><p>Not passed? Retry after 30 minutes. After every 3 attempts, the wait is 24 hours and you should speak with your mentor.</p></div>`;
   if (csSel && !open.some(k => k.skillId === csSel)) csSel = null;
-  csEl("csList").innerHTML = top + vis.map((k, i) => { if (!open.includes(k)) return `<div class="cs-item"><button type="button" class="cs-sk" disabled><span>Skill ${esc(k.order || i + 1)}: ${esc(k.title)}<small style="display:block;font-weight:400">Opens after you complete the previous skill</small></span><span class="cs-b">🔒 Locked</span></button></div>`; const t = csState(k), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>Skill ${esc(k.order || i + 1)}: ${esc(k.title)}<small>${on ? "Tap to close" : csOk(k) ? "Tap to revise" : "Tap to start learning"}</small></span><span class="cs-go ${t[1]}">${on ? "Close" : csOk(k) ? "✓ Revise" : "Start"} <i>›</i></span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") + (vis.length ? "" : '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>');
+  csEl("csList").innerHTML = top + vis.map((k, i) => { if (!open.includes(k)) return `<div class="cs-item"><button type="button" class="cs-sk" disabled><span>Skill ${esc(k.order || i + 1)}: ${esc(k.title)}<small style="display:block;font-weight:400">Opens after you complete the previous skill</small></span><span class="cs-b"><i class="ti ti-lock" aria-hidden="true"></i> Locked</span></button></div>`; const t = csState(k), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>Skill ${esc(k.order || i + 1)}: ${esc(k.title)}<small>${on ? "Tap to close" : csOk(k) ? "Tap to revise" : "Tap to start learning"}</small></span><span class="cs-go ${t[1]}">${on ? "Close" : csOk(k) ? "✓ Revise" : "Start"} <i>›</i></span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") + (vis.length ? "" : '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>');
 }
 csEl("csList").addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (!b) return; const id = b.dataset.sk; csStop(); csSel = csSel === id ? null : id; csRenderList(); csRenderWork(); });
 function csRenderWork() {
@@ -3267,7 +3303,7 @@ function csAsk() {
   csPlayer.pauseVideo();
   const box = document.createElement("div"); box.id = "csAsk";
   box.style.cssText = "position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.88)";
-  box.innerHTML = `<button type="button" class="btn-pri" style="position:absolute;left:${5 + Math.random() * 45}%;top:${10 + Math.random() * 65}%;min-height:48px">🤝 I am watching</button>`;
+  box.innerHTML = `<button type="button" class="btn-pri" style="position:absolute;left:${5 + Math.random() * 45}%;top:${10 + Math.random() * 65}%;min-height:48px"><i class="ti ti-hand-click" aria-hidden="true"></i> I am watching</button>`;
   csEl("csCard").appendChild(box);
   box.firstChild.onclick = () => { clearTimeout(csAskT); box.remove(); csSafeAt = csMax; csNext = csMax + csGap(); csPlayer.playVideo(); };
   csAskT = setTimeout(() => { csMax = csSafeAt; csNext = csSafeAt + 30 + Math.random() * 30; csPlayer.seekTo(csSafeAt, true); csPlayer.pauseVideo(); box.remove(); showToast("No response. Video moved back. Press Play to watch again."); }, 20000);
@@ -3298,6 +3334,55 @@ async function csSubmit(sk, q, btn) {
 document.getElementById("authScreen").addEventListener("pointermove", e => {
   const h = document.querySelector("#authScreen .lx-hero"), r = h.getBoundingClientRect();
   h.style.setProperty("--gx", e.clientX - r.left + "px"); h.style.setProperty("--gy", e.clientY - r.top + "px");
+});
+</script>
+<script>
+/* Admin Dashboard */
+const ADM_TABS = { eligible: "Core Skills", team: "Members", leave: "Leave", support: "Support", attendance: "Attendance", training: "Novus Training", twocc: "2CC", pipeline: "Pipeline", tasks: "Tasks", daily: "Daily Work", live: "Live Login" };
+let admSec = "eligible", admData = null;
+const admEl = id => document.getElementById(id);
+async function loadAdminDash() {
+  if (!isAdminUser()) return;
+  const sec = admSec;
+  admEl("admTabs").innerHTML = Object.entries(ADM_TABS).map(([k, v]) => `<button type="button" class="adm-tab${k === sec ? " on" : ""}" data-sec="${k}">${v}</button>`).join("");
+  admEl("admTable").innerHTML = "<p>Loading…</p>";
+  try {
+    apiCall({ action: "ADMIN_VIEW", section: "overview" }).then(o => { if (o && o.success) admEl("admStats").innerHTML = Object.entries(o.stats).map(([k, v]) => `<div class="card"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join(""); }).catch(() => {});
+    const d = await apiCall({ action: "ADMIN_VIEW", section: sec });
+    if (sec !== admSec) return;
+    if (!d || !d.success) throw new Error((d && d.message) || "Could not load.");
+    admData = d; admRender();
+  } catch (e) { admEl("admTable").innerHTML = `<p>${esc(e.message)} Press Refresh to try again.</p>`; }
+}
+function admButtons(r) {
+  const b = (v, t) => `<button type="button" class="adm-act" data-id="${esc(r[0])}" data-val="${v}">${t}</button>`;
+  const has = w => r.some(x => String(x).toLowerCase() === w);
+  if (admSec === "leave") return has("pending") ? b("Approved", "Approve") + b("Rejected", "Reject") : "";
+  if (admSec === "support") return has("open") ? b("Resolved", "Reply & resolve") : "";
+  if (admSec === "team") return has("active") ? b("Inactive", "Block") : b("Active", "Activate");
+  if (admSec === "eligible") return Number(r[3]) > 0 ? b("Reset", "Allow retry now") : "";
+  return "";
+}
+function admRender() {
+  if (!admData) return;
+  const q = admEl("admFind").value.toLowerCase(), rows = admData.rows.filter(r => r.join(" ").toLowerCase().includes(q));
+  const act = ["leave", "support", "team", "eligible"].includes(admSec);
+  admEl("admTable").innerHTML = rows.length ? `<table><thead><tr>${act ? "<th>Action</th>" : ""}${admData.head.map(h => `<th>${esc(String(h).replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${act ? `<td>${admButtons(r)}</td>` : ""}${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "<p>No records found.</p>";
+}
+admEl("admFind").addEventListener("input", admRender);
+admEl("pane-admin_dash").addEventListener("click", async e => {
+  const t = e.target.closest("[data-sec]");
+  if (t) { admSec = t.dataset.sec; admData = null; admEl("admFind").value = ""; return loadAdminDash(); }
+  const a = e.target.closest(".adm-act"); if (!a) return;
+  let note = "";
+  if (admSec === "leave" || admSec === "support") { note = prompt("Remarks for the member:"); if (note === null) return; }
+  else if (!confirm(`Confirm "${a.textContent}" for ${a.dataset.id}?`)) return;
+  a.disabled = true;
+  try {
+    const d = await apiCall({ action: "ADMIN_ACT", type: admSec, id: a.dataset.id, value: a.dataset.val, note });
+    showToast(d && d.success ? "Saved." : (d && d.message) || "Could not save.");
+    loadAdminDash();
+  } catch (err) { showToast("Could not save. Please try again."); a.disabled = false; }
 });
 </script>
 </body>

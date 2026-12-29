@@ -718,6 +718,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
 .hiw li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#D4AF37;color:#111;font-weight:700}
 .hiw li span,.hiw p{font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* No blinking: looping decorative animations off */
+@keyframes pulseDot{}@keyframes hotPulse{}@keyframes hotPulseBad{}@keyframes aurora{}@keyframes flow{}@keyframes lxShine{}
+/* Skill rows */
+.cs-sk:not(:disabled){cursor:pointer;border-left:4px solid #D4AF37!important;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cs-sk:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(212,175,55,.7)}.cs-sk:active{transform:scale(.99)}
+.cs-sk small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.cs-go{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;background:#D4AF37;color:#111;font-size:13px;font-weight:700}
+.cs-go.ok{background:#DCF5E6;color:#0B6B33}.cs-go i{font-style:normal;font-size:18px;line-height:1;animation:nudge 1s ease-in-out 3}.cs-sk.on .cs-go i{transform:rotate(-90deg);animation:none}
+@keyframes nudge{50%{transform:translateX(4px)}}
+/* Hub tabs */
+#hubCardsGrid .hub-card{animation:up .45s ease backwards!important}
+#hubCardsGrid .hub-card:nth-child(2){animation-delay:.05s!important}#hubCardsGrid .hub-card:nth-child(3){animation-delay:.1s!important}#hubCardsGrid .hub-card:nth-child(n+4){animation-delay:.15s!important}
+#hubCardsGrid .hc-icon{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);font-size:24px;transition:transform .25s}
+#hubCardsGrid .hub-card:not(.restricted):hover .hc-icon{transform:scale(1.08) rotate(-4deg)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+/* Login */
+#authScreen .lx-hero{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,30%),rgba(212,175,55,.22),transparent 65%),linear-gradient(160deg,#0B1635,#060D1B)!important}
+#authScreen .lx-seal{animation:logoIn .9s cubic-bezier(.2,.8,.2,1) backwards}
+#authScreen .lx-org,#authScreen .lx-hero h1,#authScreen .lx-motto{animation:up .6s ease .2s backwards}
+.lx-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:14px 0 0}
+.lx-chips li{padding:6px 14px;border:1px solid rgba(212,175,55,.4);border-radius:99px;background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:600;animation:up .5s ease .4s backwards;transition:transform .2s,background .2s}
+.lx-chips li:nth-child(2){animation-delay:.5s}.lx-chips li:nth-child(3){animation-delay:.6s}.lx-chips li:hover{transform:translateY(-3px);background:rgba(212,175,55,.2)}
+#authScreen .lx-card .inp{transition:border-color .2s,box-shadow .2s}#authScreen .lx-card .inp:focus{border-color:#D4AF37;box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+#authScreen .lx-card button{transition:transform .15s,filter .2s}#authScreen .lx-card button:hover{filter:brightness(1.08)}#authScreen .lx-card button:active{transform:scale(.98)}
+@keyframes logoIn{from{opacity:0;transform:scale(.5) rotate(-90deg)}}
+@media(max-height:500px){.lx-chips{display:none}}
 </style>
 </head>
 <body>
@@ -736,6 +762,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
     <p class="lx-org">TARA TALENT SOLUTIONS</p>
     <h1>TARA OPERATING SYSTEM</h1>
     <p class="lx-motto">Work Like a Job. Earn Like a Business.</p>
+    <ul class="lx-chips"><li>🎓 Learn</li><li>🎯 Execute</li><li>📈 Grow</li></ul>
   </section>
   <main class="lx-main"><div class="lx-card">
     <h2>Member sign in</h2>
@@ -1334,14 +1361,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
 
 <script>
 const TEAM_API_URL = "https://script.google.com/macros/s/AKfycbyGwPqXz9sdjZpuIRkl3Lum0hAfaB91p09-gVyfRiqJGYZ5bmsx8HUr21UX4PbZTso/exec";
-// Login sirf usi din (India time) tak valid. Live button 10 AM se 10 PM tak.
+// Login sirf usi din (India time) tak valid. Live button 9 AM se 10 PM tak.
 const istDay = (t = Date.now()) => new Date(t).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const tokenDay = k => { const t = Number(String(k).split("_")[1]); return t ? istDay(t) : ""; };
 function dayAndLiveGate() {
   if (sessionToken && tokenDay(sessionToken) !== istDay()) return forceLogout("New day. Please sign in again.");
-  const h = Number(new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hourCycle: "h23" })), on = h >= 10 && h < 22;
+  const h = Number(new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hourCycle: "h23" })), on = h >= 9 && h < 22;
   const b = document.getElementById("liveTogglePill");
-  b.disabled = !on; b.title = on ? "Tap to view live login hours" : "Live login is available 10 AM to 10 PM";
+  b.disabled = !on; b.title = on ? "Tap to view live login hours" : "Live login is available 9 AM to 10 PM";
   if (!on) { b.classList.remove("open"); document.getElementById("liveDrawer").classList.remove("open"); }
 }
 setInterval(() => dayAndLiveGate(), 20000);
@@ -3145,7 +3172,7 @@ function csRenderList() {
   csEl("csSub").textContent = elig ? "All skills completed. You are eligible for Certification." : `${vis.length} skills to learn. Pass every Skill Check to become eligible for Certification.`;
   const top = elig ? `<div class="card"><h3>🎉 Congratulations!</h3><p>You passed all ${vis.length} skills. You are now <b>eligible for Certification</b>.</p></div>` : `<div class="card hiw"><h3>How it works</h3><ol><li><b>Prepare</b><span>Read the scripts and listen to the mock calls.</span></li><li><b>Watch</b><span>Finish every video and tap 🤝 when asked.</span></li><li><b>Pass</b><span>Clear the Skill Check to open the next skill.</span></li></ol><p>Not passed? Retry after 30 minutes. After every 3 attempts, the wait is 24 hours and you should speak with your mentor.</p></div>`;
   if (csSel && !open.some(k => k.skillId === csSel)) csSel = null;
-  csEl("csList").innerHTML = top + vis.map((k, i) => { if (!open.includes(k)) return `<div class="cs-item"><button type="button" class="cs-sk" disabled><span>${esc(k.order || i + 1)}. ${esc(k.title)}<small style="display:block;font-weight:400">Opens after you complete the previous skill</small></span><span class="cs-b">🔒 Locked</span></button></div>`; const t = csState(k), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>${esc(k.order || i + 1)}. ${esc(k.title)}</span><span class="cs-b ${t[1]}">${esc(t[0])}</span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") + (vis.length ? "" : '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>');
+  csEl("csList").innerHTML = top + vis.map((k, i) => { if (!open.includes(k)) return `<div class="cs-item"><button type="button" class="cs-sk" disabled><span>${esc(k.order || i + 1)}. ${esc(k.title)}<small style="display:block;font-weight:400">Opens after you complete the previous skill</small></span><span class="cs-b">🔒 Locked</span></button></div>`; const t = csState(k), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>${esc(k.order || i + 1)}. ${esc(k.title)}<small>${on ? "Tap to close" : csOk(k) ? "Tap to revise" : "Tap to start learning"}</small></span><span class="cs-go ${t[1]}">${on ? "Close" : csOk(k) ? "✓ Revise" : "Start"} <i>›</i></span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") + (vis.length ? "" : '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>');
 }
 csEl("csList").addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (!b) return; const id = b.dataset.sk; csStop(); csSel = csSel === id ? null : id; csRenderList(); csRenderWork(); });
 function csRenderWork() {
@@ -3258,6 +3285,13 @@ async function csSubmit(sk, q, btn) {
     if (d.scorePct != null || d.retryInSec) { showToast(d.message); loadCsModule(); }
   } finally { btn.disabled = false; }
 }
+</script>
+<script>
+/* Login page: glow follows the pointer or finger */
+document.getElementById("authScreen").addEventListener("pointermove", e => {
+  const h = document.querySelector("#authScreen .lx-hero"), r = h.getBoundingClientRect();
+  h.style.setProperty("--gx", e.clientX - r.left + "px"); h.style.setProperty("--gy", e.clientY - r.top + "px");
+});
 </script>
 </body>
 </html>

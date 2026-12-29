@@ -3113,10 +3113,10 @@ async function loadCsModule() {
   } catch (e) { csFail(e); }
 }
 function csRenderList() {
+  const vis = csData.skills.filter(csUnlocked), open = vis.filter((k, i) => i === 0 || csOk(k) || csOk(vis[i - 1])), done = vis.filter(csOk).length;
   const ids = csReqIds(), n = csData.skills.filter(k => ids.includes(k.skillId) && csOk(k)).length, N = ids.length, elig = n >= N;
   csEl("csPill").textContent = elig ? "✓ Eligible for Certification" : `${done} / ${vis.length} Skills Done`;
   csEl("csSub").textContent = elig ? "You are eligible. Your live Certification is done by your mentor in the meeting." : `${vis.length} skills to learn. Complete them one by one; ${N} required skills make you eligible for your live Certification.`;
-  const vis = csData.skills.filter(csUnlocked), open = vis.filter((k, i) => i === 0 || csOk(k) || csOk(vis[i - 1])), done = vis.filter(csOk).length;
   if (csSel && !open.some(k => k.skillId === csSel)) csSel = null;
   csEl("csList").innerHTML = vis.map((k, i) => { if (!open.includes(k)) return `<div class="cs-item"><button type="button" class="cs-sk" disabled><span>${esc(k.order || i + 1)}. ${esc(k.title)}<small style="display:block;font-weight:400">Opens after you complete the previous skill</small></span><span class="cs-b">🔒 Locked</span></button></div>`; const t = csState(k, i), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>${esc(k.order || i + 1)}. ${esc(k.title)}</span><span class="cs-b ${t[1]}">${esc(t[0])}</span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") || '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>';
 }

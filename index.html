@@ -3085,8 +3085,7 @@ function csState(sk, i) {
   const c = csCert(sk.skillId);
   if (c.oneOnOneStatus === "Passed") return ["Certified", "ok"];
   if (csYes(c.autoEligible)) return ["Eligible for Practical Evaluation", "el"];
-  const prev = csData.skills[i - 1];
-  if (prev && !csYes(csCert(prev.skillId).autoEligible) && csCert(prev.skillId).oneOnOneStatus !== "Passed") return ["Locked", ""];
+  if (!(sk.items || []).length) return ["Locked", ""];
   return ["Open", ""];
 }
 async function loadCsModule() {
@@ -3096,7 +3095,9 @@ async function loadCsModule() {
     if (!d.success) return;
     d.skills = (d.skills || []).sort((a, b) => (a.order || 0) - (b.order || 0)); csData = d;
     if (!csSel || !d.skills.some(k => k.skillId === csSel)) csSel = null;
+    if (!csSel) { const f = d.skills.find((k, i) => csState(k, i)[0] !== "Locked"); if (f) csSel = f.skillId; }
     csRenderList(); csRenderWork();
+    if (csSel && innerWidth < 900) csEl("csList").classList.add("collapsed");
   } catch (e) {}
 }
 function csRenderList() {

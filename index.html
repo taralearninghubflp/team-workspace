@@ -3087,28 +3087,38 @@ function csState(sk, i) {
   const c = csCert(sk.skillId);
   if (c.oneOnOneStatus === "Passed") return ["Certified", "ok"];
   if (csYes(c.autoEligible)) return ["Eligible for Practical Evaluation", "el"];
-  if (!(sk.items || []).length) return ["Locked", ""];
   return ["Open", ""];
 }
 const csOk = k => { const c = csCert(k.skillId); return csYes(c.autoEligible) || c.oneOnOneStatus === "Passed"; };
-function csReq() { const cfg = csData.config || {}; let n = 0; for (const k in cfg) if (/requir/i.test(k) && Number(cfg[k]) > 0) { n = Number(cfg[k]); break; } n = n || 5; return Math.min(n, csData.skills.length || n); }
-function csFail() { if (!csData) csEl("csList").innerHTML = '<div class="card">Could not load Core Skills. <button type="button" class="btn-ghost" onclick="loadCsModule()">Retry</button></div>'; }
+const csN = x => String(x).toLowerCase().replace(/[^a-z]/g, "");
+function csCfg(name) { const cfg = csData.config || {}; if (Array.isArray(cfg)) { const r = cfg.find(x => csN(x.Rule_Key || x.key || x.ruleKey || "") === name); return r && (r.Rule_Value ?? r.value ?? r.ruleValue); } for (const k in cfg) if (csN(k) === name) return cfg[k]; }
+function csReqIds() { let v = csCfg("requiredskills"); if (typeof v === "string") v = v.split(","); if (Array.isArray(v) && v.length) return v.map(x => String(x).trim()); return csData.skills.slice(0, 5).map(k => k.skillId); }
+const csFlag = o => { if (o) for (const k in o) if (/unlock/i.test(k)) return csYes(o[k]); return null; };
+function csUnlocked(k) {
+  let f = csFlag(k); if (f === null) f = csFlag(csCert(k.skillId));
+  const it = (k.items || []).map(csFlag).filter(x => x !== null); if (f === null && it.length) f = it.some(Boolean);
+  if (f === null) f = String(csCfg("defaultunlockedskill") || "CS_01").split(",").map(x => x.trim()).includes(k.skillId);
+  return !!f || csOk(k);
+}
+function csFail(e) { const m = e && e.message; if (!csData || (m && !/fetch|abort|network|Unauthorized/i.test(m))) csEl("csList").innerHTML = `<div class="card">Could not load Core Skills. ${m ? `<small>(${esc(m)})</small> ` : ""}<button type="button" class="btn-ghost" onclick="loadCsModule()">Retry</button></div>`; }
 async function loadCsModule() {
   csStop();
-  if (csData) { csRenderList(); csRenderWork(); } else csEl("csList").innerHTML = skelCards(2, 96);
+  if (csData) { try { csRenderList(); csRenderWork(); } catch (e) { csFail(e); } } else csEl("csList").innerHTML = skelCards(2, 96);
   try {
     const d = await apiCall({ action: "GET_CORE_SKILLS" });
     if (!d || !d.success) return csFail();
     d.skills = (d.skills || []).sort((a, b) => (a.order || 0) - (b.order || 0)); csData = d;
     if (csSel && !d.skills.some(k => k.skillId === csSel)) csSel = null;
     csRenderList(); csRenderWork();
-  } catch (e) { csFail(); }
+  } catch (e) { csFail(e); }
 }
 function csRenderList() {
-  const sk = csData.skills, N = csReq(), n = sk.slice(0, N).filter(csOk).length, elig = n >= N;
+  const ids = csReqIds(), n = csData.skills.filter(k => ids.includes(k.skillId) && csOk(k)).length, N = ids.length, elig = n >= N;
   csEl("csPill").textContent = elig ? "✓ Eligible for Certification" : `${n} / ${N} Skills Done`;
-  csEl("csSub").textContent = elig ? "You are eligible. Your live Certification is done by your mentor in the meeting." : `Complete Skills 1–${N} to become eligible for your live Certification.`;
-  csEl("csList").innerHTML = sk.map((k, i) => { const [t, c] = csState(k, i), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}" ${t === "Locked" ? "disabled" : ""}><span>${i + 1}. ${esc(k.title)}</span><span class="cs-b ${c}">${t === "Locked" ? "🔒 Coming soon" : esc(t)}</span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") || '<div class="card">No skills published yet.</div>';
+  csEl("csSub").textContent = elig ? "You are eligible. Your live Certification is done by your mentor in the meeting." : `Complete the ${N} required skills to become eligible for your live Certification.`;
+  const vis = csData.skills.filter(csUnlocked);
+  if (csSel && !vis.some(k => k.skillId === csSel)) csSel = null;
+  csEl("csList").innerHTML = vis.map((k, i) => { const t = csState(k, i), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>${esc(k.order || i + 1)}. ${esc(k.title)}</span><span class="cs-b ${t[1]}">${esc(t[0])}</span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") || '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>';
 }
 csEl("csList").addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (!b) return; const id = b.dataset.sk; csStop(); csSel = csSel === id ? null : id; csRenderList(); csRenderWork(); });
 function csRenderWork() {
@@ -3130,7 +3140,8 @@ function csRenderWork() {
   const qb = csEl("csSubmit"); if (qb) qb.onclick = () => csSubmit(sk, q, qb);
 }
 function csQuizHtml(q) {
-  return q.map(x => `<div class="q-card"><div style="font-weight:800;margin-bottom:8px">Q${esc(x.qNo)}. ${esc(x.question)}</div>${Object.entries(x.options || {}).map(([k, v]) => `<label class="opt-lbl"><input type="radio" name="csq${esc(x.qNo)}" value="${esc(k)}"> <span>${esc(k)}. ${esc(v)}</span></label>`).join("")}</div>`).join("") + '<button type="button" class="btn-pri" id="csSubmit" style="width:100%">Submit Skill Check</button><div class="cs-msg" id="csMsg" role="status"></div>';
+  const pm = csCfg("passpercent");
+  return (pm ? `<p style="color:var(--mute)">Pass mark: ${esc(pm)}%</p>` : "") + q.map(x => `<div class="q-card"><div style="font-weight:800;margin-bottom:8px">Q${esc(x.qNo)}. ${esc(x.question)}</div>${Object.entries(x.options || {}).map(([k, v]) => `<label class="opt-lbl"><input type="radio" name="csq${esc(x.qNo)}" value="${esc(k)}"> <span>${esc(k)}. ${esc(v)}</span></label>`).join("")}</div>`).join("") + '<button type="button" class="btn-pri" id="csSubmit" style="width:100%">Submit Skill Check</button><div class="cs-msg" id="csMsg" role="status"></div>';
 }
 csEl("csList").addEventListener("click", e => {
   const sk = csData && csData.skills.find(k => k.skillId === csSel); if (!sk) return;

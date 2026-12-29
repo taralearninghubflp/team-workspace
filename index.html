@@ -765,6 +765,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C89D
 .lx-chips i,.lx-note i{color:#C89D3C;margin-right:4px}.cs-b i,#csAsk i{margin-right:5px}
 #authScreen .lx-card{box-shadow:0 24px 60px -30px rgba(2,8,23,.45);border-radius:20px}#authScreen .btn-login{min-height:48px;font-weight:700}
 #pinBox summary{cursor:pointer;display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600}#pinBox[open] summary{margin-bottom:12px}
+.topbar{background:#0B1635!important}
+.st{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mute)}
+.st.ok{color:#16A34A;border-color:rgba(22,163,74,.45)}.st.go{background:#D4AF37;border-color:#D4AF37;color:#111}
+.t-item.locked{opacity:.75!important;border-style:dashed!important}
+#qcList{flex-direction:column!important;overflow:visible!important}#qcList button{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:none!important;width:100%;min-height:52px;border-radius:12px!important}
+#qcList button:disabled{border-style:dashed;cursor:not-allowed;color:var(--mute)}
+.adm-bar{display:block;width:150px;height:6px;margin:5px 0;border-radius:6px;background:var(--line);overflow:hidden}.adm-bar span{display:block;height:100%;background:#D4AF37}.adm-table small{display:block;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1407,8 +1414,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) dayA
 document.addEventListener("DOMContentLoaded", () => dayAndLiveGate());
 const SESSION_STORAGE_KEY = "tara_workspace_session_v2";
 
-const TAB_ICONS = { core_skills: "target-arrow", lms: "book-2", academy: "school", attendance: "calendar-check", tasks: "checklist", forms: "clipboard-search", performance: "chart-line", leaderboard: "trophy", "2cc_qualification": "award", profile: "user-circle", support: "headset", admin_dash: "shield-check" };
+const TAB_ICONS = { core_skills: "target-arrow", lms: "book-2", academy: "school", attendance: "calendar-check", tasks: "checklist", forms: "clipboard-text", performance: "chart-line", leaderboard: "trophy", "2cc_qualification": "award", profile: "user-circle", support: "headset", admin_dash: "shield-check" };
 const MODULE_META = {
+  admin_dash: { badge: "Team Control", desc: "Progress, approvals, leave, support and member access in one place." },
   "core_skills": { badge: "Skills, Quiz & Practical Evaluation", desc: "Scripts, mock calls, protected videos and a skill check for each core skill." },
   lms: { badge: "Opens in New Window ↗", desc: "Launch Daily Learning Hub in a dedicated browser window with SSO." },
   academy: { badge: "Structured Course & Quiz", desc: "Complete Video, PDF & Audio modules, pass quizzes, and submit learning summary." },
@@ -2029,7 +2037,7 @@ function renderAcadSidebar() {
     btn.type = "button";
     btn.className = "t-item" + (isDone ? " done" : "") + (isCur ? " cur" : "") + (!canOpen ? " locked" : "");
     btn.disabled = !canOpen;
-    const stIcon = isDone ? "✅" : (isCur ? "▶️" : (canOpen ? "🔓" : "🔒"));
+    const st = isDone ? ["circle-check", "Completed", "ok"] : !canOpen ? ["lock", "Locked", ""] : ["player-play", isCur ? "Now" : "Start", "go"];
     const ruleTag = m.contentType === "PDF" ? "Read & Quiz" : "Watch to End";
     btn.innerHTML = `
       <div class="t-num">${idx + 1}</div>
@@ -2037,7 +2045,7 @@ function renderAcadSidebar() {
         <div class="t-title">${esc(m.title)}</div>
         <div class="t-meta"><span class="t-tag">${esc(m.contentType)}</span><span>${ruleTag}</span></div>
       </div>
-      <div style="font-size:13px;font-weight:800">${stIcon}</div>
+      <span class="st ${st[2]}"><i class="ti ti-${st[0]}" aria-hidden="true"></i>${st[1]}</span>
     `;
     if (canOpen) btn.onclick = () => loadAcadLesson(m);
     box.appendChild(btn);
@@ -2590,7 +2598,7 @@ function qcRenderList() {
     if (!done) open = false;
     const b = document.createElement("button");
     b.type = "button"; b.disabled = !can; b.className = qcCur && qcCur.id === m.id ? "cur" : "";
-    b.textContent = `${done ? "✅" : can ? "▶" : "🔒"} ${i + 1}. ${m.title}`;
+    b.innerHTML = `<span>${i + 1}. ${esc(m.title)}</span><span class="st ${done ? "ok" : can ? "go" : ""}"><i class="ti ti-${done ? "circle-check" : can ? "player-play" : "lock"}" aria-hidden="true"></i>${done ? "Completed" : can ? "Start" : "Locked"}</span>`;
     b.onclick = () => qcOpen(m);
     box.appendChild(b);
   });
@@ -2652,7 +2660,7 @@ function qcTick() {
 }
 function qcRenderQuiz() {
   const box = qcEl("qcQuiz"), m = qcCur;
-  if (!qcWatched) { box.innerHTML = "🔒 Watch the full video in one go to unlock the quiz and reflection."; return; }
+  if (!qcWatched) { box.innerHTML = '<i class="ti ti-lock" aria-hidden="true"></i> Watch the full video in one go to unlock the quiz and reflection.'; return; }
   const r = qcResp[m.id];
   box.innerHTML = (r ? `<p>✅ Completed${r.scorePct != null ? ` with ${esc(r.scorePct)}%` : ""}</p>` : "") +
     m.questions.map(q => `<div class="q-card"><div style="font-weight:800;margin-bottom:8px">Q${esc(q.qNo)}. ${esc(q.question)}</div>${Object.entries(q.options).map(([k, v]) => `<label class="opt-lbl"><input type="radio" name="qcq_${esc(q.qNo)}" value="${k}"><span><b>${k})</b> ${esc(v)}</span></label>`).join("")}</div>`).join("") +
@@ -3338,8 +3346,8 @@ document.getElementById("authScreen").addEventListener("pointermove", e => {
 </script>
 <script>
 /* Admin Dashboard */
-const ADM_TABS = { eligible: "Core Skills", team: "Members", leave: "Leave", support: "Support", attendance: "Attendance", training: "Novus Training", twocc: "2CC", pipeline: "Pipeline", tasks: "Tasks", daily: "Daily Work", live: "Live Login" };
-let admSec = "eligible", admData = null;
+const ADM_TABS = { progress: "Progress", eligible: "Core Skills", team: "Members", leave: "Leave", support: "Support", attendance: "Attendance", training: "Novus Training", twocc: "2CC", pipeline: "Pipeline", tasks: "Tasks", daily: "Daily Work", live: "Live Login" };
+let admSec = "progress", admData = null;
 const admEl = id => document.getElementById(id);
 async function loadAdminDash() {
   if (!isAdminUser()) return;
@@ -3363,11 +3371,17 @@ function admButtons(r) {
   if (admSec === "eligible") return Number(r[3]) > 0 ? b("Reset", "Allow retry now") : "";
   return "";
 }
+function admCell(x) {
+  const m = admSec === "progress" && /^(\d+) \/ (\d+)(?: - (.*))?$/.exec(x);
+  if (!m) return esc(x);
+  const pct = Number(m[2]) ? Math.round(m[1] / m[2] * 100) : 0;
+  return `<b>${m[1]} of ${m[2]}</b> done<span class="adm-bar"><span style="width:${pct}%"></span></span>${m[3] ? `<small>Next: ${esc(m[3])}</small>` : ""}`;
+}
 function admRender() {
   if (!admData) return;
   const q = admEl("admFind").value.toLowerCase(), rows = admData.rows.filter(r => r.join(" ").toLowerCase().includes(q));
   const act = ["leave", "support", "team", "eligible"].includes(admSec);
-  admEl("admTable").innerHTML = rows.length ? `<table><thead><tr>${act ? "<th>Action</th>" : ""}${admData.head.map(h => `<th>${esc(String(h).replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${act ? `<td>${admButtons(r)}</td>` : ""}${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "<p>No records found.</p>";
+  admEl("admTable").innerHTML = rows.length ? `<table><thead><tr>${act ? "<th>Action</th>" : ""}${admData.head.map(h => `<th>${esc(String(h).replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${act ? `<td>${admButtons(r)}</td>` : ""}${r.map(x => `<td>${admCell(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "<p>No records found.</p>";
 }
 admEl("admFind").addEventListener("input", admRender);
 admEl("pane-admin_dash").addEventListener("click", async e => {

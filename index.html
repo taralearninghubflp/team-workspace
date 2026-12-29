@@ -703,6 +703,7 @@ img,video,iframe{max-width:100%}
 .cs-chip.on{border-color:#D4AF37;box-shadow:inset 0 -3px 0 #D4AF37}.cs-chip.done{background:#DCF5E6;color:#0B6B33}
 #csCard{max-width:960px}.cs-q{max-height:none}.cs-msg{margin-top:10px;font-weight:600}
 @media(min-width:900px){.cs-wrap{grid-template-columns:320px minmax(0,1fr)}.cs-toggle{display:none}.cs-list.collapsed{display:grid}}
+.cs-item{margin-bottom:2px}.cs-item>#csWork{margin:8px 0 12px}.cs-prog{display:flex;align-items:center;gap:10px;margin-bottom:10px}.cs-prog i{flex:1;height:8px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}.cs-prog i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:#D4AF37}
 </style>
 </head>
 <body>
@@ -901,10 +902,9 @@ img,video,iframe{max-width:100%}
       </section>
 
       <section class="view-pane" id="pane-core_skills">
-        <div class="acad-banner"><div><h2>Core Skills Lab</h2><p>Complete Script, Mock Calls and all Videos, then take the Skill Check.</p></div>
+        <div class="acad-banner"><div><h2>Core Skills Lab</h2><p id="csSub">Complete Script, Mock Calls and all Videos, then take the Skill Check.</p></div>
           <div style="display:flex;gap:8px;align-items:center"><span class="acad-pill" id="csPill">0 / 8 Certified</span><button type="button" class="btn-ghost btn-refresh" onclick="refreshCurrentModule()">Refresh</button></div></div>
-        <div class="cs-wrap"><div><button type="button" class="btn-ghost cs-toggle" id="csToggle" aria-expanded="false">Core Skills ▾</button><div id="csList" class="cs-list"></div></div>
-          <div id="csWork"></div></div>
+        <div id="csList" class="cs-list" style="max-width:960px"></div>
       </section>
 
       <!-- ATTENDANCE, STRIKES & LEAVE -->
@@ -3077,9 +3077,11 @@ const csSafe = u => /^https:\/\//i.test(String(u || "")) ? String(u) : "";
 const csCert = id => { const c = csData.certs; return (Array.isArray(c) ? c.find(x => x.skillId === id) : c && c[id]) || {}; };
 const csItems = (sk, t) => (sk.items || []).filter(i => i.contentType === t).sort((a, b) => a.itemOrder - b.itemOrder);
 function csDone(sk) {
-  const L = csLoc(sk.skillId), c = csCert(sk.skillId), has = i => (L.d || []).includes(i.moduleId);
-  const ok = t => csItems(sk, t).every(has) || csYes(t === "SCRIPT" ? c.scriptChecked : t === "AUDIO" ? c.audioChecked : c.videosDone);
-  return { script: ok("SCRIPT"), audio: ok("AUDIO"), video: ok("VIDEO"), has };
+  const L = csLoc(sk.skillId), c = csCert(sk.skillId), vids = csItems(sk, "VIDEO");
+  const nv = csYes(c.videosDone) ? vids.length : (Number(c.videosDone) || 0), vs = new Set(vids.slice(0, nv).map(v => v.moduleId));
+  const has = i => (L.d || []).includes(i.moduleId) || vs.has(i.moduleId);
+  const ok = t => csItems(sk, t).every(has) || csYes(t === "SCRIPT" ? c.scriptChecked : c.audioChecked);
+  return { script: ok("SCRIPT"), audio: ok("AUDIO"), video: vids.every(has), has };
 }
 function csState(sk, i) {
   const c = csCert(sk.skillId);
@@ -3088,46 +3090,49 @@ function csState(sk, i) {
   if (!(sk.items || []).length) return ["Locked", ""];
   return ["Open", ""];
 }
+const csOk = k => { const c = csCert(k.skillId); return csYes(c.autoEligible) || c.oneOnOneStatus === "Passed"; };
+function csReq() { const cfg = csData.config || {}; let n = 0; for (const k in cfg) if (/requir/i.test(k) && Number(cfg[k]) > 0) { n = Number(cfg[k]); break; } n = n || 5; return Math.min(n, csData.skills.length || n); }
+function csFail() { if (!csData) csEl("csList").innerHTML = '<div class="card">Could not load Core Skills. <button type="button" class="btn-ghost" onclick="loadCsModule()">Retry</button></div>'; }
 async function loadCsModule() {
-  csStop(); csEl("csWork").innerHTML = skelCards(2, 96);
+  csStop();
+  if (csData) { csRenderList(); csRenderWork(); } else csEl("csList").innerHTML = skelCards(2, 96);
   try {
     const d = await apiCall({ action: "GET_CORE_SKILLS" });
-    if (!d.success) return;
+    if (!d || !d.success) return csFail();
     d.skills = (d.skills || []).sort((a, b) => (a.order || 0) - (b.order || 0)); csData = d;
-    if (!csSel || !d.skills.some(k => k.skillId === csSel)) csSel = null;
-    if (!csSel) { const f = d.skills.find((k, i) => csState(k, i)[0] !== "Locked"); if (f) csSel = f.skillId; }
+    if (csSel && !d.skills.some(k => k.skillId === csSel)) csSel = null;
     csRenderList(); csRenderWork();
-    if (csSel && innerWidth < 900) csEl("csList").classList.add("collapsed");
-  } catch (e) {}
+  } catch (e) { csFail(); }
 }
 function csRenderList() {
-  const sk = csData.skills, n = sk.filter(k => csCert(k.skillId).oneOnOneStatus === "Passed").length;
-  csEl("csPill").textContent = `${n} / ${sk.length || 8} Certified`;
-  csEl("csList").innerHTML = sk.map((k, i) => { const [t, c] = csState(k, i); return `<button type="button" class="cs-sk${k.skillId === csSel ? " on" : ""}" data-sk="${esc(k.skillId)}" ${t === "Locked" ? "disabled" : ""}><span>${i + 1}. ${esc(k.title)}</span><span class="cs-b ${c}">${t === "Locked" ? "🔒 " : ""}${esc(t)}</span></button>`; }).join("") || '<div class="card">No skills published yet.</div>';
+  const sk = csData.skills, N = csReq(), n = sk.slice(0, N).filter(csOk).length, elig = n >= N;
+  csEl("csPill").textContent = elig ? "✓ Eligible for Certification" : `${n} / ${N} Skills Done`;
+  csEl("csSub").textContent = elig ? "You are eligible. Your live Certification is done by your mentor in the meeting." : `Complete Skills 1–${N} to become eligible for your live Certification.`;
+  csEl("csList").innerHTML = sk.map((k, i) => { const [t, c] = csState(k, i), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}" ${t === "Locked" ? "disabled" : ""}><span>${i + 1}. ${esc(k.title)}</span><span class="cs-b ${c}">${t === "Locked" ? "🔒 Coming soon" : esc(t)}</span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") || '<div class="card">No skills published yet.</div>';
 }
-csEl("csList").addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (!b) return; csStop(); csSel = b.dataset.sk; csShowQuiz = null; csRenderList(); csRenderWork(); if (innerWidth < 900) csEl("csList").classList.add("collapsed"); });
-csEl("csToggle").onclick = () => { const l = csEl("csList"); l.classList.toggle("collapsed"); csEl("csToggle").setAttribute("aria-expanded", String(!l.classList.contains("collapsed"))); };
+csEl("csList").addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (!b) return; const id = b.dataset.sk; csStop(); csSel = csSel === id ? null : id; csRenderList(); csRenderWork(); });
 function csRenderWork() {
-  const w = csEl("csWork"), sk = csData.skills.find(k => k.skillId === csSel);
-  if (!sk) { w.innerHTML = '<div class="card">Select a skill to begin.</div>'; return; }
-  const dn = csDone(sk), vids = csItems(sk, "VIDEO"), c = csCert(sk.skillId), q = sk.questions || sk.quiz || [];
+  const w = csEl("csWork"), sk = csData && csData.skills.find(k => k.skillId === csSel);
+  if (!w || !sk) return;
+  const dn = csDone(sk), vids = csItems(sk, "VIDEO"), c = csCert(sk.skillId), q = sk.questions || sk.quiz || [], vd = vids.filter(dn.has).length, pre = dn.script && dn.audio;
   const link = (t, label) => csItems(sk, t).map(i => `<div class="cs-row"><div><b>${esc(i.title)}</b></div><div style="display:flex;gap:8px;align-items:center">${csSafe(i.mediaSource) ? `<a class="btn-ghost" style="padding:12px 14px" target="_blank" rel="noopener noreferrer" href="${esc(csSafe(i.mediaSource))}" data-open="${esc(i.moduleId)}">Open ↗</a>` : "<span>Link pending</span>"}${dn.has(i) ? '<span class="cs-b ok">✓ Done</span>' : `<button type="button" class="btn-pri" style="min-height:44px;padding:0 16px" data-mark="${esc(i.moduleId)}">Mark Complete</button>`}</div></div>`).join("") || '<p style="color:var(--mute)">Content will be published soon.</p>';
   const all = dn.script && dn.audio && dn.video && (sk.items || []).length > 0;
   w.innerHTML = `<div class="card cs-step"><h3><span>1. Scripts</span>${dn.script ? '<span class="cs-b ok">✓</span>' : ""}</h3>${link("SCRIPT")}</div>
   <div class="card cs-step"><h3><span>2. Mock Calls Audio</span>${dn.audio ? '<span class="cs-b ok">✓</span>' : ""}</h3>${link("AUDIO")}</div>
-  <div class="card cs-step"><h3><span>3. Training Videos</span>${dn.video ? '<span class="cs-b ok">✓</span>' : ""}</h3>${vids.length ? `<div class="cs-chips">${vids.map((v, i) => `<button type="button" class="cs-chip${dn.has(v) ? " done" : ""}${csVid === v.moduleId ? " on" : ""}" data-vid="${esc(v.moduleId)}" aria-label="${esc(v.title)}">V${i + 1}</button>`).join("")}</div>
+  <div class="card cs-step"><h3><span>3. Training Videos</span>${dn.video ? '<span class="cs-b ok">✓</span>' : ""}</h3>${!vids.length ? '<p style="color:var(--mute)">Videos will be published soon.</p>' : !pre ? "🔒 Complete Scripts and Mock Calls to start the videos." : `<div class="cs-prog"><b>${vd} / ${vids.length} videos</b><i style="--p:${Math.round(vd / vids.length * 100)}%"></i></div>
     <div id="csVBox" style="display:none"><div class="video-card" id="csCard"><div id="csMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="csPlay">▶ Tap to play</button><button type="button" class="vp-btn" id="csTog">▶ Play</button><button type="button" class="fs-btn" id="csFs" aria-label="Full screen">⛶</button></div>
-    <div class="qc-bar"><b id="csVT"></b><span id="csVS"></span></div></div>` : '<p style="color:var(--mute)">Videos will be published soon.</p>'}</div>
+    <div class="qc-bar"><b id="csVT"></b><span id="csVS"></span></div></div>`}</div>
   <div class="card cs-step"><h3><span>4. Skill Check</span>${csYes(c.autoEligible) ? `<span class="cs-b el">Score ${esc(c.quizScore || "")}</span>` : ""}</h3><div id="csQuiz">${!all ? "🔒 Complete the Script, Mock Calls and all Videos to unlock the Skill Check." : !q.length ? "Skill Check will be published soon." : csQuizHtml(q)}</div></div>
   <div class="card cs-step"><h3><span>Mentor Evaluation & Sign-Off</span></h3><p>Status: <b>${esc(c.oneOnOneStatus || "Pending")}</b>${c.certifiedBy ? ` · ${esc(c.certifiedBy)} ${esc(c.certifiedAt || "")}` : ""}</p>${c.notes ? `<p>${esc(c.notes)}</p>` : ""}
   ${isAdminUser() ? `<div class="field"><label for="csTid">Member FBO ID</label><input id="csTid" class="inp"></div><div class="field"><label for="csTnm">Member Name</label><input id="csTnm" class="inp"></div><div class="field"><label for="csSt">Practical Evaluation Result</label><select id="csSt" class="inp"><option>Passed</option><option>Rework</option><option>Pending</option></select></div><div class="field"><label for="csNt">Notes</label><textarea id="csNt" class="inp"></textarea></div><button type="button" class="btn-pri" id="csCertBtn" style="width:100%">Save Sign-Off</button>` : ""}</div>`;
+  if (vids.length && pre) { const nx = vids.find(v => !dn.has(v)); if (nx) csOpenVid(sk, nx); }
   const cb = csEl("csCertBtn"); if (cb) cb.onclick = () => csCertify(sk.skillId, cb);
   const qb = csEl("csSubmit"); if (qb) qb.onclick = () => csSubmit(sk, q, qb);
 }
 function csQuizHtml(q) {
   return q.map(x => `<div class="q-card"><div style="font-weight:800;margin-bottom:8px">Q${esc(x.qNo)}. ${esc(x.question)}</div>${Object.entries(x.options || {}).map(([k, v]) => `<label class="opt-lbl"><input type="radio" name="csq${esc(x.qNo)}" value="${esc(k)}"> <span>${esc(k)}. ${esc(v)}</span></label>`).join("")}</div>`).join("") + '<button type="button" class="btn-pri" id="csSubmit" style="width:100%">Submit Skill Check</button><div class="cs-msg" id="csMsg" role="status"></div>';
 }
-csEl("csWork").addEventListener("click", e => {
+csEl("csList").addEventListener("click", e => {
   const sk = csData && csData.skills.find(k => k.skillId === csSel); if (!sk) return;
   const o = e.target.closest("[data-open]"); if (o) { window.csOpened = window.csOpened || {}; csOpened[o.dataset.open] = Date.now(); return; }
   const m = e.target.closest("[data-mark]");
@@ -3144,7 +3149,7 @@ function csYtId(u) { u = String(u || ""); const m = u.match(/(?:v=|youtu\.be\/|e
 function csOpenVid(sk, it) {
   csStop(); csVid = it.moduleId; csMax = 0; csEl("csVBox").style.display = "block";
   document.querySelectorAll(".cs-chip").forEach(b => b.classList.toggle("on", b.dataset.vid === csVid));
-  csEl("csVT").textContent = it.title; csEl("csVS").textContent = csDone(sk).has(it) ? "Completed" : "Watch in one go";
+  csEl("csVT").textContent = `Video ${csItems(sk, "VIDEO").indexOf(it) + 1} of ${csItems(sk, "VIDEO").length} · ${it.title}`; csEl("csVS").textContent = csDone(sk).has(it) ? "Completed" : "Watch in one go";
   const id = csYtId(it.mediaSource); if (!id) { csEl("csVS").textContent = "Video link unavailable"; return; }
   csEl("csMount").innerHTML = '<div id="csYt"></div><div class="yshield"></div>';
   const tog = csEl("csTog"), play = () => { try { csPlayer.playVideo(); } catch (e) {} };
@@ -3158,7 +3163,7 @@ function csOpenVid(sk, it) {
         tog.textContent = e.data === 1 ? "⏸ Pause" : "▶ Play";
         if (e.data === 1) csEl("csPlay").classList.remove("show");
         if (e.data === 0) { const d = csPlayer.getDuration(), need = Math.min(Number(it.minSeconds) || 0, d);
-          if (d > 0 && csMax >= d * 0.95 && csMax >= need) { const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); showToast("Video completed ✓"); csStop(); csRenderWork(); }
+          if (d > 0 && csMax >= d * 0.95 && csMax >= need) { const L = csLoc(sk.skillId); L.d = [...new Set([...(L.d || []), it.moduleId])]; csSave(sk.skillId, L); showToast("Video completed ✓ Next video unlocked."); csStop(); csRenderWork(); }
           else csPlayer.seekTo(csMax, true); } } } });
   };
   if (window.YT && YT.Player) init(); else { const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); init(); };

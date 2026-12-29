@@ -3083,13 +3083,10 @@ function csDone(sk) {
   const ok = t => csItems(sk, t).every(has) || csYes(t === "SCRIPT" ? c.scriptChecked : c.audioChecked);
   return { script: ok("SCRIPT"), audio: ok("AUDIO"), video: vids.every(has), has };
 }
-function csState(sk, i) {
-  const c = csCert(sk.skillId);
-  if (c.oneOnOneStatus === "Passed") return ["Certified", "ok"];
-  if (csYes(c.autoEligible)) return ["Eligible for Practical Evaluation", "el"];
-  return ["Open", ""];
+function csState(sk) {
+  return csOk(sk) ? ["✓ Completed", "ok"] : ["Open", ""];
 }
-const csOk = k => { const c = csCert(k.skillId); return csYes(c.autoEligible) || c.oneOnOneStatus === "Passed"; };
+const csOk = k => { const c = csCert(k.skillId); return csYes(c.autoEligible); };
 const csN = x => String(x).toLowerCase().replace(/[^a-z]/g, "");
 function csCfg(name) { const cfg = csData.config || {}; if (Array.isArray(cfg)) { const r = cfg.find(x => csN(x.Rule_Key || x.key || x.ruleKey || "") === name); return r && (r.Rule_Value ?? r.value ?? r.ruleValue); } for (const k in cfg) if (csN(k) === name) return cfg[k]; }
 function csReqIds() { let v = csCfg("requiredskills"); if (typeof v === "string") v = v.split(","); if (Array.isArray(v) && v.length) return v.map(x => String(x).trim()); return csData.skills.slice(0, 5).map(k => k.skillId); }
@@ -3108,17 +3105,18 @@ async function loadCsModule() {
     const d = await apiCall({ action: "GET_CORE_SKILLS" });
     if (!d || !d.success) return csFail();
     d.skills = (d.skills || []).map(k => ({ ...k, skillId: k.skillId || k.id })).sort((a, b) => (a.order || 0) - (b.order || 0)); csData = d;
+    Object.values(d.certs || {}).forEach(c => { c.retryUntil = Date.now() + (Number(c.retryInSec) || 0) * 1000; });
     if (csSel && !d.skills.some(k => k.skillId === csSel)) csSel = null;
     csRenderList(); csRenderWork();
   } catch (e) { csFail(e); }
 }
 function csRenderList() {
-  const vis = csData.skills.filter(csUnlocked), open = vis.filter((k, i) => i === 0 || csOk(k) || csOk(vis[i - 1])), done = vis.filter(csOk).length;
-  const ids = csReqIds(), n = csData.skills.filter(k => ids.includes(k.skillId) && csOk(k)).length, N = ids.length, elig = n >= N;
+  const vis = csData.skills.filter(csUnlocked), open = vis.filter((k, i) => i === 0 || csOk(k) || csOk(vis[i - 1])), done = vis.filter(csOk).length, elig = vis.length > 0 && done === vis.length;
   csEl("csPill").textContent = elig ? "✓ Eligible for Certification" : `${done} / ${vis.length} Skills Done`;
-  csEl("csSub").textContent = elig ? "You are eligible. Your live Certification is done by your mentor in the meeting." : `${vis.length} skills to learn. Complete them one by one; ${N} required skills make you eligible for your live Certification.`;
+  csEl("csSub").textContent = elig ? "All skills completed. You are eligible for Certification." : `${vis.length} skills to learn. Pass every Skill Check to become eligible for Certification.`;
+  const top = elig ? `<div class="card"><h3>🎉 Congratulations!</h3><p>You passed all ${vis.length} skills. You are now <b>eligible for Certification</b>.</p></div>` : `<div class="card"><b>How it works</b><p>1. Read the Scripts and hear the Mock Calls. 2. Watch every video and tap 🤝 when asked. 3. Pass the Skill Check to open the next skill.</p><p>If you fail: retry after 30 minutes. After every 3 failed tries, wait 24 hours and talk to your mentor.</p></div>`;
   if (csSel && !open.some(k => k.skillId === csSel)) csSel = null;
-  csEl("csList").innerHTML = vis.map((k, i) => { if (!open.includes(k)) return `<div class="cs-item"><button type="button" class="cs-sk" disabled><span>${esc(k.order || i + 1)}. ${esc(k.title)}<small style="display:block;font-weight:400">Opens after you complete the previous skill</small></span><span class="cs-b">🔒 Locked</span></button></div>`; const t = csState(k, i), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>${esc(k.order || i + 1)}. ${esc(k.title)}</span><span class="cs-b ${t[1]}">${esc(t[0])}</span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") || '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>';
+  csEl("csList").innerHTML = top + vis.map((k, i) => { if (!open.includes(k)) return `<div class="cs-item"><button type="button" class="cs-sk" disabled><span>${esc(k.order || i + 1)}. ${esc(k.title)}<small style="display:block;font-weight:400">Opens after you complete the previous skill</small></span><span class="cs-b">🔒 Locked</span></button></div>`; const t = csState(k), on = k.skillId === csSel; return `<div class="cs-item"><button type="button" class="cs-sk${on ? " on" : ""}" data-sk="${esc(k.skillId)}" aria-expanded="${on}"><span>${esc(k.order || i + 1)}. ${esc(k.title)}</span><span class="cs-b ${t[1]}">${esc(t[0])}</span></button>${on ? '<div id="csWork"></div>' : ""}</div>`; }).join("") + (vis.length ? "" : '<div class="card">No skills are unlocked for you yet. Your mentor will unlock them.</div>');
 }
 csEl("csList").addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (!b) return; const id = b.dataset.sk; csStop(); csSel = csSel === id ? null : id; csRenderList(); csRenderWork(); });
 function csRenderWork() {
@@ -3132,11 +3130,9 @@ function csRenderWork() {
   <div class="card cs-step"><h3><span>3. Training Videos</span>${dn.video ? '<span class="cs-b ok">✓</span>' : ""}</h3>${!vids.length ? '<p style="color:var(--mute)">Videos will be published soon.</p>' : !pre ? "🔒 Complete Scripts and Mock Calls to start the videos." : `<div class="cs-prog"><b>${vd} / ${vids.length} videos</b><i style="--p:${Math.round(vd / vids.length * 100)}%"></i></div>
     <div id="csVBox" style="display:none"><div class="video-card" id="csCard"><div id="csMount" style="position:absolute;inset:0"></div><button type="button" class="tap-play" id="csPlay">▶ Tap to play</button><button type="button" class="vp-btn" id="csTog">▶ Play</button><button type="button" class="fs-btn" id="csFs" aria-label="Full screen">⛶</button></div>
     <div class="qc-bar"><b id="csVT"></b><span id="csVS"></span></div></div>`}</div>
-  <div class="card cs-step"><h3><span>4. Skill Check</span>${csYes(c.autoEligible) ? `<span class="cs-b el">Score ${esc(c.quizScore || "")}</span>` : ""}</h3><div id="csQuiz">${!all ? "🔒 Complete the Script, Mock Calls and all Videos to unlock the Skill Check." : !q.length ? "Skill Check will be published soon." : csQuizHtml(q)}</div></div>
-  <div class="card cs-step"><h3><span>Mentor Evaluation & Sign-Off</span></h3><p>Status: <b>${esc(c.oneOnOneStatus || "Pending")}</b>${c.certifiedBy ? ` · ${esc(c.certifiedBy)} ${esc(c.certifiedAt || "")}` : ""}</p>${c.notes ? `<p>${esc(c.notes)}</p>` : ""}
-  ${isAdminUser() ? `<div class="field"><label for="csTid">Member FBO ID</label><input id="csTid" class="inp"></div><div class="field"><label for="csTnm">Member Name</label><input id="csTnm" class="inp"></div><div class="field"><label for="csSt">Practical Evaluation Result</label><select id="csSt" class="inp"><option>Passed</option><option>Rework</option><option>Pending</option></select></div><div class="field"><label for="csNt">Notes</label><textarea id="csNt" class="inp"></textarea></div><button type="button" class="btn-pri" id="csCertBtn" style="width:100%">Save Sign-Off</button>` : ""}</div>`;
+  <div class="card cs-step"><h3><span>4. Skill Check</span>${csYes(c.autoEligible) ? `<span class="cs-b el">Score ${esc(c.quizScore || "")}</span>` : ""}</h3><div id="csQuiz">${!all ? "🔒 Complete the Script, Mock Calls and all Videos to unlock the Skill Check." : !q.length ? "Skill Check will be published soon." : !csOk(sk) && c.retryUntil > Date.now() ? `<p>❌ Not passed. Best score: <b>${esc(c.quizScore)}%</b>. ${c.failCount % 3 === 0 ? "Please talk to your mentor." : "Revise the Scripts and Videos."}</p><p>🔒 Retry opens in <b id="csLeft"></b></p>` : csQuizHtml(q)}</div></div>`;
   if (vids.length && pre) { const nx = vids.find(v => !dn.has(v)); if (nx) csOpenVid(sk, nx); }
-  const cb = csEl("csCertBtn"); if (cb) cb.onclick = () => csCertify(sk.skillId, cb);
+  csWait(c);
   const qb = csEl("csSubmit"); if (qb) qb.onclick = () => csSubmit(sk, q, qb);
 }
 function csQuizHtml(q) {
@@ -3182,14 +3178,39 @@ function csOpenVid(sk, it) {
     if (!document.getElementById("ytapi")) { const t = document.createElement("script"); t.id = "ytapi"; t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t); } }
 }
 function csTick() {
+  if (document.getElementById("csAsk")) { if (csPlayer && csPlayer.getPlayerState && csPlayer.getPlayerState() === 1) csPlayer.pauseVideo(); return; }
   if (!csPlayer || !csPlayer.getPlayerState || csPlayer.getPlayerState() !== 1) return;
   if (document.hidden || !document.hasFocus()) { csPlayer.pauseVideo(); return; }
   if (csPlayer.getPlaybackRate() !== 1) csPlayer.setPlaybackRate(1);
   const t = csPlayer.getCurrentTime(), d = csPlayer.getDuration();
   if (t > csMax + 2) { csPlayer.seekTo(csMax, true); return; }
-  csMax = Math.max(csMax, t); if (d > 0) csEl("csVS").textContent = `Watched ${Math.floor(csMax / d * 100)}%`;
+  csMax = Math.max(csMax, t);
+  if (d > 0 && !csNext) csNext = Math.min(csGap(), d * 0.6); if (d > 0) csEl("csVS").textContent = `Watched ${Math.floor(csMax / d * 100)}%`;
+  if (csNext && csMax >= csNext && csMax < d - 3) csAsk();
+}
+function csWait(c) {
+  clearInterval(window.csCd);
+  const tick = () => {
+    const el = csEl("csLeft"); if (!el) return clearInterval(window.csCd);
+    const n = Math.ceil((c.retryUntil - Date.now()) / 1000);
+    if (n <= 0) { clearInterval(window.csCd); return csRenderWork(); }
+    el.textContent = `${Math.floor(n / 3600)}h ${Math.floor(n / 60) % 60}m ${n % 60}s`;
+  };
+  if (csEl("csLeft")) { window.csCd = setInterval(tick, 1000); tick(); }
+}
+let csNext = 0, csSafeAt = 0, csAskT = null;
+const csGap = () => 45 + Math.random() * 75;
+function csAsk() {
+  csPlayer.pauseVideo();
+  const box = document.createElement("div"); box.id = "csAsk";
+  box.style.cssText = "position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.88)";
+  box.innerHTML = `<button type="button" class="btn-pri" style="position:absolute;left:${5 + Math.random() * 45}%;top:${10 + Math.random() * 65}%;min-height:48px">🤝 I am watching</button>`;
+  csEl("csCard").appendChild(box);
+  box.firstChild.onclick = () => { clearTimeout(csAskT); box.remove(); csSafeAt = csMax; csNext = csMax + csGap(); csPlayer.playVideo(); };
+  csAskT = setTimeout(() => { csMax = csSafeAt; csNext = csSafeAt + 30 + Math.random() * 30; csPlayer.seekTo(csSafeAt, true); csPlayer.pauseVideo(); box.remove(); showToast("No response. Video moved back. Press Play to watch again."); }, 20000);
 }
 function csStop() {
+  clearTimeout(csAskT); csNext = 0; csSafeAt = 0; const ask = document.getElementById("csAsk"); if (ask) ask.remove();
   clearInterval(csTimer); csTimer = null; csVid = null;
   try { if (csPlayer && csPlayer.destroy) csPlayer.destroy(); } catch (e) {} csPlayer = null;
   const c = document.getElementById("csCard"); if (c) c.classList.remove("pseudo");
@@ -3205,15 +3226,7 @@ async function csSubmit(sk, q, btn) {
     if (!d || (d.success === false && d.eligible === undefined)) { msg.textContent = (d && d.message) || "Could not submit. Please try again."; return; }
     const pass = d.passed === true || csYes(d.eligible) || csYes(d.autoEligible);
     msg.textContent = (pass ? "✅ " : "❌ ") + (d.message || (pass ? "Passed — eligible for Practical Evaluation." : "Not passed. Review and try again.")) + (d.scorePct != null && !d.message ? ` Score: ${d.scorePct}%` : "");
-    if (pass) loadCsModule();
-  } finally { btn.disabled = false; }
-}
-async function csCertify(skillId, btn) {
-  const fbo = csEl("csTid").value.trim(); if (!fbo) return showToast("Enter the member FBO ID.");
-  btn.disabled = true;
-  try {
-    const d = await apiCall({ action: "CERTIFY_CORE_SKILL", targetFboId: fbo, targetName: csEl("csTnm").value.trim(), skillId, status: csEl("csSt").value, notes: csEl("csNt").value.trim() });
-    if (d.success) { showToast("Sign-off saved."); csEl("csNt").value = ""; }
+    if (d.scorePct != null || d.retryInSec) { showToast(d.message); loadCsModule(); }
   } finally { btn.disabled = false; }
 }
 </script>

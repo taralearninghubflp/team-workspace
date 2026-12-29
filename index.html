@@ -1849,7 +1849,7 @@ function enterAcadFullscreen() {
   } catch (e) { pseudo(); }
 }
 function exitAcadFullscreen() {
-  ["acadMediaCard", "qcCard", "csCard"].forEach(id => document.getElementById(id).classList.remove("pseudo"));
+  ["acadMediaCard", "qcCard", "csCard"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove("pseudo"); });
   document.body.style.overflow = "";
   try {
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
